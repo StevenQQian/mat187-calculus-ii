@@ -1,5 +1,5 @@
 const fs=require('fs'),k=require('katex'),read=p=>fs.readFileSync(p,'utf8');
-let css=read('node_modules/katex/dist/katex.min.css').replace(/url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,f)=>'url(data:font/woff2;base64,'+fs.readFileSync('node_modules/katex/dist/fonts/'+f).toString('base64')+') format("woff2")');
+let css=read('../node_modules/katex/dist/katex.min.css').replace(/url\(fonts\/([^)]+\.woff2)\)[^}]+/g,(_,f)=>'url(data:font/woff2;base64,'+fs.readFileSync('../node_modules/katex/dist/fonts/'+f).toString('base64')+') format("woff2")');
 const math=s=>s.split('$').map((v,i)=>i%2?'<span class="eq">'+k.renderToString(v,{throwOnError:true,strict:'error'})+'</span>':v.replaceAll('&','&amp').replaceAll('<','&lt;')).join('');
 const paras=a=>a.map(x=>'<p>'+math(x)+'</p>').join('');
 const list=a=>'<ol>'+a.map(x=>'<li>'+math(x)+'</li>').join('')+'</ol>';
@@ -55,17 +55,17 @@ content.index='<label>MAT187　/　Study guide</label><h1>Calculus II</h1><p cla
 content.explore='<label>MAT187　/　Visual examples</label><h1>Interactive examples</h1><p>Choose a graph to open its lesson. Move the slider to test how the quantities change.</p>'+toc.map((unit,i)=>'<h2>'+(i+1)+' · '+unit.title+'</h2><div class="jump">'+unit.items.map((v,j)=>{let id=(i+1)+'.'+(j+1);return labs[id]?button(id,id+'　'+v):''}).join('')+'</div>').join('');
 const icons={};
 for(const name of 'book-open panel-left chevrons-up-down bookmark notebook-pen search x pencil-line play pause rotate-ccw chart-no-axes-combined route file-text library chart-spline sigma clipboard-list calendar-days external-link lightbulb triangle-alert arrow-right arrow-left check chevron-right chevron-down circle-help layers list list-checks pen-line book-marked arrow-up-right circle-check printer circle-dot maximize-2 minimize-2 wand-sparkles'.split(' ')){
- icons[name]=read('node_modules/lucide-static/icons/'+name+'.svg').replace(/<!--[\s\S]*?-->/,'').replace('<svg','<svg aria-hidden="true"')
+ icons[name]=read('../node_modules/lucide-static/icons/'+name+'.svg').replace(/<!--[\s\S]*?-->/,'').replace('<svg','<svg aria-hidden="true"')
 }
 const scenes=Object.fromEntries(read('scenes').trim().split('\n').map(x=>{let [a,...b]=x.split('|');return [a,b]}));
 let licenses='';
 for(const slug of ['dm-sans','source-serif-4']){
- let dir='node_modules/@fontsource-variable/'+slug;
+ let dir='../node_modules/@fontsource-variable/'+slug;
  let src=fs.readFileSync(dir+'/files/'+slug+'-latin-standard-normal.woff2').toString('base64');
  css+='@font-face{font-family:"'+(slug==='dm-sans'?'DM Sans':'Source Serif 4')+'";src:url(data:font/woff2;base64,'+src+') format("woff2");font-weight:100 900;font-display:swap}';
  licenses+=read(dir+'/LICENSE')
 }
-licenses+=read('node_modules/lucide-static/LICENSE')
+licenses+=read('../node_modules/lucide-static/LICENSE')
 const questions={};
 read('checks').trim().split('\n').filter(Boolean).forEach(row=>{
 let [id,...v]=parts(row);if(!content[id]||v.length!==5)throw Error(row);questions[id]=v.map(math)
@@ -85,5 +85,5 @@ content.progress='<label>Learning record</label><h1>Practice insights</h1><div i
 const json=JSON.stringify({toc,content,count,icons,scenes,questions,bank}).replaceAll('<','\\u003c');
 const html=read('book').replace('STYLEHERE',()=>css+read('style')+read('extra')+read('edition')+read('practice.css')).replace('JSHERE',()=> 'const {toc,content,count,icons,scenes,questions,bank}='+json+';\n'+read('signed')+read('labs')+read('tools')+read('grade.js')+read('practice.js')+read('app')).replace('OLDHERE',()=>read('base.html').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;'));
 console.log(count,review.length,html.length);
-fs.writeFileSync('complete.html',html+'<!-- '+licenses.replaceAll('--','—')+' -->'+'<!-- KaTeX\n'+read('node_modules/katex/LICENSE')+' -->');
+fs.writeFileSync('complete.html',html+'<!-- '+licenses.replaceAll('--','—')+' -->'+'<!-- KaTeX\n'+read('../node_modules/katex/LICENSE')+' -->');
 
