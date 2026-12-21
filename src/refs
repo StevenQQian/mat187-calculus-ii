@@ -1,0 +1,116 @@
+Improper integrals
+Infinite right end;Cut off the tail;For continuous $f$ on the ray, $\int_a^\infty f=\lim_{R\to\infty}\int_a^R f$. Require a finite limit. Mirror for a left ray.;1
+Whole real line;Split first;Choose an ordinary point $c$. Test $(-\infty,c]$ and $[c,\infty)$ independently. Add only finite results.;1
+Vertical asymptote;Approach from inside;For $f$ continuous on $(a,b]$, $\int_a^b f=\lim_{\epsilon\downarrow0}\int_{a+\epsilon}^b f$. At an interior pole take both one-sided limits.;2
+Oscillation or cancellation;Inspect the running integral;A bounded cutoff expression need not have a limit. Equal symmetric cutoffs can conceal divergence. Finite $\int|f|$ implies convergence.;3
+At infinity;Use a power tail;$\int_1^\infty x^{-p}dx=1/(p-1)$ for $p>1$ only. For $p<1$, the primitive $x^{1-p}/(1-p)$ grows. At $p=1$ use $\ln x$.;4
+Near zero;Reverse the inequality;$\int_0^1 x^{-p}dx=1/(1-p)$ for $p<1$ only. For a pole at $c$, measure distance $|x-c|$ instead of $x$.;4
+Easy inequality;Direct comparison;For $0\le f\le g$ near the endpoint with locally integrable functions, finite upper area proves convergence. Infinite lower area proves divergence.;5
+Dominant powers;Limit comparison;For $f\ge0,g>0$ locally integrable near the endpoint, $f/g\to L$ with $0<L<\infty$ gives the same verdict. If $L=0$ use a convergent upper benchmark. If $L=\infty$ use a divergent lower benchmark.;6
+Several bad ends;Intersect conditions;Make one piece per improper end. For $\int_0^\infty x^a/(1+x^b)dx$ with $b>0$ require $a>-1$ at zero and $a-b<-1$ at infinity.;7
+Logarithmic boundary;Substitute first;For $x>1$, $u=\ln x$, $du=dx/x$. Test $\int_e^\infty dx/[x(\ln x)^p]$ as a power tail in $u$. It converges exactly for $p>1$.;4
+#
+Applications of integration
+Area between curves;Choose a strip;For continuous boundaries sum $\int(\mathrm{top}-\mathrm{bottom})dx$ or $\int(\mathrm{right}-\mathrm{left})dy$. Split at boundary changes.;1
+Known cross-section;Stack slabs;$V=\int A(s)ds$ for integrable slice area. Width $w$ gives square $w^2$, equilateral $\sqrt3w^2/4$, semicircle of diameter $w$ gives $\pi w^2/8$.;2
+Perpendicular, no hole;Disk;Use $V=\pi\int R^2ds$. If the segment crosses the axis, use the furthest radius. Axis $y=k$ uses vertical strips and $dx$.;3
+Perpendicular, gap;Washer;For $R\ge r\ge0$, $V=\pi\int(R^2-r^2)ds$. Distances to $y=k$ are $|y-k|$. Distances to $x=k$ are $|x-k|$.;4
+Parallel to axis;Shell;$V=2\pi\int rh\,ds$ with $r$ distance and $h$ covered length. Count each radius once. About $x=k$ use vertical shells with $dx$.;5
+Several valid setups;Compare complexity;Draw both strips. Prefer fewer boundary changes and simpler inverses. Check area units squared and volume units cubed.;6
+Smooth graph;Length;$L=\int ds$, $ds=\sqrt{1+(dy/dx)^2}dx$ for increasing $x$ along a piecewise smooth graph. Swap variables for $x=g(y)$.;7
+Rotated curve;Surface;$S=2\pi\int r\,ds$ for a single sweep without overlapping patches. Add end caps only if requested.;8
+Variable force;Work;$W=\int_a^b F(x)dx$ for signed force along displacement. Applied ideal spring $F=kx$ gives $k(b^2-a^2)/2$, $k>0$. Use metres and newtons.;9
+Lifting fluid or cable;Mass times gravity times lift;$W=\int gD\,dm$ under uniform gravity without losses. Fluid $dm=\rho A(y)dy$, $D=H-y$. Cable $dm=\lambda(s)ds$. Weight density already contains $g$.;10
+Mean height;Average;For $a<b$, $f_{\rm avg}=\int_a^b f/(b-a)$. Continuity guarantees a point attaining it.;11
+Mass distribution;Density;Integrate $dm$ with integrable nonnegative density. For vertical strips with areal density $\rho(x)$ and $f\ge g$, $dm=\rho(x)(f-g)dx$.;12
+Balance point;Moments;For finite positive mass and finite moments, $\bar x=\int x\,dm/M$, $\bar y=\int y\,dm/M$. Strip centre $y=(f+g)/2$. For a uniform centroid take density one.;13
+#
+Differential equations
+Derivative data;Initial value problem;For $y'=f(t,y)$, continuous $f,f_y$ near the initial point suffice for local uniqueness. Match every initial condition and stay on its domain interval.;2
+Word model;Balance law;Change equals inflow minus outflow. Label time, units, signs, valid range and starting value.;3
+Slope sketch;Direction field;Draw $(1,f(t,y))$ at each point. Zero slope at one point does not imply a constant solution.;4
+Numerical steps;Euler;$t_{n+1}=t_n+h$, $y_{n+1}=y_n+hf(t_n,y_n)$. With bounded solution second derivative and uniform Lipschitz control in $y$ over a fixed interval, global error is $O(h)$.;5
+Product of time and state;Separate;For continuous factors $y'=g(t)h(y)$ check $h(c)=0$ first. Away from zeros integrate $dy/h(y)=g(t)dt$. Carry one constant and select the correct sign.;6
+Autonomous;Phase line;For continuously differentiable $f$ at a root $c$ and nearby, $f'(c)<0$ attracts, $f'(c)>0$ repels. If zero inspect signs.;7
+First-order linear;Integrating factor;Normalize $y'+Py=Q$ with continuous coefficients. $\mu=e^{\int Pdt}$ gives $(\mu y)'=\mu Q$, $y=(\int\mu Qdt+C)/\mu$.;8
+Constant fractional rate;Exponential;$P'=kP$ gives $P=P_0e^{kt}$. Doubling for growth or halving for decay takes $\ln2/|k|$ for positive starting amount and $k\ne0$.;9
+Capacity;Logistic;For $P_0,r,K>0$, $P'=rP(1-P/K)$ gives $P=K/[1+(K/P_0-1)e^{-rt}]$. Maximum growth $rK/4$ at $K/2$.;10
+Constant ambient;Cooling;$T=A+(T_0-A)e^{-kt}$ with $k>0$. Model the gap to ambient $A$.;11
+Perfect mixing;Mass balance;$V=V_0+(q_i-q_o)t$ for constant flows. $M'=q_i c_i-q_oM/V$ while $V>0$ within capacity.;12
+Linear resistance;Terminal velocity;$mv'=F-bv$ for constant $m,b>0,F$ gives $v=F/b+(v_0-F/b)e^{-bt/m}$.;13
+Second-order homogeneous;Characteristic roots;For real constant coefficients $a\ne0$, $ay''+by'+cy=0$ gives $ar^2+br+c=0$. Distinct real roots use $Ae^{r_1t}+Be^{r_2t}$, repeated use $(A+Bt)e^{rt}$, complex $\alpha\pm i\beta$ use $e^{\alpha t}(A\cos\beta t+B\sin\beta t)$.;14
+Spring or forcing;Add a particular solution;$mx''+cx'+kx=F(t)$ with $m,k>0,c\ge0$. Positive, zero, negative $c^2-4mk$ gives over, critical, under damping for $c>0$. For $c=0$, $\omega_0=\sqrt{k/m}$. Multiply a resonant sinusoidal trial by $t$ for simple roots.;15
+#
+Parametric and polar curves
+Two coordinate functions;Trace the parameter;Retain the parameter range after eliminating $t$. Track endpoints, reversals and repeated coverage.;1
+Regular tangent;Compare rates;For differentiable coordinates $dy/dx=y'/x'$ when $x'\ne0$. Horizontal if $y'=0$ only, vertical if $x'=0$ only. If both vanish use a limit or elimination.;2
+Concavity;Differentiate twice;For smooth coordinates and $x'\ne0$, $d^2y/dx^2=(x'y''-y'x'')/(x')^3$. Check sign changes on a regular graph.;3
+Signed area;Use signed width;$\int y\,dx=\int yx'\,dt$. For a simple closed piecewise smooth curve once counterclockwise $A=\oint x\,dy=-\oint y\,dx$. Reverse signs clockwise.;4
+Travelled distance;Integrate speed;For piecewise smooth motion, $L=\int\sqrt{x'^2+y'^2}dt$. Repeated sections count each time.;5
+Motion;Use vectors;$\mathbf v=\mathbf r'$, $\mathbf a=\mathbf r''$, speed $s=|\mathbf v|$, $s'=\mathbf v\cdot\mathbf a/s$ if $s>0$.;6
+Coordinate conversion;Check quadrant;$x=r\cos\theta$, $y=r\sin\theta$, $r^2=x^2+y^2$. Negative radius reverses the ray. $(r,\theta)$ and $(-r,\theta+\pi)$ coincide.;7
+Polar sketch;Zeros and extrema;$r=2a\cos\theta$ is a circle centred at $(a,0)$. For $a,b>0$, $a+b\cos\theta$ has an inner loop for $a<b$, cusp for $a=b$. Roses of positive integer frequency $n$ have $n$ petals if odd and $2n$ if even.;8
+Crossings;Check the pole;Match same rays and opposite signed radii on rays separated by $\pi$. Check $r=0$ on each curve independently. Test reflection by $-\theta$ or $\pi-\theta$.;9
+Polar tangent;Convert first;$x'=r'\cos\theta-r\sin\theta$, $y'=r'\sin\theta+r\cos\theta$ with respect to angle. Apply regular tangent conditions.;10
+Polar wedge;Area;$A=\frac12\int r^2d\theta$ for a continuous sweep covering once. Use radians and split at loop boundaries.;11
+Shared area;Compare radii;For nonnegative ordered boundaries use $\frac12\int(R^2-r^2)d\theta$. For overlap from zero use the smaller radius and split where it changes.;12
+Polar perimeter;Arc length;$L=\int\sqrt{r^2+(dr/d\theta)^2}d\theta$ for a piecewise smooth single trace. Remember $\sqrt{z^2}=|z|$.;13
+#
+Sequences
+Term rule;Check the start;After $k$ steps with constant difference $d$ use $a_{n_0}+kd$. With constant ratio $r$ use $a_{n_0}r^k$ for $k>0$.;1
+Limit definition;Control the tail;$a_n\to L$ if every $\epsilon>0$ admits an integer $N$ so $n\ge N$ implies $|a_n-L|<\epsilon$. A finite prefix cannot change the limit.;2
+Possible divergence;Use subsequences;Two subsequences approaching different values rule out a limit. Every convergent real sequence is bounded.;2
+Rational expressions;Normalize;Divide through by the largest relevant power. Finite limits pass through quotients when the limiting denominator is nonzero. For radical differences multiply by a conjugate.;3
+Competing growth;Compare scales;For $a,b>0,c>1$, $(\ln n)^a/n^b\to0$, $n^b/c^n\to0$, $c^n/n!\to0$. Also $n^{1/n}\to1$, $(1+d/n)^n\to e^d$ for fixed real $d$.;3
+Oscillation;Squeeze;If $b_n\le a_n\le c_n$ eventually and both bounds tend to $L$, then $a_n\to L$. Often bound $|a_n-L|$ by a vanishing sequence.;4
+Direction;Test monotonicity;Check the sign of $a_{n+1}-a_n$. For positive terms compare $a_{n+1}/a_n$ to one. A derivative test requires a differentiable extension.;5
+Bounds;Induction;Find an interval containing the first term and show the update maps every point in it back into it. A bound must hold for every term considered.;6
+Monotone tail;Prove existence;Nondecreasing and bounded above gives convergence to the supremum. Nonincreasing and bounded below gives convergence to the infimum.;7
+Recursive limit;Fixed point;For $a_{n+1}=F(a_n)$, if convergence holds and $F$ is continuous at $L$, then $L=F(L)$. Filter candidate roots using the domain and bounds.;8
+Shrinking error;Contraction;If $|a_{n+1}-L|\le q|a_n-L|$ for all $n\ge0$, $0\le q<1$, iterating bounds error by $q^n|a_0-L|\to0$.;8
+#
+Infinite series
+Meaning;Partial sums;$S_N=\sum_{n=m}^N a_n$. A series converges exactly when $S_N$ has a finite limit. Finite initial changes affect only the value.;1
+Constant ratio;Geometric;Starting term $a\ne0$, ratio $r$. For $|r|<1$ the sum is $a/(1-r)$. Otherwise divergent. Finite $N$ terms give $a(1-r^N)/(1-r)$ for $r\ne1$.;2
+Shifted difference;Telescope;$\sum_{n=m}^N(b_n-b_{n+1})=b_m-b_{N+1}$. Keep all boundary terms before taking the limit.;3
+First check;Term test;If $a_n$ fails to tend to zero, diverges. A zero limit alone gives no verdict.;4
+Power law;Benchmark;$\sum_{n=1}^\infty n^{-p}$ converges exactly for $p>1$. At one it is harmonic and divergent.;5
+Easy primitive;Integral test;For $a_n=f(n)$ eventually with $f$ continuous positive nonincreasing on the tail, sum and tail integral share convergence behaviour.;6
+Positive tail error;Integral bounds;Under the preceding hypotheses from $N$ with convergence, $\int_{N+1}^\infty f\le S-S_N\le\int_N^\infty f$.;7
+Term inequality;Direct comparison;For $0\le a_n\le b_n$ eventually, convergence of the upper sum or divergence of the lower transfers.;8
+Dominant terms;Limit comparison;For eventually positive terms, $a_n/b_n\to L\in(0,\infty)$ gives the same verdict.;9
+Alternating signs;Alternating test;If magnitudes are eventually nonincreasing and tend to zero, an alternating series converges. Check absolute values separately.;10
+Alternating tail;Next omitted term;If terms alternate from the first omitted term and magnitudes decrease to zero, $|S-S_N|\le|a_{N+1}|$. Sum between $S_N,S_{N+1}$.;11
+Signed sum;Classify;Finite $\sum|a_n|$ implies absolute convergence. If it diverges while $\sum a_n$ converges, convergence is conditional.;12
+Factorials;Ratio;For eventually nonzero terms use $L=\lim|a_{n+1}/a_n|$ if it exists. Below one gives absolute convergence. Above one gives divergence. One is inconclusive.;13
+Whole powers;Root;Use $L=\limsup|a_n|^{1/n}$ with the same three outcomes. Use the ordinary limit when it exists.;14
+Still inconclusive;Change methods;For a ratio limit of one try a power comparison or integral. For signed terms test absolute convergence first. Exact sums need extra structure.;15
+#
+Power series
+Read the centre;Normalize;$\sum_{n=0}^\infty c_n(x-a)^n$ has value $c_0$ at $x=a$. Include zeros for missing powers.;1
+General radius;Root formula;$R=1/\limsup |c_n|^{1/n}$ with $1/0=\infty$ and $1/\infty=0$. Alternatively take the full term root and solve for a value below one.;2
+Consecutive coefficients;Ratio formula;If eventually nonzero with existing limit, $R=\lim|c_n/c_{n+1}|$. For sparse exponents use the full term test and solve the actual distance inequality.;2
+Interior;Translate distance;Absolute convergence for $|x-a|<R$, divergence for $|x-a|>R$. If $R=0$ only the centre works. If $R=\infty$ all real inputs work.;3
+Finite positive radius;Test endpoints;At $a-R$ use $(-1)^nc_nR^n$. At $a+R$ use $c_nR^n$. Check each numerical series. Absolute convergence agrees at both ends. Include conditional endpoints too.;4
+One minus a term;Geometric;$1/(1-u)=\sum_{n=0}^\infty u^n$ exactly for $|u|<1$. Factor constants from denominators before substituting.;5
+Transformed argument;Substitute;For $F(u)=\sum c_nu^n$ insert $g(x)$ throughout. Require $|g(x)|<R$ for the interior, then examine possible boundaries and any prefactor.;6
+Extra index factor;Differentiate;Inside the positive radius $F'=\sum_{n=1}^\infty nc_n(x-a)^{n-1}$. The radius stays fixed, endpoint behaviour may change.;7
+Reciprocal index;Integrate;Inside the positive radius $\int_a^x F(t)dt=\sum_{n=0}^\infty c_n(x-a)^{n+1}/(n+1)$. Same radius, retest endpoints. Add a constant for indefinite integration.;8
+Combining;Reindex;Align centres and exponents. For two absolutely convergent power series within both radii, the product coefficient at degree $n$ is $\sum_{k=0}^n a_kb_{n-k}$.;9
+Weighted geometric sums;Apply $x\,d/dx$;For $|x|<1$ with indices from one, $\sum nx^n=x/(1-x)^2$, $\sum n^2x^n=x(1+x)/(1-x)^3$. Correct any missing initial terms.;10
+#
+Taylor and Maclaurin
+Local fit;Linear or quadratic;For twice continuously differentiable $f$ near $a$, $h=x-a$, $P_1=f(a)+f'(a)h$, $P_2=P_1+f''(a)h^2/2$.;1
+Order $n$;Taylor polynomial;With derivatives through order $n$ at $a$, $P_n=\sum_{k=0}^n f^{(k)}(a)(x-a)^k/k!$, $0!=1$. Maclaurin means $a=0$.;2
+Function equality;Check the tail;A smooth function equals its Taylor series at $x$ precisely when $R_n=f(x)-P_n(x)\to0$. Infinite differentiability alone is insufficient.;4
+Exponential;All real inputs;$e^x=\sum_{n=0}^\infty x^n/n!$. All series below start at zero unless shown otherwise.;5
+Trig functions;All real radians;$\sin x=\sum(-1)^nx^{2n+1}/(2n+1)!$, $\cos x=\sum(-1)^nx^{2n}/(2n)!$.;6
+Geometric;Strict interior;$1/(1-x)=\sum x^n$ for $|x|<1$.;7
+Logarithm;Left end excluded;$\ln(1+x)=\sum_{n=1}^\infty(-1)^{n-1}x^n/n$ for $-1<x\le1$.;8
+Inverse tangent;Both ends included;$\arctan x=\sum(-1)^nx^{2n+1}/(2n+1)$ for $|x|\le1$.;8
+General powers;Binomial;For real $\alpha$, $|x|<1$, $(1+x)^\alpha=\sum b_nx^n$ with $b_0=1$, $b_n=b_{n-1}(\alpha-n+1)/n$. Nonnegative integer exponents terminate. Otherwise test boundaries.;9
+Construct;Substitute and collect;Stay inside the known interval and track the first neglected power. Expand further before division or cancellation.;10
+Rigorous bound;Lagrange;For $f$ continuously differentiable through order $n+1$ along the segment, $R_n=f^{(n+1)}(\xi)h^{n+1}/(n+1)!$ for intermediate $\xi$ when $h\ne0$. Bound the derivative magnitude by $M$ on the whole segment to get $|R_n|\le M|h|^{n+1}/(n+1)!$.;12
+Alternating expansion;First omitted;If the series represents the function and the tail alternates with magnitudes decreasing to zero, use the next nonzero magnitude as the error bound.;13
+Limits and integrals;Track the error;Cancel through the first surviving power. Uniform error $E$ on $[a,b]$ gives integral error at most $(b-a)E$ for integrable functions.;15
+Small angles;Radians;$|\sin x-x|\le|x|^3/6$, $|\cos x-1+x^2/2|\le|x|^4/24$. Check units and tolerance.;16

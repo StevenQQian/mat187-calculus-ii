@@ -1,0 +1,189 @@
+const general={progress:'Practice insights',index:'All 107 topics',explore:'Interactive examples',formulas:'Full formula sheets',review:'Mixed review · 20',plans:'Study plans'};
+const icon=n=>icons[n]||'', node=(tag,cl,html)=>{let n=document.createElement(tag);n.className=cl;n.innerHTML=html;return n};
+let cleanup=[],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function symbols(){document.querySelectorAll('[data-icon]').forEach(n=>{n.insertAdjacentHTML('afterbegin',icon(n.dataset.icon));n.removeAttribute('data-icon')})}
+function makeWalk(el){
+ let list=el.querySelector('ol'),items=Array.from(list.children),total=items.length,at=0;
+ let foot=node('div','walk','<button class="prev" aria-label="Previous step">'+icon('arrow-left')+'</button><button class="advance"></button><button class="showall">Show all</button>');
+ let top=node('div','meter','<span aria-live="polite"></span><div>'+items.map((_,j)=>'<button aria-label="Show through step '+(j+1)+'"></button>').join('')+'</div>');
+ el.append(top,foot);
+ let [prev,next,full]=foot.children;
+ function set(k){
+  at=k;items.forEach((li,i)=>{li.classList.toggle('waiting',i>=k);li.classList.toggle('fresh',i===k-1)});
+  top.firstChild.textContent=k===0?total+' steps':k===total?'Complete':'Step '+k+' of '+total;
+  [...top.lastChild.children].forEach((b,i)=>{b.classList.toggle('reached',i<k);b.onclick=()=>set(i+1)});
+  prev.disabled=k===0;next.innerHTML=k===total?icon('rotate-ccw')+' Start over':(k===0?'Start solution':'Next step')+icon('arrow-right');
+  full.hidden=k===total;
+  if(k>0&&foot.getBoundingClientRect().bottom>innerHeight-10)foot.scrollIntoView({block:'end',behavior:reduce?'instant':'smooth'})
+ }
+ prev.onclick=()=>set(Math.max(0,at-1));next.onclick=()=>set(at===total?0:at+1);full.onclick=()=>set(total);
+ set(0);
+}
+function attachScene(el){
+ const kind=el.dataset.kind||'signed',src=scenes[kind],input=el.querySelector('input'),initial=+input.value;
+ if(kind!=='signed'){
+  el.classList.add('interactive');el.firstChild.remove();
+  let h=el.querySelector('h3');let heading=node('div','labtitle','<i>'+icon('chart-no-axes-combined')+'</i><h3>'+h.textContent+'</h3><button class="reset" title="Reset graph" aria-label="Reset graph">'+icon('rotate-ccw')+'</button>');h.replaceWith(heading);
+  let control=node('div','playbar','<button class="play" aria-label="Play animation">'+icon('play')+'</button>');input.before(control);control.append(input);
+ }
+ let play=el.querySelector('.play'),reset=el.querySelector('.reset'),tabs=node('div','guidebar','<button class="guidehint">'+icon('route')+'<span>Guided tour</span></button>'+[0,1,2].map(i=>'<button class="stop"><span>'+(i+1)+'</span>'+src[i*3+1]+'</button>').join('')+'<div class="caption" aria-live="polite"></div>');
+ el.append(tabs);
+ let select=Array.from(tabs.querySelectorAll('.stop')),cap=tabs.lastChild,frame=0,step=-1,timer=0,playing=false;
+ let old=input.oninput;
+ function refresh(){old();input.style.setProperty('--pct',100*(+input.value-input.min)/(input.max-input.min)+'%')}
+ function btn(on){playing=on;play.innerHTML=icon(on?'pause':'play');play.setAttribute('aria-label',on?'Pause animation':'Play animation');play.title=play.getAttribute('aria-label')}
+ function halt(){cancelAnimationFrame(frame);clearTimeout(timer);btn(false)}
+ cleanup.push(halt);
+ function label(i){
+  step=i;select.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));cap.hidden=i<0;
+  if(i>=0){cap.textContent=src[i*3+2];cap.classList.remove('show');void cap.offsetWidth;cap.classList.add('show')}
+ }
+ function move(i,auto){
+   halt();btn(auto);label(i);const a=+input.value,b=+src[i*3],start=performance.now(),ms=reduce?0:auto?1800:750;
+   function tick(ts){
+    let f=ms?Math.min(1,Math.max(0,(ts-start)/ms)):1;
+    input.value=a+(b-a)*(auto?f:f*f*(3-2*f));refresh();
+    if(f<1)frame=requestAnimationFrame(tick);
+    else if(auto&&i<2)timer=setTimeout(()=>move(i+1,true),3600);
+    else btn(false)
+   }
+   tick(start)
+ }
+ input.oninput=()=>{halt();label(-1);refresh()};reset.onclick=()=>{input.value=initial;input.oninput()};
+ select.forEach((b,j)=>b.onclick=()=>move(j,false));
+ function start(){if(playing){halt();return}if(step===2||step===-1){input.value=input.min;refresh();move(0,true)}else move(+input.value===+src[step*3]?step+1:step,true)}
+ tabs.firstChild.onclick=start;play.onclick=start;label(-1);refresh();btn(false)
+}
+function checkup(base){
+ let q=questions[base];if(!q)return;
+ let [prompt,...options]=q,explain=options.pop(),pos=(+base.split('.')[0]*7+Number(base.split('.')[1])*2)%3;
+ options.splice(pos,0,options.shift());
+ let sec=node('section','checkup','<label>'+icon('circle-help')+' Quick check</label><h3>'+prompt+'</h3><div class="answers">'+options.map((v,i)=>'<button><span>'+('ABC'[i])+'</span><div>'+v+'</div></button>').join('')+'</div><div class="feedback" aria-live="polite"></div>');
+ $('.trap').before(sec);
+ let choices=Array.from(sec.querySelectorAll('.answers button')),fb=sec.lastChild;
+ choices.forEach((b,j)=>b.onclick=()=>{
+  let ok=pos===j;b.classList.add(ok?'yes':'no');
+  fb.innerHTML='<b>'+(ok?'Correct. ':'Try again. ')+'</b>'+(ok?explain:'Check the conditions in the rule above, then choose another answer.');
+  if(ok){choices.forEach(n=>n.disabled=true);fb.append(node('button','retry','Try again'));fb.lastChild.onclick=()=>{choices.forEach(n=>{n.disabled=false;n.classList.remove('yes','no')});fb.innerHTML=''}}
+ })
+}
+function buildRail(s,t,m,u){
+ let rail=$('#rail');rail.innerHTML='';
+ if(!u||!Number(t))return;
+ let heads=m?all('.problem'):[$('#lab,#live'),$('.rule'),$('article>h2'),all('article>h2')[1],...all('.example'),$('.checkup'),$('.trap')];
+ const names=m?['Warm-up','Standard','Challenge']:['Interactive graph','Key results','Recognition','Method','Example 1','Example 2','Quick check','Exam traps'];
+ rail.innerHTML='<label>On this page</label>';
+ let entries=[];heads.forEach((h,i)=>{if(h){let b=node('button','',names[i]);b.dataset.jump=i;rail.append(b);entries.push([h,b]);b.onclick=()=>h.scrollIntoView({behavior:reduce?'instant':'smooth',block:'start'})}});
+ rail.insertAdjacentHTML('beforeend','<hr><button data-go="'+s+'.guide">'+icon('route')+'Method guide</button><button data-go="'+s+'.sheet">'+icon('sigma')+'Formula sheet</button><button class="noteitem">'+icon('pen-line')+'My notes</button>');
+ rail.lastChild.onclick=()=>openPanel('journal');
+ let active=-1;
+ function spy(){if(rail.offsetWidth===0)return;let n=0;entries.forEach(([h],i)=>{if(h.getBoundingClientRect().top<innerHeight*.37)n=i});if(active!==n){entries.forEach(([,b],i)=>b.classList.toggle('here',i===n));active=n}}
+ window.addEventListener('scroll',spy,{passive:true});cleanup.push(()=>window.removeEventListener('scroll',spy));spy()
+}
+function enhance(s,t,m,u){
+ let id=s+'.'+t;
+ $('#lessonhead').hidden=!u||!Number(t);
+ $('#crumb').innerHTML=u?'MAT187<span>/</span>Unit '+s+'<span>/</span>'+u.title:'MAT187<span>/</span>'+general[current];
+ if(u&&Number(t)){
+  $('article>label').remove();$('#kicker').textContent='Lesson '+id;
+  document.title=id+' · '+u.items[t-1]+' · MAT187';
+  if(!m){
+   $('.rule label').insertAdjacentHTML('afterbegin',icon('book-marked'));
+   $('.trap label').insertAdjacentHTML('afterbegin',icon('triangle-alert'));
+   all('.example').forEach(makeWalk);checkup(id);related(s,t);
+   if($('#lab,#live'))attachScene($('#lab,#live'));
+  }
+ }else document.title=$('article h1').textContent+' · MAT187';
+ $('#flag').setAttribute('aria-pressed',saved.has(current));$('#journal').classList.toggle('hasnotes',!!notes[current]);
+ if(current==='index')overview();buildRail(s,t,m,u);symbols();
+ let article=$('article');article.style.animation='none';void article.offsetHeight;article.style.animation='';
+ let active=$('nav [aria-current=true]');if(active&&active.getBoundingClientRect().bottom>innerHeight-80)$('aside').scrollTop=active.offsetTop-180;
+}
+let saved=new Set(),notes={},fontSize=18,legacy=false;
+const noteKey='mat187-notebook';
+try{const x=JSON.parse(localStorage.getItem(noteKey));if(x){saved=new Set(x.saved);notes=x.notes; fontSize=x.fontSize;reduce=x.reduce||reduce}}catch{}
+function keep(){try{localStorage.setItem(noteKey,JSON.stringify({saved:[...saved],notes,fontSize,reduce}));return true}catch{return false}}
+function prefs(){document.documentElement.style.setProperty('--font',fontSize+'px');document.body.classList.toggle('quiet',reduce)}
+function pageName(id){let [s,t,m]=id.split('.');return !+s?general[id]:(t==='sheet'?'Unit '+s+' · Formula sheet':t==='guide'?'Unit '+s+' · Method guide':s+'.'+t+'　'+toc[s-1].items[t-1]+(m?' · Practice':''))}
+const directory=Object.keys(content).filter(k=>!k.endsWith('.p')).map(id=>[id,pageName(id)]);
+let lookup={};
+function openPanel(view){
+ const dialog=$('#panel'),box=$('#body');box.replaceChildren();
+ $('#modalTitle').textContent={find:'Search the course',journal:'My notebook',reader:'Reading preferences'}[view];
+ function links(items,container){
+  container.replaceChildren();items.forEach(([d,title])=>{let a=node('button','linkresult','');a.dataset.go=d;a.textContent=title;a.insertAdjacentHTML('beforeend',icon('arrow-up-right'));container.append(a)})
+ }
+ if(view==='find'){
+  box.innerHTML='<input type="search" id="query" placeholder="Topic, formula or keyword" aria-label="Search the course"><div id="matches"></div>';
+  let input=$('#query');input.oninput=()=>{
+   let term=input.value.toLowerCase().trim(),hit=directory.filter(([id,v])=>v.toLowerCase().includes(term)),more=[];
+   if(term.length>1)more=directory.filter(([id,v])=>{if(!id.match(/^\d+\.\d+$/)||v.toLowerCase().includes(term))return false;
+    if(!lookup[id])lookup[id]=content[id].replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').toLowerCase();
+    return lookup[id].includes(term)});
+   links([...hit,...more],$('#matches'));if(!$('#matches').childElementCount)$('#matches').textContent='No matches. Try a shorter keyword.'
+  };input.oninput();input.onkeydown=e=>{if(e.key==='Enter')$('#matches button')?.click()}
+ }else if(view==='journal'){
+  box.innerHTML='<h3></h3><textarea rows="5" placeholder="A method to remember, a question to revisit…" aria-label="Page notes"></textarea><div class="status" aria-live="polite">Notes are saved in this browser.</div><h3>Bookmarks and notes</h3><div id="matches"></div>';
+  box.firstChild.textContent=pageName(current);let field=$('textarea');field.value=notes[current]||'';
+  const refresh=()=>{let ids=[...new Set([...saved,...Object.keys(notes)])].filter(id=>Object.hasOwn(content,id));links(ids.map(id=>[id,(saved.has(id)?'★  ':'')+pageName(id)]),$('#matches'));if(!ids.length)$('#matches').textContent='Bookmark a page or write a note to keep it here.'};
+  refresh();field.oninput=()=>{if(field.value.trim())notes[current]=field.value;else delete notes[current];$('.status').textContent=keep()?'Saved locally':'Storage unavailable. Keep a copy of your notes.';refresh();$('#journal').classList.toggle('hasnotes',!!notes[current])}
+ }else{
+  box.innerHTML='<div class="row"><span>Lesson text size</span><div class="sizes"></div></div><label class="mark"><input type="checkbox"> Reduce motion</label><button data-print>'+icon('printer')+' Print current page</button>';
+  [16,18,20,22].forEach(n=>{let b=node('button','',n+'');b.setAttribute('aria-pressed',n===fontSize);b.onclick=()=>{fontSize=n;prefs();keep();all('.sizes button').forEach(c=>c.setAttribute('aria-pressed',c===b))};$('.sizes').append(b)});
+  let c=box.querySelector('input');c.checked=reduce;c.onchange=()=>{reduce=c.checked;prefs();keep()}
+ }
+ dialog.showModal();box.querySelector('input,textarea')?.focus()
+}
+function plate(n){
+ const color=n%2?'#1a6557':'#b24f2b',tint=n%2?'#e5efe8':'#f7e8dc',P=Math.PI;
+ let out='<svg viewBox="0 0 140 96" aria-hidden="true" class="plate" style="background:'+tint+';color:'+color+'">';
+ let L=(pts,opacity=1,w=1.2,fill='none')=>{out+='<polyline points="'+pts.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join(' ')+'" stroke="currentColor" stroke-width="'+w+'" opacity="'+opacity+'" fill="'+fill+'" stroke-linejoin="round"/>'};
+ const range=k=>Array.from({length:k},(_,i)=>i),curve=(f,a,b,k=84)=>range(k+1).map(i=>f(a+(b-a)*i/k));
+ let dot=(x,y)=>{out+='<circle cx="'+x+'" cy="'+y+'" r="2.4" fill="currentColor"/>'};
+ if(n===1){
+  let f=x=>[16+108*x,71-45*Math.sin(P*x)*(.7+x)];
+  for(let i=0;i<12;i++){let [x,y]=f(i/12);L([[x,76],[x,y],[x+9,y],[x+9,76]],.5,1)}
+  L([[12,76],[128,76]],.7);L(curve(f,0,1),1,2)
+ }else if(n===2){
+  let f=x=>[x,77-62/(1+(x-17)/13)];for(let i=17;i<124;i+=4)L([f(i),[i,77]],.34,2);
+  L([[17,13],[17,77],[126,77]],.6);L(curve(f,17,124),1,2)
+ }else if(n===3){
+  for(let i=0;i<=13;i++){let x=17+i*7.4,r=7+29*Math.sin(i/13*P*.7);L(curve(t=>[x+.33*r*Math.cos(t),48+r*Math.sin(t)],0,2*P),.35+.6*i/13)}
+ }else if(n===4){
+  for(let x=15;x<130;x+=14)for(let y=14;y<90;y+=14){let a=Math.atan((48-y)*-.053);L([[x-5*Math.cos(a),y-5*Math.sin(a)],[x+5*Math.cos(a),y+5*Math.sin(a)]],.45)}
+  L(curve(x=>[x,48+32*Math.exp(-(x-15)/26)],15,128),1,2.5);
+  L(curve(x=>[x,48-35*Math.exp(-(x-15)/26)],15,128),1,1.8)
+ }else if(n===5){
+  for(let i=0;i<4;i++)L(curve(t=>[70+(54-7*i)*Math.cos(3*t)*Math.cos(t),48+(44-6*i)*Math.cos(3*t)*Math.sin(t)],0,P,230),.95-.15*i,1.6)
+ }else if(n===6){
+  L([[10,48],[132,48]],.45);let q=range(11).map(i=>[15+11*i,48+31*(-.8)**i]);L(q,.6);q.forEach(a=>dot(...a))
+ }else if(n===7){
+  let x=31,y=10,w=77,h=77;for(let i=0;i<8;i++){L([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],.8);if(i%2===0){w/=2; x+=w}else{h/=2;y+=h}}
+ }else if(n===8){
+  for(let i=0;i<7;i++){L(curve(t=>[70+53*Math.cos(t),48+(37-5*i)*Math.sin(t)],0,2*P),.32+.08*i)}
+  dot(17,48);dot(123,48);dot(70,48)
+ }else{
+  for(let j=0;j<4;j++)L(curve(x=>{let s=x,h=x;for(let k=1;k<=j;k++){h*=-x*x/(2*k*(2*k+1));s+=h}return [70+x*18,48-13*s]},-3,3),.32+j*.2,j===3?2.4:1.2)
+ }
+ return out+'</svg>'
+}
+function overview(){
+ const art=$('article');art.querySelectorAll('section').forEach((sec,i)=>{
+ let title=sec.querySelector('h2'),meta=sec.querySelector('label'),links=sec.querySelector('.jump');
+ let details=node('details','catalog','<summary>'+plate(i+1)+'<span><small>'+meta.textContent+'</small><strong>'+title.textContent+'</strong></span>'+icon('chevron-down')+'</summary>');
+ let row=node('div','cataloglinks','<button data-go="'+(i+1)+'.guide">'+icon('route')+'Method guide</button>');
+ row.append(sec.lastChild);details.append(links,row);sec.replaceWith(details)
+ });
+}
+function related(s,t){
+ const j=+t-1,u=toc[s-1],near=new Set(),box=node('div','lessonback','');
+ let id=s+'.'+t;
+ let h=all('article>h2').at(-1);if(!h||!h.textContent.includes('Connections'))return;
+ let str=h.nextElementSibling.textContent;
+ for(let hit of str.matchAll(/\b(?:Unit (\d)|([1-9]\.\d{1,2}))\b/g))near.add(hit[2]||hit[1]+'.1');
+ const pairs={'1.1':'3.9','1.2':'1.7','1.3':'1.4','2.1':'7.6','2.4':'7.5','3.4':'3.5','3.7':'5.5','4.5':'4.6','4.6':'4.8','4.14':'4.15','4.15':'9.16','5.2':'5.10','5.5':'5.13','6.7':'7.1','7.1':'6.2','7.6':'2.1','7.9':'2.6','7.11':'9.13','7.13':'8.2','8.3':'8.4','8.8':'9.8','9.1':'9.12','9.12':'7.11','9.16':'4.15'};
+ if(pairs[id])near.add(pairs[id]);near.delete(id);
+ if(!near.size&&j>0)near.add(s+'.'+j);
+ for(let d of near){if(!content[d]||!/^\d+\.\d+$/.test(d))continue;let a=node('button','','');a.dataset.go=d;a.textContent=pageName(d);a.insertAdjacentHTML('beforeend',icon('arrow-up-right'));box.append(a)}
+ if(box.childElementCount)h.nextElementSibling.after(box)
+}

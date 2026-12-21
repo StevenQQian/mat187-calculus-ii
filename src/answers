@@ -1,0 +1,341 @@
+0 5exp(x)+2cos(x)+C|Keep $5e^x$ unchanged. For the second term, choose $k$ so that $(k\cos x)^{\prime}=-2\sin x$. Then add the integration constant.
+1 8+ln(3)|Evaluate $x^2+\ln x$ at both endpoints and subtract.
+2 Displacement:3;Distance:5|Split the distance integral at $t=1$ and add the magnitudes of the two changes.
+3 sin(x^3)+C|The entire factor $3x^2dx$ becomes $du$. Which function differentiates to cosine?
+4 ln(5/4)/2|The new endpoints are 4 and 5. Remember the half from $du=2x\,dx$.
+5 (1+x^2)^(5/2)/5-(1+x^2)^(3/2)/3+C|Use $x^2=u-1$ to obtain $\frac12\int(u^{3/2}-u^{1/2})du$.
+6 x*ln(x)-x+C|In $uv-\int v\,du$, the factor $x$ cancels the reciprocal in $du$.
+7 pi|After parts, evaluate $[-x\cos x]_0^\pi$ and add the integral of cosine.
+8 x^3*ln(x)/3-x^3/9+C|The primitive of $x^2$ supplies $x^3/3$. Multiply by $1/x$ in the remaining integral.
+9 x^2*sin(x)+2x*cos(x)-2sin(x)+C|Pair $x^2,2x,2$ with the first three primitives of cosine using alternating signs.
+10 x*(ln(x))^2-2x*ln(x)+2x+C|The first application of parts leaves $-2\int\ln x\,dx$. Use parts again.
+11 exp(2x)*(2sin(x)-cos(x))/5+C|After two applications, move $-I/4$ to the left and collect the exponential terms.
+12 sin(x)-sin(x)^3/3+C|After saving one cosine, the remaining square becomes $1-u^2$.
+13 pi/2|The double-angle cosine integrates to zero over these bounds.
+14 3x/8+sin(2x)/4+sin(4x)/32+C|Expand $(1+\cos2x)^2/4$ and halve the cosine square again.
+15 tan(x)-x+C|Write the square as a derivative of tangent minus one.
+16 -cot(x)^4/4+C|Replace the entire cosecant square times $dx$ by $-du$.
+17 -cos(7x)/14-cos(3x)/6+C|Use frequencies 7 and 3. Divide each primitive by its frequency and keep the factor one half.
+18 asin(x/4)+C|After cancellation only $d\theta$ remains. Solve $x=4\sin\theta$ for the angle.
+19 pi|The transformed integral is $4\int_0^{\pi/2}\cos^2\theta\,d\theta$. Reduce the square.
+20 x/(4sqrt(x^2+4))+C|The transformed integrand is $\cos\theta/4$. Recover sine from a triangle with legs $x$ and 2 for positive $x$, retaining its sign in general.
+21 ln(abs(x))-ln(abs(x+1))+C|The coefficients of $1/x$ and $1/(x+1)$ have opposite signs. Use absolute values in both logs.
+22 x^2/2+x+2ln(abs(x-1))+C|The quotient is $x+1$. Integrate the remainder $2/(x-1)$ separately.
+23 ln(4/3)+1/2|The three fractions are $-1/x+1/(x-1)+1/(x-1)^2$. Evaluate the resulting primitive at 3 and 2.
+24 atan(x/3)/3+C|Scale $x$ by 3 and account for the factor of 3 from $dx$.
+25 ln(x^2+4x+8)-atan((x+2)/2)/2+C|The numerator is one less than the derivative. Complete the square to $(x+2)^2+4$ for the remaining term.
+26 2ln(abs(x))-ln(x^2+1)+atan(x)+C|The split is $2/x+(-2x+1)/(x^2+1)$. Integrate the two quadratic-numerator terms separately.
+27 16|The odd part cancels on symmetric bounds. Multiply the constant by the interval width.
+28 atan(exp(x))+C|The denominator becomes $1+u^2$ and the numerator becomes $du$.
+29 (x^2-1)*exp(x^2)/2+C|The substitution gives $\frac12\int ue^u du$. Choose the algebraic factor to differentiate.
+30 1|Evaluate $-e^{-x}$ at the cutoff and at zero, then send the cutoff right.
+31 1/2|At the lower cutoff $-R$ the exponential is $e^{-2R}$. Include the scale factor from the exponent.
+32 2|Both halves contribute the same area as the integral of $e^{-x}$ from zero to infinity.
+33 3/2|The new exponent is $2/3$. Divide by it before taking the lower limit to zero.
+34 !Diverges/Converges|As the upper cutoff approaches 2, inspect the sign of $-\ln(2-x)$.
+35 -1|The term $x\ln x$ tends to zero at the lower limit, so only the upper evaluation remains.
+36 !Diverges/Converges|Does $\ln R$ settle at a finite value as $R$ grows?
+37 !Diverges/Converges|Compare the running integral $1-\cos R$ along even and odd multiples of $\pi$.
+38 !Absolutely convergent/Conditionally convergent/Divergent|Compare the absolute value to a power with exponent 2 at infinity.
+39 4|Evaluate $4x^{1/4}$ between a positive cutoff and one.
+40 !Diverges/Converges|Does $2\sqrt R-4$ have a finite limit?
+41 Range of q:~(1,infty)|Solve $2q-3>-1$. Check equality separately.
+42 !Converges/Diverges|Integrate the exponential upper bound from one to infinity.
+43 !Diverges/Converges|The lower benchmark is a positive constant times $1/x$.
+44 !Converges/Diverges|Use $x^{-1/2}$ as an upper bound near zero. The threshold reverses at this endpoint.
+45 Ratio limit:1/2;Integral:!Converges/Diverges|Divide the ratio numerator and denominator by $x^2$. The benchmark is integrable at infinity.
+46 !Converges/Diverges|After dividing by the benchmark, the ratio tends to one. Use the exponent rule near zero.
+47 !Diverges/Converges|Multiply by $x$, then divide through by $x^2$ to evaluate the ratio.
+48 !Diverges/Converges|Failure at even one improper end is enough. Compare to $1/x$ near zero.
+49 !Converges/Diverges|Both ends have a reciprocal square-root singularity after shifting to distance from the endpoint.
+50 Range of p:~(-1,1)|Intersect the two requirements $p<1$ and $p+2>1$.
+51 4|Evaluate the primitive $x^2$ at two and zero.
+52 32/3|The even gap is $4-y^2$. Double the integral from zero to two.
+53 2*(sqrt(2)-1)|The second area mirrors the first. Evaluate twice the change in $\sin x+\cos x$ on the first interval.
+54 4/3|Integrate $4x^2$, keeping the 4 outside.
+55 7sqrt(3)/12|Multiply the change in $(1+x)^3/3$ by $\sqrt3/4$.
+56 1/30|Integrate $x^2-2x^3+x^4$ term by term.
+57 pi/3|Use the disk area $\pi x^2$.
+58 32pi/5|Square the radius $y^2$, then integrate in $y$.
+59 10pi/3|The farther edge switches at 1. Integrate a constant disk area first and then $\pi x^2$.
+60 16pi|Subtract the inner squared radius from the outer and multiply by width two and by $\pi$.
+61 4pi/3|The squared radius difference expands to $2x+x^2$.
+62 13pi/15|Use outer radius $1+x^2$ and inner radius 1. Expand before integrating.
+63 4pi|The shell height is one. Integrate the circumference over the radius.
+64 4pi/3|The shell product before multiplying by $2\pi$ is $(2-x)x$.
+65 pi/2|Multiplying the radius by the height yields $x-x^3$.
+66 pi/2|The radius squared is simply $x$. Multiply the area under that line by $\pi$.
+67 2pi/5|Multiply the shell radius $x$ by $x^3$ before integrating.
+68 pi/2|Integrate $2\pi x(1-x^2)$ only over the nonnegative half.
+69 4|With zero slope, arc length equals the width of the interval.
+70 3sqrt(5)|Multiply $\sqrt{1+2^2}$ by the change in $y$.
+71 14/3|The length density becomes $\sqrt{1+x}$. Use the power rule with $u=1+x$.
+72 12pi|Multiply the circumference $6\pi$ by the length of the cylinder.
+73 3pi*sqrt(2)|The slant factor is $\sqrt2$. Multiply it by $2\pi x$ before integrating.
+74 pi*(5sqrt(5)-1)/6|Under the substitution the limits are 1 and 5. Integrate $\sqrt u$ with the prefactor $\pi/4$.
+75 Work (J):24|The force and displacement point the same way, so multiply their magnitudes.
+76 Work (J):2.5|Insert 0.25 m into $kb^2/2$.
+77 Extra work (J):5|Find $k$ from $4=k(0.2)^2/2$, then use the difference of squared extensions.
+78 Work (J):147|The weight is $5(9.8)$ newtons. Multiply it by the lift distance.
+79 Work (J):100|The mass element at depth $s$ travels $s$. Integrate $2s$ from zero to ten.
+80 Work (J):235200|Multiply the weight per metre by $[5y-y^2/2]_0^2$.
+81 8|Compute the change in $2x^2$ from one to three, then divide by two.
+82 1/ln(2)|The endpoint exponential values differ by one. Divide by the actual width.
+83 Smaller point:-2/sqrt(3);Larger point:2/sqrt(3)|The mean is $4/3$. Take both roots of $c^2=4/3$.
+84 15|Multiply the density by the length.
+85 26/3|Evaluate the cubic primitive at both ends, including the lower contribution.
+86 3|Evaluate the mass integral with $k$ outside. Set it equal to 12.
+87 5|Divide $[x^2/2]_2^8$ by the length.
+88 7/6|Integrate $x+x^2$ for the moment, then divide by the mass 4.
+89 Centroid x:3/4;Centroid y:3/10|Use $M=1/3$. Divide the moments $1/4$ and $1/10$ separately by this mass.
+90 Order:2;Type:!Linear/Nonlinear|Read the highest derivative. Each occurrence of the unknown or its derivatives must have power one for linearity.
+91 Order:1;Type:!Nonlinear/Linear|A power of $y$ affects linearity but does not change the highest derivative.
+92 Derivative in t:1/(1-t)^2;Solves on intervals avoiding 1:!Yes/No|Two negative signs cancel in the chain rule. Compare the derivative with the square of the original function.
+93 y(t):3t-5|Determine the constant in $3t+C$ using the value at $t=2$.
+94 y(t):t^2-t+4|The first integration gives $2t-1$. The second constant is the initial position.
+95 y(t):ln(abs(t))+3;Maximal interval:~(-infty,0)|Use the real logarithm of the absolute value. Stay on the side of zero containing the initial time.
+96 Q′ as a number:-4;Q(0):50;Amount Q(t):50-4t|The slope is constant and negative. Use the starting value for the intercept.
+97 P′ in terms of P:0.03P;P(0):200;Population P(t):200exp(0.03t)|Convert the percentage to a decimal. Exponential growth multiplies the starting amount by $e^{kt}$.
+98 7|Set input equal to the loss evaluated at 70.
+99 -6|Multiply the two signed coordinates.
+100 Smaller y:-2;Larger y:2|Solve $y^2=4$ using both signs.
+101 !Local minimum/Local maximum/Neither|At this point $y'=0$. Evaluate $y''=y'-2t$ and inspect its sign.
+102 2.4|Multiply the old value by the factor $1+h$.
+103 0.25|The second slope uses the new time 0.5 and unchanged height zero.
+104 Interval of h:~(0,2/3)|Solve $-1<1-3h<1$ and reverse each inequality when dividing by a negative number.
+105 y(t):2exp(3t)|Exponentiate after separation and use the initial value as the multiplier.
+106 y(t):-sqrt(t^2+4)|The squared solution is $t^2+4$. Choose the sign at zero to satisfy the data.
+107 Constant solution:0;Other family using C for pole time:1/(C-t);Restriction:!Stay on one side of C/Cross C freely/Include C as an endpoint value|For nonzero solutions integrate $y^{-2}dy=dt$. Solve for $y$, naming the blow-up time $C$.
+108 !Attracting/Repelling/Semistable|The derivative of $5-y$ is negative, so the arrows on both sides point toward the root.
+109 !Repelling/Attracting/Semistable|A zero derivative test is inconclusive. On the negative side the flow moves left and on the positive side it moves right.
+110 1|Between the two equilibria the rate is positive. Uniqueness prevents crossing the first root above zero.
+111 Integrating factor (unit multiplier):exp(-3t)|Exponentiate an antiderivative of the coefficient of $y$.
+112 y(t) with arbitrary C:exp(t)/2+C*exp(-t)|Integrating $(e^ty)'=e^{2t}$ gives $e^{2t}/2+C$. Divide through by the integrating factor.
+113 y(t):t^3/2+t/2|Integrate $(y/t)'=t$ and use $y(1)=1$ before multiplying through by $t$.
+114 1/8|The elapsed time contains three half-lives. Apply a factor of one half three times.
+115 Time (years):5ln(3)|Solve $0.2t=\ln3$.
+116 Time (hours):4ln(5/4)/ln(2)|Use $k=\ln2/4$ in $kt=\ln(100/80)$.
+117 Smaller equilibrium:0;Larger equilibrium:80|The population factor and the remaining capacity factor can each vanish.
+118 Maximum rate:15|Evaluate the logistic rate at half capacity.
+119 Time in terms of r:ln(9)/r|The ratio $P/(K-P)$ increases from $1/3$ to 3. Take the logarithm of the factor of change.
+120 -4|The gap is 20 degrees. Multiply it by the signed cooling coefficient.
+121 20|A negative gap of 20 degrees in magnitude shrinks to one quarter of its original size. Restore the ambient temperature.
+122 20|Expand $(50-A)^2=(80-A)(35-A)$. The quadratic terms cancel.
+123 Loss magnitude (g/min):0.4|Multiply grams per litre by litres per minute, taking a positive magnitude.
+124 Time (minutes):15|Set the decreasing volume $30-2t$ equal to zero.
+125 M(t) in grams:200(1-exp(-0.1t))|The equilibrium mass is 200 g. Its difference from the actual mass decays with coefficient 0.1.
+126 3|Balance the constant driving term with the speed-dependent resistance.
+127 Time:2ln(2)|Use $-0.5t=\ln(1/2)$.
+128 Distance:4|Integrate $12e^{-3t}$ from zero to infinity. The upper exponential tends to zero.
+129 y(t) using A for growing and B for decaying:A*exp(3t)+B*exp(-3t)|The two characteristic roots are opposite numbers. Use each as the exponent multiplier in a separate term.
+130 y(t):(1+3t)exp(-3t)|The repeated-root form is $(A+Bt)e^{-3t}$. At zero, $A=1$ and $B-3A=0$.
+131 y(t):-2cos(2t)+sin(2t)|At the specified time the sine is one and cosine is zero. The derivative includes a factor of two.
+132 Angular frequency (rad/s):3|Use the square root of stiffness divided by mass.
+133 !Overdamped/Underdamped/Critically damped/Undamped|Evaluate $c^2-4mk$. A positive value gives distinct real characteristic roots.
+134 x(t):(cos(t)-cos(2t))/3|Use $x_p=\cos t/3$. The free cosine term must cancel the initial displacement.
+135 y in terms of x:3x+1;Range of x:~[0,infty);Direction:!Right/Left|The first coordinate equals the parameter, so both its range and direction carry through unchanged.
+136 x in terms of y:y^2;Range of y:~[-1,1];Direction:!Upward/Downward|Use the parameter bounds for $y$ and follow them from the negative to the positive endpoint.
+137 Circle radius:1;Full turns:2;Orientation:!Counterclockwise/Clockwise|The angle advances from zero to $4\pi$. Divide by a full rotation and check the initial vertical velocity.
+138 2|Evaluate the derivative ratio $2t/3$.
+139 Tangent:!Vertical/Horizontal/Oblique;Constant coordinate:1|The initial velocity is vertical. The tangent passes through the starting point.
+140 Tangent:!Horizontal/Vertical/Oblique;Constant coordinate:0|Once $y=x^2$ is known, differentiate it at $x=0$.
+141 2|The slope is $2t$. Differentiate again and divide by $dx/dt$.
+142 2|The first slope is $-2t$. Divide its derivative by the horizontal rate $-1$.
+143 !Concave down/Concave up/Neither|The slope is $e^{-t}$. Its derivative is negative and the horizontal rate is positive.
+144 1|The signed width is twice the parameter increment. Integrate $2t$.
+145 1/3|The parameter moves left, so change the sign of the signed area to get the geometric area.
+146 pi|The orientation is clockwise, so use the positive integral of $\sin^2t$ over one full period.
+147 4|A unit-speed trajectory covers the parameter interval length.
+148 2pi|The speed is two. Multiply it by the duration $\pi$.
+149 8|Speed is $2|t|$. The trips to the origin and back have equal length.
+150 Horizontal component:3;Vertical component:2|Differentiate each coordinate first, then evaluate at one.
+151 Horizontal component in t:-cos(t);Vertical component in t:-sin(t)|Differentiate the velocity $(-\sin t,\cos t)$ component by component.
+152 -2|The dot product is $-10$. Divide it by the speed rather than its square.
+153 x:-3;y:0|At angle $\pi$ the direction vector is $(-1,0)$.
+154 Radius:4;Angle in [0, 2π):3pi/2|The point is on the negative vertical axis, three quarters of the way around the circle.
+155 Centre x:2;Centre y:0;Radius:2|Complete the square in $x^2-4x+y^2=0$. Report the centre and radius of the Cartesian circle.
+156 Centre x:3;Centre y:0;Radius:3|Complete the square in $x^2-6x+y^2=0$.
+157 8|An even integer frequency produces twice that many petals.
+158 Start angle in [0, 2π]:2pi/3;End angle:4pi/3|Find the angles where cosine equals $-1/2$. The inner loop passes through angle $\pi$.
+159 Reflection axis:!Vertical/Horizontal/Both/Neither|Replacing the angle by $\pi-\theta$ preserves the sine and reverses only the horizontal coordinate.
+160 Common x:1/2;Lower y:-sqrt(3)/2;Upper y:sqrt(3)/2|Both points have unit radius and cosine one half. Use both signs for sine.
+161 !Entire circle/Only the pole/No intersection/Two points|Replacing a negative radius by its positive magnitude and adding $\pi$ yields the same point.
+162 Tangent:!Vertical/Horizontal/Oblique;Constant coordinate:3|The radius is constant. The initial point lies on the positive horizontal axis.
+163 -2/pi|The horizontal derivative is $-\pi/2$ and the vertical derivative is one. Take their ratio in slope order.
+164 Tangent:!Horizontal/Vertical/Oblique;Constant coordinate:0|At the pole the velocity is $(2,0)$, so use the coordinate that stays fixed to first order.
+165 3pi/2|The angle is one sixth of a turn. Scale the disk area by that fraction.
+166 pi^3/6|Integrate $\theta^2/2$ between zero and $\pi$.
+167 pi/2|Multiply the integral of $\sin^2(2\theta)/2$ between zero and $\pi/2$ by four.
+168 5pi|Both are complete circles. Use the difference of their squared radii times $\pi$.
+169 pi/3+sqrt(3)/2|After symmetry the area equals the integral of $1+2\cos(2\theta)$ from zero to $\pi/3$.
+170 2pi/3-sqrt(3)/2|Subtract the area outside the unit circle, $\pi/3+\sqrt3/2$, from the entire shifted disk.
+171 2pi|The constant length density is four, and the angle spans $\pi/2$.
+172 sqrt(2)|Both the radius and its derivative equal $e^\theta$. Pull the resulting constant factor outside the integral.
+173 (sqrt(2)+ln(1+sqrt(2)))/2|Use the secant-cubed primitive between 0 and $\pi/4$. Evaluate the product and log terms separately.
+174 -1/3|The index is odd, so the numerator is negative.
+175 135|Use three multiplications by the common ratio, starting at index two.
+176 a(n):4-4/2^n|The deviation from four halves each step and starts at negative four.
+177 7|The reciprocal term vanishes as the index grows.
+178 !Diverges/Converges|Compare the values at even and odd multiples of $\pi$.
+179 Smallest integer N:10001|The error condition is strict. Squaring the reciprocal inequality gives $n>10000$.
+180 0|The exponential eventually outgrows every fixed power.
+181 0|The continuous derivative ratio is $2/\sqrt x$. Take its limit.
+182 exp(3)|The logarithm tends to three. Undo the logarithm to get the original limit.
+183 0|The factor $1/\sqrt n$ bounds the magnitude on both even and odd indices.
+184 3|The oscillation divided by $n$ contributes an error of at most $1/n$.
+185 0|Multiplying the small-angle bound by $n$ leaves an upper magnitude of $1/n$.
+186 !Strictly decreasing/Strictly increasing/Constant/Neither|The denominator stays positive and increases at each step.
+187 First n with a(n+1) greater than a(n):3;Eventual behaviour:!Increasing/Decreasing/Constant|Solve $(n+1)/3>1$ strictly. A tie does not count as an increase.
+188 First n of the decreasing tail:3|Check the sign of $1-\ln x$ and compare the values at two and three.
+189 Standard lower bound:1;Standard upper bound:3|Add two to both ends of the cosine bounds.
+190 Greatest lower bound:0;Maximum:1/2|Use $1+n^2\ge2n$ for the upper bound. Check the limit at infinity for the lower one.
+191 Minimum update on [1, 2]:3/2;Maximum update:2;Interval invariant:!Yes/No|The reciprocal reverses the ordering of the positive endpoints. Add one and compare the image interval to the original.
+192 Direction:!Increasing/Decreasing;Bounded above:!No/Yes|For any proposed ceiling choose an integer larger than it.
+193 Direction:!Decreasing/Increasing;Greatest lower bound:2;Limit:2|The positive reciprocal decreases to zero. Use the constant part as a floor.
+194 Product in n:1/(n+1);Limit:0|Cancel the numerator of each new factor against the preceding denominator.
+195 0|The index-$n$ term equals $(1/2)^n$.
+196 !Diverges/Converges|The update sends zero to one and one back to zero. Compare the even and odd tails.
+197 8/3|Solve $3L/2=4$. The error magnitude then shrinks by one half each step.
+198 First sum:2;Second sum:6;Third sum:12|Add 2, then 4 to the running total, then 6.
+199 !Diverges/Converges|The even and odd totals have different limits.
+200 1/3|The infinite total is four. Subtract the partial sum through index three.
+201 1|Use the starting term $1/2$ divided by one minus the ratio $1/2$.
+202 !Diverges/Converges|The magnitude of every term equals one. Check the necessary term condition.
+203 Interval of x:~(0,1)|Require $-1<2x-1<1$. Test what happens at equality.
+204 1/2|The negative part at each index cancels the positive part at the next. Keep the first positive term.
+205 !Diverges/Converges|The running total is $\ln(N+1)-\ln1$. Inspect the first term as $N$ grows.
+206 !Diverges/Converges|After cancellation the last square root survives. Does it have a finite limit?
+207 !Diverges/Converges|The terms alternate between two nonzero values.
+208 !Inconclusive/Proves convergence/Proves divergence|A zero limit meets the necessary condition but does not prove the series converges.
+209 Term limit:1/2;Series:!Diverges/Converges|After rationalization, divide numerator and denominator by $n$ and compare with zero.
+210 !Diverges/Converges|The exponent equals the boundary value one. The corresponding integral grows as a logarithm.
+211 !Converges/Diverges|The denominator has net exponent $2-1/2$. Compare that with one.
+212 Range of q:~(2/3,infty)|Require $q+1/3>1$. Equality would give a harmonic series.
+213 !Converges/Diverges|Integrate the exponential on the ray or notice a geometric ratio $e^{-1}$.
+214 !Converges/Diverges|Substitute $u=\ln x$ in the tail integral. The new power is $u^{-2}$.
+215 !Diverges/Converges|The substitution in the integral produces $du/u$. Check the upper limit of its logarithm.
+216 Integral-test upper bound:1/20|Use the tail integral of $x^{-2}$ with lower cutoff 20.
+217 Integral-test lower bound:1/50|Evaluate $1/(2b^2)$ using the first omitted index as $b$.
+218 Lower endpoint:19/12;Upper endpoint:7/4|Start with the partial sum $5/4$. Add the integrals beginning at three and two respectively.
+219 !Converges/Diverges|Compare to $1/n^3$ from above.
+220 !Diverges/Converges|The terms dominate $1/(5n)$. Use the harmonic test.
+221 !Diverges/Converges|The numerator is always at least one. Compare with $1/n$.
+222 !Converges/Diverges|Compute the ratio against $n^{-2}$. It tends to a positive finite constant.
+223 !Diverges/Converges|The radical behaves like $n^2$. Divide the term by $1/n$ to confirm.
+224 !Diverges/Converges|The limiting ratio to $1/n$ is $\lim_{u\to0}\sin(u)/u$.
+225 !Conditional/Absolute/Divergent|The alternating magnitudes decrease to zero. Check the absolute series with exponent one half.
+226 !Divergent/Conditional/Absolute|The magnitude tends to one, so alternating signs cannot yield convergence.
+227 !Conditional/Absolute/Divergent|The magnitudes decrease to zero, but their ratio to $1/n$ tends to one.
+228 Next-term bound:1/21|Use the first omitted index, one more than the last included index.
+229 Sign of S − S₇:!Negative/Positive/Zero|The next omitted term has even index in a series beginning with a positive term.
+230 Minimum N giving the strict next-term bound:100|Require $N+1>100$ and report the last included index.
+231 !Absolute/Conditional/Divergent|Taking absolute values leaves a geometric series with ratio one third.
+232 !Conditional/Absolute/Divergent|The magnitudes decrease to zero and are at least $1/n$.
+233 !Divergent/Conditional/Absolute|All odd terms vanish. At even indices the surviving subsequence gives the harmonic sum.
+234 !Diverges/Converges|The ratio $(n+1)/5$ grows without bound.
+235 !Converges/Diverges|The polynomial part of the ratio tends to one, while the exponential part contributes a factor one half.
+236 !Converges/Diverges|The ratio becomes $(1+1/n)^{-n}$. Compare its limit with one.
+237 !Diverges/Converges|The root is the unchanged base, larger than one.
+238 !Converges/Diverges|The root is $(n/(2n+1))^2$. Compare its limiting value with one.
+239 !Converges/Diverges|The two possible roots are $3/4$ and $1/4$. Use the larger one.
+240 !Diverges/Converges|The numerator and denominator have the same degree. Check the ratio of leading coefficients.
+241 !Absolute/Conditional/Divergent|After taking absolute values the ratio is $3/(n+1)$.
+242 !Conditional/Absolute/Divergent|Each signed component converges separately. Magnitudes are bounded below by $1/(2n)$ for $n\ge2$.
+243 -7|Solve $x+7=0$.
+244 1/2|For degree four the index is two. Use its factorial in the denominator.
+245 2|At the given input the first term is one and the ratio is one half.
+246 1/3|Determine the largest distance from zero compatible with $|3x|<1$.
+247 1|The ratio of successive coefficient magnitudes tends to one. Take its reciprocal.
+248 3|The condition is $|x-4|^2<9$. Take the positive square root for the radius.
+249 Interval:~(-2,0)|Solve $|x+1|<1$. The term magnitude at each boundary stays at one.
+250 Interval:~[4,6]|The radius is one. At either end, absolute values give the same convergent power benchmark.
+251 Interval:~(-1,5]|At the left endpoint the two alternating signs cancel. At the right the original alternating factor remains.
+252 !Diverges/Converges|Each even power of negative one equals one.
+253 !Absolute/Conditional/Divergent|The absolute series is a power benchmark with exponent two.
+254 At −2:!Conditional/Absolute/Divergent;At +2:!Divergent/Absolute/Conditional|The absolute series dominates the harmonic sum. Only one end has the alternating sign.
+255 Term at index n from 0:x^(2n);Interval:~(-1,1)|Raise the geometric ratio $x^2$ to the index. Its magnitude must be less than one.
+256 Term at index n from 0:(-x/4)^n/2;Interval:~(-4,4)|Keep the factor $1/2$ outside the power of the signed ratio.
+257 Term at index n from 0:((3-x)/3)^n/3;Interval:~(0,6)|The ratio is $-(x-3)/3$. The first term is $1/3$.
+258 Term at index n from 0:x^(n+1);Interval:~(-1,1)|Multiplying a geometric series by $x$ raises every power by one.
+259 Term at index n from 0:(-9)^n*x^(2n);Interval:~(-1/3,1/3)|The ratio is $-9x^2$. Solve the strict magnitude inequality.
+260 4|For degree eight set $3n+2=8$. Evaluate the coefficient $(-2)^n$.
+261 Derivative as a closed form:2x/(1-x^2)^2|Differentiate the geometric sum $(1-x^2)^{-1}$ and include the inner derivative.
+262 x/(1-x)^2|Differentiate $1/(1-x)$ then multiply by $x$ to restore each exponent.
+263 Term at index n from 2:n*(n-1)*x^(n-2)/2|After two differentiations of the geometric series divide by two.
+264 Term at index n from 0, excluding + C:x^(n+1)/(n+1)|Raise the exponent by one, then divide by the new exponent. The full primitive also needs an arbitrary constant.
+265 Term at index n from 0:x^(2n+1)/(2n+1)|The original geometric series has even powers. Integrating adds one to each exponent.
+266 At −1:!Diverges/Converges;At +1:!Diverges/Converges|At either endpoint the terms have a fixed sign and magnitudes $1/(2n+1)$.
+267 First index k:3;Term in x and k:x^k/(k-1)|Set $k=n+1$ and solve for the old index in the denominator.
+268 Term at index k from 0:2x^(2k);Interval:~(-1,1)|Odd powers cancel. Each even power occurs twice.
+269 2|Count nonnegative integer pairs satisfying $2j+3k=6$.
+270 1/12|Divide the first included term $1/16$ by $1-1/4$.
+271 ln(2)|Insert $x=1/2$ into $-\ln(1-x)$.
+272 3/4|Evaluate $2x^2/(1-x)^3$ at $x=1/3$.
+273 8+12(x-2)|Use the function value at two and the derivative $3x^2$ evaluated there.
+274 1.105|Evaluate $1+x+x^2/2$ at the specified input.
+275 0.91|Use the three terms $1-h+h^2$ with $h=0.1$.
+276 ln(2)+(x-2)/2|The slope is $1/2$. Multiply it by the signed displacement and add the centre value.
+277 1-(x-pi/2)^2/2|The linear coefficient is zero. Divide the second derivative value by two.
+278 1|The fourth derivative at one is 24. Divide by the fourth factorial.
+279 1-x^2/2|The second derivative of cosine at zero is negative one. Include the factorial.
+280 1+2x+2x^2+4x^3/3|Insert $2x$ in each of the first four exponential terms before collecting coefficients.
+281 x^2|The second nonzero term would have degree six, which is beyond the requested order.
+282 !Yes/No|The error bound tends to zero, so use the squeeze theorem.
+283 !No/Yes|At this input the terms are powers of two. Test whether they vanish.
+284 Ratio a(n+1) / a(n):3/(n+1);Limit of that ratio:0;First positive n with ratio at most 1/2:5|Cancel the shared factorial and powers. A fixed multiplier below one eventually forces the error to zero.
+285 1/24|Divide the fourth derivative at zero by $4!$.
+286 1-x^2+x^4/2|Use powers zero through two of $-x^2$ in the exponential expansion.
+287 exp(2)-3|Remove the constant and linear terms from the exponential series at two.
+288 -1/720|Use the sign of the third nonconstant cosine term and divide by six factorial.
+289 1-9x^2/2+27x^4/8|Replace the argument in $1-u^2/2+u^4/24$ by $3x$.
+290 0|The sum is the sine expansion at its first positive zero.
+291 1-x+x^2-x^3|Use powers zero through three of the signed geometric ratio.
+292 1/sqrt(5)|Solve $5x^2<1$ before extracting the radius.
+293 1/16|The first omitted term is $(1/2)^5$. Sum the geometric tail rather than using that term alone.
+294 x-x^3/3+x^5/5|Use the first three odd powers with alternating signs, each divided by its own exponent.
+295 ln(2)|Substitute one into the logarithmic series at its converging endpoint.
+296 Interval:~(-1,1)|The transformed input is $-x^2$. The lower log boundary is excluded.
+297 Linear term in x:x/3|Multiply the exponent by $x$.
+298 3|The first two descending factors are $-2$ and $-3$. Divide their product by two factorial.
+299 1-x^2-x^4/2|Substitute $-2x^2$ into $1+u/2-u^2/8$.
+300 x^2-x^4/6|Multiply $x-x^3/6$ by the outside factor.
+301 x^2-x^4/2|The second log term contributes a negative fourth-degree term after substitution.
+302 x-x^3/3+x^5/10|Integrate the terms $1,-t^2,t^4/2$ from zero to the upper bound.
+303 Remainder using xi for ξ:-sin(xi)*x^2/2|Evaluate the second derivative of sine at the intermediate point, then multiply by $x^2/2!$.
+304 !The fourth derivative vanishes/The third derivative vanishes/The centre must be zero|In the degree-three error formula the derivative order is one larger than the polynomial order.
+305 !No, it underestimates/Yes, it overestimates/It is exact|The third derivative is positive inside this interval. Determine the sign of the exact value minus the polynomial.
+306 Taylor bound using M=1:0.2^3/6|Use the quadratic polynomial, whose quadratic coefficient vanishes. The third derivative magnitude is at most one.
+307 Lagrange bound:0.005|Use $M=1$ for the second derivative magnitude. Multiply by the squared displacement and divide by two.
+308 Lagrange bound using maximum:0.1^3/0.9^4|The third derivative magnitude is largest at 0.9. Its factor of six cancels the factorial.
+309 Next-term bound:0.02|The next nonzero exponential term is quadratic with denominator two.
+310 Next-term bound:0.1^4/4|Use the first power beyond degree three and the matching logarithm denominator.
+311 !No/Yes|Substituting a negative displacement cancels the alternating sign change. Check all the resulting term signs.
+312 1/2|Subtract the cosine expansion from one and inspect the quadratic coefficient.
+313 -1/2|After cancellation of the linear term the first contribution is a negative quadratic.
+314 1/3|Subtract the cubic coefficients in $\sin x-x\cos x$ and use the cosine limit in the denominator.
+315 0.006|Multiply the uniform bound by the interval width of three.
+316 Integral estimate:0.2-0.2^3/6;Next error bound:0.2^5/120|The integrated approximation is cubic. Use the first omitted sine term at the upper endpoint.
+317 Minimum certified term count:200|For $m$ terms, require $4/(2m+1)<0.01$ and round to the first valid integer.
+318 Linearization in u:1-u|The value at the centre is one and the derivative there is negative one.
+319 Fractional change as decimal:0.01|In the linear model the fractional period change is half the fractional length change.
+320 Maximum absolute angle from cubic bound (rad):0.006^(1/3)|Solve $|\theta|^3\le0.006$ by taking a cube root.
+321 Work (J):3ln(5);Average force (N):3ln(5)/2|Set $u=1+x^2$ and change the bounds.|Multiply the logarithm difference by three. Divide work by total distance for the equivalent constant force.
+322 Mass:2;Balance point:1/3|Cut off the singularity at a positive $\epsilon$ for both integrals.|The first moment integrates $\sqrt x$. Divide that finite limit by total mass.
+323 Temperature (°C):24;Rate (°C/min):-6ln(2)/5|Measure temperature above ambient. How often does the gap halve?|Three half-lives pass. Use the remaining gap in $T'=-k(T-18)$.
+324 Slope:1;Vertical intercept:1;Area:32/3|Use the coordinate rates at the same parameter value.|For area integrate $y(t)x'(t)$, while for the tangent use the point at $t=1$.
+325 Limit:1;Smallest N:5|Write the first term and ratio of the geometric sum.|The remaining fraction after $N$ terms is $4^{-N}$. Check the two powers adjacent to 1000.
+326 Integral:1;Series:!Converges/Diverges|Try parts with $u=\ln x$ and $dv=x^{-2}dx$.|Check the upper boundary ratio $\ln R/R$ and verify the integrand decreases from index two onward.
+327 Shell radius in x:1-x;Shell height in x:x-x^2;Outer washer radius in y:1-y;Inner washer radius in y:1-sqrt(y);Volume:pi/6|The vertical axis is at one. Start by drawing a vertical strip, then a horizontal one.|For washers solve for $x$ between $y$ and $\sqrt y$. For shells multiply the circumference by the vertical gap. Integrate over the unit interval.
+328 y(t):t/2-1/4+exp(-2t)/4;Euler y(1):1/4;Absolute error:exp(-2)/4|Multiply by $e^{2t}$ and integrate the product using parts.|The first Euler slope vanishes. Evaluate the second at time one half, then compare to the exact solution.
+329 Mass M(t):40-32exp(-t/10);Time (minutes):10ln(4)|Volume stays constant. The outflow concentration is current mass divided by 40.|Solve $M'=4-M/10$ and use the target mass obtained from 0.8 g/L.
+330 Area:4pi;Perimeter:4pi|Use the interval from $-\pi/2$ to $\pi/2$ to trace the circle once.|Area uses half the squared radius. For length the sum of the squares of radius and radial derivative is constant.
+331 Limit:2;Error 2 − a(n):1/3^n;Sum:3/2|Find the fixed point, then subtract the recurrence from two.|The initial error is one. Find the multiplier of each successive error and sum the geometric tail from zero.
+332 Interval:~[-1,5);Function of x:-ln((5-x)/3)|Set $u=(x-2)/3$ and integrate the geometric series to generate the factor $1/n$.|At one boundary all terms are positive and at the other they alternate. Compare with the harmonic series.
+333 Terms:4;Estimate:1367/7500;Error bound:0.000064|Insert $u=1/5$ into the alternating log series.|Compare $1/((m+1)5^{m+1})$ to the tolerance, then sum through index $m$.
+334 Integral range:~(-1,1);Series range:~(-infty,1);Only series:~(-infty,-1]|Compare with $x^p$ at zero and $x^{p-2}$ at infinity.|Both tests need the tail condition. Only the integral needs the near-zero condition. Be careful with equality.
+335 x(t):2exp(-t)*sin(2t);First maximum time:atan(2)/2;Height:4exp(-atan(2)/2)/sqrt(5)|Complete the characteristic square and apply both initial values.|Set the velocity to zero using $\tan(2t)=2$. Select the first positive root and check the derivative changes sign.
+336 Area:2+pi/4;Cardioid arc length:4sqrt(2)|The allowed rays satisfy $\cos\theta\ge0$. Use symmetry about the horizontal axis.|For the area subtract squares. For length reduce $2+2\cos\theta$ to a half-angle square before taking the root.
+337 Classification:!Conditional/Absolute/Divergent;Next-term error bound:ln(102/101);Below 0.01:!Yes/No|The absolute terms are differences of consecutive logarithms.|Test their telescoping sum separately. Use $\ln(1+u)<u$ for $u>0$ to certify the alternating error.
+338 Three terms in x:x^3/3-x^7/42+x^11/1320;Estimate at 1:1/3-1/42+1/1320;Next-term bound:1/75600|Replace the sine argument by $t^2$, then integrate term by term.|The first omitted power before integration is 14. Its coefficient has denominator $7!$. Account for the extra denominator after integration.
+339 Total distance:3/2;Selected distance:3/(2(1+exp(-2)));Fraction:1/(1+exp(-2))|Solve for the positive velocity and integrate over one selected interval.|Factor out the first selected distance. The geometric ratio is $e^{-4}$. Divide the resulting sum by the total distance.
+340 Closed form in x:x*ln(1+x^2)-2x+2atan(x);Series term from n = 1:(-1)^(n-1)*x^(2n+1)/(n*(2n+1));Interval:~[-1,1];Sum:ln(2)-2+pi/2|Use parts for the closed form. Separately integrate the log series inside its radius.|At each endpoint the absolute series is bounded by a multiple of $1/n^2$. Evaluate the continuous closed form at one after justifying endpoint equality.

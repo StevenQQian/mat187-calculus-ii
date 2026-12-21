@@ -1,0 +1,39 @@
+01　Start here
+Check poles, bounds, symmetry and cancellation. Split at singularities and use limits. On symmetric bounds a continuous odd function integrates to zero. Double the positive half for an even function.
+On an interval with continuous integrand $f=F'$, $\int_a^b f=F(b)-F(a)$. Add $C$ to indefinite answers. Work on intervals of definition.
+#
+02　Primitive pairs
+$x^p\to x^{p+1}/(p+1)$ for $p\ne-1$ where the power rule holds. $1/x\to\ln|x|$.
+$e^x\to e^x$, $\sin x\to-\cos x$, $\cos x\to\sin x$.
+$\sec^2x\to\tan x$, $\csc^2x\to-\cot x$.
+$\sec x\tan x\to\sec x$, $\csc x\cot x\to-\csc x$.
+$\sec x\to\ln|\sec x+\tan x|$.
+For $a>0$, $1/(a^2+x^2)\to\arctan(x/a)/a$.
+$1/\sqrt{a^2-x^2}\to\arcsin(x/a)$ for $|x|<a$.
+#
+03　Inner derivative or product?
+For smooth substitutions and continuous outer functions, $u=g(x)$, $du=g'(x)dx$. Change both bounds to $g(a),g(b)$ or return to $x$ before evaluating.
+For continuously differentiable factors, $\int u\,dv=uv-\int v\,du$. Apply bounds to both terms. Differentiate logs, inverse trig or polynomials first if helpful.
+Table signs $+,-,+,\ldots$ until the derivative vanishes. If the original integral returns, collect it and solve.
+#
+04　Trig identities & decisions
+For nonnegative integer powers, odd sine → save one sine, $u=\cos x$. Odd cosine → save one cosine, $u=\sin x$. Both even → halve powers.
+$\sin^2x+\cos^2x=1$, $2\sin x\cos x=\sin2x$.
+$2\sin^2x=1-\cos2x$, $2\cos^2x=1+\cos2x$.
+$\sec^2x=1+\tan^2x$, $\csc^2x=1+\cot^2x$.
+Positive even secant power → save $\sec^2x$. Odd tangent with secant → save $\sec x\tan x$. Mirror for cotangent and cosecant with minus signs.
+With $D=A-B$, $S=A+B$,
+$2\sin A\cos B=\sin S+\sin D$.
+$2\sin A\sin B=\cos D-\cos S$.
+$2\cos A\cos B=\cos D+\cos S$.
+#
+05　Radicals · a positive
+$\sqrt{a^2-x^2}$ → $x=a\sin t$, $|t|\le\pi/2$.
+$\sqrt{a^2+x^2}$ → $x=a\tan t$, $|t|<\pi/2$.
+$\sqrt{x^2-a^2}$ → $x=\pm a\sec t$, $0\le t<\pi/2$. Match sign to $x$. Transform $dx$ too. Use $\sqrt{z^2}=|z|$.
+#
+06　Rational functions
+Try $Q'/Q\to\ln|Q|$ first. Divide if numerator degree ≥ denominator degree. Factor the remainder denominator over the reals.
+For each power $j=1,\dots,m$ include $A_j/(x-r)^j$ or $(B_jx+C_j)/Q^j$ for irreducible quadratic $Q$. Clear denominators and match coefficients.
+Split linear numerators into a multiple of $Q'$ plus a constant. Complete the square for the rest. Higher powers may need trig substitution.
+Check by differentiation. Keep excluded points.

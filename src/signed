@@ -1,0 +1,8 @@
+function draw(){
+ const t=+$('#time').value,u=Math.min(1,t),x=45+128*t,y=218-64*t;
+ $('#neg').setAttribute('d','M45 154V218L'+(45+128*u)+' '+(218-64*u)+'V154Z');
+ $('#pos').setAttribute('d',t>1?'M173 154L'+x+' '+y+'V154Z':'M173 154');
+ $('#barline').setAttribute('d','M'+x+' 154V'+y);$('#dot').setAttribute('cx',x);$('#dot').setAttribute('cy',y);
+ let value=n=>n===0?'0':String(+n.toFixed(4)).replace('-','−');
+ $('#lab output').textContent='T = '+t.toFixed(2);$('#net').textContent=value(t*t-2*t);$('#low').textContent=value(u*u-2*u);$('#high').textContent=(t>1?'+':'')+value(Math.max(t-1,0)**2);
+}

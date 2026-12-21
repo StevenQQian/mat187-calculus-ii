@@ -1,0 +1,15 @@
+<section id="lab" class="interactive"><div class="labtitle"><i data-icon="chart-no-axes-combined"></i><h3>Signed area and displacement</h3><button class="reset" title="Reset graph" aria-label="Reset graph" data-icon="rotate-ccw"></button></div>
+<div class="plottwo"><div class="diagram">
+<svg id="velocity" viewBox="0 0 460 250" role="img" aria-label="Velocity versus time. Area below the time axis subtracts from displacement.">
+<defs><pattern id="down" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="#f8d9c8"/><path d="M0 0V7" stroke="#cb6946" stroke-width="1.6"/></pattern>
+<linearGradient id="up" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#76bba7" stop-opacity=".82"/><stop offset="1" stop-color="#d5ece4"/></linearGradient></defs>
+<g stroke="#e7e5dc" stroke-width="1" fill="none"><path d="M45 26H435M45 58H435M45 90H435M45 122H435M45 186H435M45 218H435M109 26V218M173 26V218M237 26V218M301 26V218M365 26V218M429 26V218"/></g>
+<path id="neg" fill="url(#down)"/><path id="pos" fill="url(#up)"/><path d="M45 14V228 M32 154H444" fill="none" stroke="#827f73" stroke-width="1.2"/>
+<path d="M45 218L429 26" stroke="#2d534c" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+<path id="barline" stroke="#a64b2a" stroke-dasharray="4 4" stroke-width="1.5"/>
+<g font-size="13" fill="#716e65" text-anchor="middle"><text x="45" y="245">0</text><text x="173" y="245">1</text><text x="301" y="245">2</text><text x="429" y="245">3</text><text x="22" y="222">−2</text><text x="22" y="158">0</text><text x="22" y="94">2</text><text x="22" y="30">4</text></g>
+<g font-family="Georgia" font-style="italic" font-size="17" fill="#2d534c"><text x="66" y="45">v(t) = 2t − 2</text><text x="447" y="159">t</text></g>
+<circle id="dot" r="6.2" stroke="#fff" stroke-width="2.6" fill="#be522e"/></svg>
+<div class="legend"><span>Negative area</span><span>Positive area</span></div></div>
+<div class="readout"><label>Displacement</label><div id="net"></div><div id="netmath">NETMATH</div><div class="breakdown"><div>Below axis <b id="low"></b></div><div>Above axis <b id="high"></b></div></div></div></div>
+<div class="playbar"><button class="play" aria-label="Play animation"></button><label for="time">End time</label><input id="time" type="range" min="0" max="3" step=".01" value="2.25"><output for="time"></output></div></section>
