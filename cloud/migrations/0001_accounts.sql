@@ -21,3 +21,9 @@ CREATE TABLE mat187_sessions (
 );
 CREATE INDEX mat187_sessions_user ON mat187_sessions (user_id);
 CREATE INDEX mat187_sessions_expiry ON mat187_sessions (expires_at);
+-- A random key, made here and never shown, that signs the sign-in state.
+CREATE TABLE mat187_keys (
+  name TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+INSERT INTO mat187_keys VALUES ('state', lower(hex(randomblob(32))));

@@ -42,10 +42,10 @@ const marker = /const cloudApi="[^"]*";/; assert.match(html, marker);
 const [site, sitePort] = await listen((q, r) => { r.setHeader('Content-Type', 'text/html'); r.end(html.replace(marker, () => `window.syncDelay=150;const cloudApi="http://127.0.0.1:${apiPort}";`)) });
 const SITE = `http://127.0.0.1:${sitePort}/book/`;
 const state = fs.mkdtempSync(path.join(os.tmpdir(), 'mat187-')), bin = path.join(here, 'node_modules/.bin/wrangler');
-const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1', DISCORD_CLIENT_SECRET: undefined };
+const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' };
 execFileSync(bin, ['d1', 'migrations', 'apply', 'DB', '--local', '--persist-to', state], { cwd: here, env, stdio: 'pipe' });
 apiPort = await new Promise(r => { const s = http.createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)) }) });
-const worker = spawn(bin, ['dev', '--local', '--ip', '127.0.0.1', '--port', String(apiPort), '--inspector-port', '0', '--persist-to', state, '--var', 'SITE:' + SITE, '--var', 'DISCORD_CLIENT_ID:client', '--var', 'DISCORD_CLIENT_SECRET:test-secret', '--var', `DISCORD_API:http://127.0.0.1:${discordPort}`], { cwd: here, env, detached: true });
+const worker = spawn(bin, ['dev', '--local', '--ip', '127.0.0.1', '--port', String(apiPort), '--inspector-port', '0', '--persist-to', state, '--var', 'SITE:' + SITE, '--var', 'DISCORD_CLIENT_ID:client', '--var', `DISCORD_API:http://127.0.0.1:${discordPort}`], { cwd: here, env, detached: true });
 let log = ''; worker.stdout.on('data', d => log += d); worker.stderr.on('data', d => log += d);
 const api = 'http://127.0.0.1:' + apiPort;
 let browser;
@@ -84,7 +84,7 @@ try {
   await a.signIn(''); assert.match(await a.page.locator('.account').innerText(), /cancelled/);
   await a.signIn('bad'); assert.match(await a.page.locator('.account').innerText(), /did not finish/);
   await a.signIn('1'); assert.match(await a.page.locator('.account').innerText(), /Signed in as Ada <b>\./);
-  const f = exchanges.at(-1); assert.equal(f.client_secret, 'test-secret'); assert.equal(f.redirect_uri, api + '/callback'); assert.match(f.code_verifier, /^[0-9a-f]{64}$/);
+  const f = exchanges.at(-1); assert.equal(f.client_id, 'client'); assert.ok(!('client_secret' in f)); assert.equal(f.redirect_uri, api + '/callback'); assert.match(f.code_verifier, /^[0-9a-f]{64}$/);
   await a.settled(); assert.equal(await a.look('location.hash'), '');
 
   // A second device receives the work, both keep working, and nothing is lost.

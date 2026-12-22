@@ -1,5 +1,5 @@
 // Discord sign-in and progress storage for the MAT187 textbook.
-// Variables: SITE (textbook address), DISCORD_CLIENT_ID. Secret: DISCORD_CLIENT_SECRET. D1 binding: DB.
+// Variables: SITE (textbook address), DISCORD_CLIENT_ID. D1 binding: DB. PKCE replaces the Discord client secret.
 const MINUTE = 60_000, DAY = 86_400_000;
 const SESSION = 90 * DAY, MAX_BYTES = 900_000;
 const encoder = new TextEncoder();
@@ -11,21 +11,25 @@ const sign = async (secret, text) => hex(await crypto.subtle.sign('HMAC', await 
 const fromHex = s => new Uint8Array(s.match(/../g).map(b => parseInt(b, 16)));
 class Problem extends Error { constructor(status, message) { super(message); this.status = status } }
 
+let stateKey;
+async function signingKey(env) {
+  return stateKey ??= (await env.DB.prepare("SELECT value FROM mat187_keys WHERE name = 'state'").first()).value;
+}
 // State is signed, so starting a sign-in never writes to the database.
 async function readState(env, state) {
   const [challenge, expires, mac] = String(state).split('.');
   if (!/^[0-9a-f]{64}$/.test(challenge) || !/^[0-9a-f]{64}$/.test(mac || '') || !(+expires > Date.now())) return null;
-  const ok = await crypto.subtle.verify('HMAC', await key(env.DISCORD_CLIENT_SECRET), fromHex(mac), encoder.encode('state:' + challenge + '.' + expires));
+  const ok = await crypto.subtle.verify('HMAC', await key(await signingKey(env)), fromHex(mac), encoder.encode('state:' + challenge + '.' + expires));
   return ok ? challenge : null;
 }
-const pkceVerifier = (env, state) => sign(env.DISCORD_CLIENT_SECRET, 'pkce:' + state);
+const pkceVerifier = async (env, state) => sign(await signingKey(env), 'pkce:' + state);
 const base64url = buffer => btoa(String.fromCharCode(...new Uint8Array(buffer))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
 async function login(url, env) {
   const challenge = url.searchParams.get('challenge') || '';
   if (!/^[0-9a-f]{64}$/.test(challenge)) throw new Problem(400, 'Start signing in from the textbook.');
   const expires = Date.now() + 10 * MINUTE;
-  const state = challenge + '.' + expires + '.' + await sign(env.DISCORD_CLIENT_SECRET, 'state:' + challenge + '.' + expires);
+  const state = challenge + '.' + expires + '.' + await sign(await signingKey(env), 'state:' + challenge + '.' + expires);
   const verifier = await pkceVerifier(env, state);
   return Response.redirect('https://discord.com/oauth2/authorize?' + new URLSearchParams({
     response_type: 'code', client_id: env.DISCORD_CLIENT_ID, scope: 'identify', state, redirect_uri: url.origin + '/callback',
@@ -44,7 +48,7 @@ async function callback(url, env) {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       grant_type: 'authorization_code', code, redirect_uri: url.origin + '/callback', client_id: env.DISCORD_CLIENT_ID,
-      client_secret: env.DISCORD_CLIENT_SECRET, code_verifier: await pkceVerifier(env, state)
+      code_verifier: await pkceVerifier(env, state)
     })
   });
   if (!reply.ok) { console.error('Discord token exchange failed', reply.status); return back('login-error=discord') }
