@@ -11,15 +11,18 @@ function mathInput(raw){
   idx+=t.length;a.push(t)
  }
  let i=0;
+ // Each parsed piece also carries its LaTeX form (tex) and binding strength (rank) for the live preview.
+ const tag=(f,tex,rank)=>Object.assign(f,{tex,rank}),wrap=(e,low)=>e.rank<=low?'\\left('+e.tex+'\\right)':e.tex;
  function read(min=0){
   let t=a[i++],lhs;
-  if(t==='-'||t==='+'){const r=read(3);lhs=o=>(t==='-'?-1:1)*r(o)}
-  else if(t==='('){lhs=read();if(a[i++]!==')')throw Error('Check your parentheses.')}
-  else if(t==='e'||t==='pi'||Number.isFinite(+t)){const n=t==='pi'?Math.PI:t==='e'?Math.E:+t;lhs=()=>n}
+  if(t==='-'||t==='+'){const r=read(3);lhs=tag(o=>(t==='-'?-1:1)*r(o),t+wrap(r,2),2.5)}
+  else if(t==='('){const r=read();if(a[i++]!==')')throw Error('Check your parentheses.');lhs=tag(o=>r(o),r.tex,r.rank)}
+  else if(t==='e'||t==='pi'||Number.isFinite(+t)){const n=t==='pi'?Math.PI:t==='e'?Math.E:+t;lhs=tag(()=>n,t==='pi'?'\\pi ':t.replace(/[eE]\+?(-?\d+)$/,'\\cdot10^{$1}'),9)}
   else if(keys.includes(t)){
    if(a[i]!=='(')throw Error('Use parentheses around the argument, for example sin(2x).');
-   let r=read(6);lhs=o=>funcs[t](r(o))
-  }else if(t&&/^[a-zA-Z]+$/.test(t)){v.add(t);lhs=o=>o[t]}
+   let r=read(6),p='\\left('+r.tex+'\\right)',n=t.replace(/^a(?=sin|cos|tan)/,'arc');
+   lhs=tag(o=>funcs[t](r(o)),...(t==='sqrt'?['\\sqrt{'+r.tex+'}',9]:t==='abs'?['\\left\\lvert '+r.tex+'\\right\\rvert ',9]:t==='exp'?['e^{'+r.tex+'}',4]:['\\'+n+p,4]))
+  }else if(t&&/^[a-zA-Z]+$/.test(t)){v.add(t);lhs=tag(o=>o[t],t==='xi'?'\\xi ':t,9)}
   else throw Error('An operand is missing. Check your signs and parentheses.');
   while(i<a.length&&a[i]!==')'){
    let op=a[i],implicit=!['+','-','*','/','^','!'].includes(op);
@@ -27,15 +30,31 @@ function mathInput(raw){
    if(strength<min)break;
    let l=lhs;
    if(!implicit)i++;
-   if(op==='!'){lhs=o=>{let n=l(o),z=1;if(!Number.isInteger(n)||n<0||n>170)return NaN;for(let j=2;j<=n;j++)z*=j;return z};continue}
+   if(op==='!'){lhs=tag(o=>{let n=l(o),z=1;if(!Number.isInteger(n)||n<0||n>170)return NaN;for(let j=2;j<=n;j++)z*=j;return z},wrap(l,8)+'!',5);continue}
    if(implicit&&!isNaN(+op)&&!isNaN(+a[i-1]))throw Error('Separate factors with a multiplication sign.');
    const r=read(strength+(op==='^'?0:1));
-   lhs=o=>{let x=l(o),y=r(o);switch(op){case '+':return x+y;case '-':return x-y;case '/':return x/y;case '^':return x**y;default:return x*y}}
+   const right=(low)=>r.tex.startsWith('-')?'\\left('+r.tex+'\\right)':wrap(r,low);
+   const [tex,rank]=op==='+'||op==='-'?[l.tex+op+right(op==='-'?1:0),1]:op==='/'?['\\frac{'+l.tex+'}{'+r.tex+'}',3]:op==='^'?[wrap(l,8)+'^{'+r.tex+'}',4]:[wrap(l,1)+(/^[\d]/.test(right(1))||/^\\frac\{\d+\}/.test(right(1))&&/\d$/.test(l.tex)?'\\cdot ':'')+right(1),2];
+   lhs=tag(o=>{let x=l(o),y=r(o);switch(op){case '+':return x+y;case '-':return x-y;case '/':return x/y;case '^':return x**y;default:return x*y}},tex,rank)
   }
   return lhs
  }
  const f=read();if(i!==a.length)throw Error('Check the closing parentheses.');
- return {f,vars:[...v]};
+ return {f,vars:[...v],tex:f.tex};
+}
+// LaTeX for whatever has been typed so far, or '' while it cannot be read.
+function answerTex(raw,key){
+ let s=raw.trim();if(!s||key[0]==='!')return '';
+ try{
+  if(key[0]==='~'){
+   const [l,r]=[s[0],s.at(-1)],ends=s.slice(1,-1).split(',');
+   if(!'[('.includes(l)||!'])'.includes(r)||ends.length!==2)return '';
+   return '\\left'+l+ends.map(x=>/^\s*[+-]?\s*(inf(ty|inity)?|∞)\s*$/i.test(x.replace(/−/g,'-'))?(/[-−]/.test(x)?'-':'')+'\\infty ':mathInput(x).tex).join(',\\,')+'\\right'+r
+  }
+  const c=/([+-])\s*[Cc]\s*$/.exec(s);
+  if(c&&key.endsWith('+C')&&c.index)return mathInput(s.slice(0,c.index)).tex+c[1]+'C';
+  return mathInput(s).tex
+ }catch{return ''}
 }
 function sameNumber(x,y){return Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x-y)<=Math.max(1e-10,Math.abs(y)*0.000051)}
 function numeric(field){
@@ -62,7 +81,7 @@ function compareMath(answer,input,id){
   if(l!==L||r!==R)return [false,'The endpoint values match. Recheck which endpoints to include.'];
   return [true,'']
  }
- const anti=id<30&&answer.endsWith('+C');
+ const anti=(id<30||id==='anti')&&answer.endsWith('+C');
  if(anti){
    if(!/[+-]\s*[Cc]\s*$/.test(val))return [false,'Include the arbitrary constant at the end, as + C.'];
    val=val.replace(/[+-]\s*[Cc]\s*$/,'');answer=answer.slice(0,-2)

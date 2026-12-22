@@ -1,107 +1,107 @@
-1.1|A particle moves 3 m left and then 5 m right. What does its velocity integral give, taking right as positive?|2 m|8 m|−2 m|Displacement keeps signs. $-3+5=2$. The distance travelled is $3+5=8$.
-1.2|If $u=1+x^3$, what replaces $x^2\,dx$?|$du/3$|$3\,du$|$du/x$|Differentiate to get $du=3x^2dx$. Divide both sides by three.
-1.3|For $\int x\cos x\,dx$, use $u=x$. Which expression follows from parts?|$x\sin x-\int\sin x\,dx$|$x\sin x+\int\sin x\,dx$|$-x\sin x+\int\sin x\,dx$|$du=dx$ and $v=\sin x$, so $uv-\int v\,du$ gives the first product minus the remaining integral.
-1.4|After two integrations by parts, $I=A-4I$ up to constants. Which primitive follows?|$A/5+C$|$A/4+C$|$-A/3+C$|Add $4I$ to both sides. Since $5I=A$, divide by five and restore one constant.
-1.5|Which factor should you reserve in $\sin^4x\cos^3x$ if $u=\sin x$?|$\cos x\,dx$|$\sin x\,dx$|$\cos^2x\,dx$|$du=\cos x\,dx$. Convert the remaining pair using $\cos^2x=1-u^2$.
-1.6|What does $\sec^4x\,dx$ become under $u=\tan x$?|$(1+u^2)du$|$(1-u^2)du$|$u^2du$|One pair of secants gives $du$. The other is $1+\tan^2x=1+u^2$.
-1.7|For $x=5\sin\theta$ with $-\pi/2\le\theta\le\pi/2$, what is $\sqrt{25-x^2}$?|$5\cos\theta$|$5\sin\theta$|$25\cos\theta$|The radicand becomes $25\cos^2\theta$. The chosen interval ensures nonnegative cosine.
-1.8|What terms does a repeated factor $(x-2)^2$ require in a proper fraction?|$\frac A{x-2}+\frac B{(x-2)^2}$|$\frac A{(x-2)^2}$ alone|$\frac A{x-2}+\frac B{x+2}$|A factor of multiplicity two contributes the first and second reciprocal powers with independent coefficients.
-1.9|How should the numerator $3x+7$ be split over $Q=x^2+4x+9$?|$\frac32 Q'+1$|$3Q'+7$|$\frac32 Q'+4$|$Q'=2x+4$. Multiplying by $3/2$ gives $3x+6$, leaving one.
-1.10|What first move shortens $\int x^2/(1+x^2)\,dx$?|Divide the polynomials|Set $u=1+x^2$ and cancel $x^2dx$ against $du$|Discard the denominator|Write $x^2=(1+x^2)-1$. The integrand becomes $1-1/(1+x^2)$.
+1.1|A particle moves 3 m left and then 5 m right. What does its velocity integral give, taking right as positive?|2 m|8 m|$-2$ m|Displacement keeps signs. $-3+5 = 2$. The distance travelled is $3+5 = 8$.
+1.2|If $u = 1+x^3$, what replaces $x^2\,dx$?|$\frac{du}{3}$|$3\,du$|$\frac{du}{x}$|Differentiate to get $du = 3x^2\,dx$. Divide both sides by three.
+1.3|For $\int x\cos x\,dx$, use $u = x$. Which expression follows from parts?|$x\sin x-\int\sin x\,dx$|$x\sin x+\int\sin x\,dx$|$-x\sin x+\int\sin x\,dx$|$du = dx$ and $v = \sin x$, so $uv-\int v\,du$ gives the first product minus the remaining integral.
+1.4|After two integrations by parts, $I = A-4I$ up to constants. Which primitive follows?|$\frac{A}{5}+C$|$\frac{A}{4}+C$|$-\frac{A}{3}+C$|Add $4I$ to both sides. Since $5I = A$, divide by five and restore one constant.
+1.5|Which factor should you reserve in $\sin^4x\cos^3x$ if $u = \sin x$?|$\cos x\,dx$|$\sin x\,dx$|$\cos^2x\,dx$|$du = \cos x\,dx$. Convert the remaining pair using $\cos^2x = 1-u^2$.
+1.6|What does $\sec^4x\,dx$ become under $u = \tan x$?|$(1+u^2)\,du$|$(1-u^2)\,du$|$u^2\,du$|One pair of secants gives $du$. The other is $1+\tan^2x = 1+u^2$.
+1.7|For $x = 5\sin\theta$ with $-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$, what is $\sqrt{25-x^2}$?|$5\cos\theta$|$5\sin\theta$|$25\cos\theta$|The radicand becomes $25\cos^2\theta$. The chosen interval ensures nonnegative cosine.
+1.8|What terms does a repeated factor $(x-2)^2$ require in a proper fraction?|$\frac{A}{x-2}+\frac{B}{(x-2)^2}$|$\frac{A}{(x-2)^2}$ alone|$\frac{A}{x-2}+\frac{B}{x+2}$|A factor of multiplicity two contributes the first and second reciprocal powers with independent coefficients.
+1.9|How should the numerator $3x+7$ be split over $Q = x^2+4x+9$?|$\frac{3}{2}Q'+1$|$3Q'+7$|$\frac{3}{2}Q'+4$|$Q' = 2x+4$. Multiplying by $\frac{3}{2}$ gives $3x+6$, leaving one.
+1.10|What first move shortens $\int\frac{x^2}{1+x^2}\,dx$?|Divide the polynomials|Set $u = 1+x^2$ and cancel $x^2\,dx$ against $du$|Discard the denominator|Write $x^2 = (1+x^2)-1$. The integrand becomes $1-\frac{1}{1+x^2}$.
 2.1|What defines the ordinary integral over the whole real line?|Two independent finite one-sided limits|One symmetric cutoff limit|A zero limit of the integrand|Split at a regular point. The left and right integrals must each converge before addition.
-2.2|Where must $\int_0^4 |x-3|^{-1/2}dx$ be split?|$x=3$|$x=2$ only|No split is needed|The denominator vanishes at three. Approach that point separately from below and above.
-2.3|The running integral is $\sin R$. What happens as $R\to\infty$?|It diverges by oscillation|It converges to zero|It converges to one|Along $R=2k\pi$ the value is zero. Along $R=2k\pi+\pi/2$ it is one.
-2.4|Which integral of $x^{-3/4}$ is finite?|From zero to one only|From one to infinity only|Both ranges|$3/4<1$ makes the spike integrable at zero. The same exponent gives too slow a decay at infinity.
-2.5|If $0\le f(x)\le1/x$ for $x\ge1$, what follows about the tail integral of $f$?|More information is needed|It must diverge|It must converge|Both $1/x^2$ and $1/x$ satisfy the bound. The first gives a finite integral and the second diverges.
-2.6|For positive tails with $f/g\to7$ and divergent integral of $g$, what follows?|The integral of $f$ diverges|The integral of $f$ equals 7|The integral of $f$ converges|Eventually $f/g>7/2$. A positive multiple of the divergent lower benchmark forces divergence.
-2.7|If convergence at zero needs $a>-1$ and at infinity needs $a<2$, which range works?|$-1<a<2$|$-1\le a\le2$|All real numbers|Both conditions must hold at once. Their intersection excludes both endpoints.
-3.1|Which strip length measures the gap between $x^2$ and $x$ for $0<x<1$?|$x-x^2$|$x^2-x$|$x+x^2$|Multiplying $x<1$ by positive $x$ gives $x^2<x$. Subtract lower from upper.
-3.2|A semicircular slice has diameter $w$. What area belongs in the volume integral?|$\pi w^2/8$|$\pi w^2/2$|$\pi w^2/4$|The radius is $w/2$. Half the disk area is $\pi(w/2)^2/2=\pi w^2/8$.
-3.3|Rotate a segment from $y=-2$ to $y=3$ about $y=0$. What is its disk radius?|3|5|1|The segment crosses the axis. Distances covered are zero through three. The shorter side adds no new rings.
-3.4|A washer has outer radius 4 and inner radius 3. What is its area?|$7\pi$|$\pi$|$25\pi$|Subtract the disk areas $\pi(4^2-3^2)=7\pi$.
-3.5|A vertical strip at $x=1$ rotates around $x=5$. What is its shell circumference?|$8\pi$|$2\pi$|$10\pi$|The radius is $5-1=4$. Multiply by $2\pi$.
+2.2|Where must $\int_0^4 \lvert x-3\rvert^{-1/2}\,dx$ be split?|$x = 3$|$x = 2$ only|No split is needed|The denominator vanishes at three. Approach that point separately from below and above.
+2.3|The running integral is $\sin R$. What happens as $R \to \infty$?|It diverges by oscillation|It converges to zero|It converges to one|Along $R = 2k\pi$ the value is zero. Along $R = 2k\pi+\frac{\pi}{2}$ it is one.
+2.4|Which integral of $x^{-3/4}$ is finite?|From zero to one only|From one to infinity only|Both ranges|$\frac{3}{4} < 1$ makes the spike integrable at zero. The same exponent gives too slow a decay at infinity.
+2.5|If $0 \le f(x) \le \frac{1}{x}$ for $x \ge 1$, what follows about the tail integral of $f$?|More information is needed|It must diverge|It must converge|Both $\frac{1}{x^2}$ and $\frac{1}{x}$ satisfy the bound. The first gives a finite integral and the second diverges.
+2.6|For positive tails with $\frac{f}{g} \to 7$ and divergent integral of $g$, what follows?|The integral of $f$ diverges|The integral of $f$ equals 7|The integral of $f$ converges|Eventually $\frac{f}{g} > \frac{7}{2}$. A positive multiple of the divergent lower benchmark forces divergence.
+2.7|If convergence at zero needs $a > -1$ and at infinity needs $a < 2$, which range works?|$-1 < a < 2$|$-1 \le a \le 2$|All real numbers|Both conditions must hold at once. Their intersection excludes both endpoints.
+3.1|Which strip length measures the gap between $x^2$ and $x$ for $0 < x < 1$?|$x-x^2$|$x^2-x$|$x+x^2$|Multiplying $x < 1$ by positive $x$ gives $x^2 < x$. Subtract lower from upper.
+3.2|A semicircular slice has diameter $w$. What area belongs in the volume integral?|$\frac{\pi w^2}{8}$|$\frac{\pi w^2}{2}$|$\frac{\pi w^2}{4}$|The radius is $\frac{w}{2}$. Half the disk area is $\frac{\pi(w/2)^2}{2} = \frac{\pi w^2}{8}$.
+3.3|Rotate a segment from $y = -2$ to $y = 3$ about $y = 0$. What is its disk radius?|3|5|1|The segment crosses the axis. Distances covered are zero through three. The shorter side adds no new rings.
+3.4|A washer has outer radius 4 and inner radius 3. What is its area?|$7\pi$|$\pi$|$25\pi$|Subtract the disk areas $\pi(4^2-3^2) = 7\pi$.
+3.5|A vertical strip at $x = 1$ rotates around $x = 5$. What is its shell circumference?|$8\pi$|$2\pi$|$10\pi$|The radius is $5-1 = 4$. Multiply by $2\pi$.
 3.6|A vertical strip rotates about a vertical line outside the region. Which method uses that strip directly?|Shells|Washers|Horizontal disks|The strip is parallel to the axis and sweeps a thin cylindrical shell.
-3.7|For $y=3x$ what length corresponds to a positive horizontal increment $dx$?|$\sqrt{10}\,dx$|$3\,dx$|$10\,dx$|Use $dy=3dx$. Then $\sqrt{dx^2+dy^2}=\sqrt{1+9}\,dx$.
+3.7|For $y = 3x$ what length corresponds to a positive horizontal increment $dx$?|$\sqrt{10}\,dx$|$3\,dx$|$10\,dx$|Use $dy = 3\,dx$. Then $\sqrt{dx^2+dy^2} = \sqrt{1+9}\,dx$.
 3.8|Why does a surface of revolution use $2\pi r\,ds$?|A band has circumference times slanted width|Each slice is a disk of radius $ds$|The area is always independent of slope|The short generating segment has actual length $ds$. Rotating it sweeps a band of circumference approximately $2\pi r$.
-3.9|For an ideal spring, how does work from rest change when the extension doubles?|Multiplies by four|Doubles|Stays the same|$W(b)=kb^2/2$, so $W(2b)=4W(b)$.
-3.10|A water slice sits 3 m above the floor. The outlet is at 8 m. What lift distance applies?|5 m|3 m|8 m|Subtract the slice height from the outlet height, $8-3=5$ m.
-3.11|A function has signed integral 24 on $[2,8]$. What is its average?|4|3|12|Divide by the width $8-2=6$ to obtain $24/6=4$.
-3.12|A rod has density $2x$ kg/m. What is its mass from 0 to 2 m?|4 kg|2 kg|8 kg|$\int_0^2 2x\,dx=[x^2]_0^2=4$ kg.
-3.13|A sheet has $M_y=12$ kg·m and mass 4 kg. Which coordinate do these determine?|$\bar x=3$ m|$\bar y=3$ m|$\bar x=48$ m|Moment about the vertical axis weights horizontal distance. $\bar x=M_y/M=12/4$.
-4.1|What is the order of $(y')^4+y=0$?|First|Fourth|Zero|The highest derivative is the first derivative. Its fourth power makes the equation nonlinear.
-4.2|Which interval contains the initial point $t=0$ for $y=1/(2-t)$ and stops at its pole?|$(-\infty,2)$|$(2,\infty)$|All real numbers|The denominator vanishes at two. Choose the connected side containing zero.
-4.3|A tank gains 7 and loses 9 L/min. What is $V'$?|−2 L/min|2 L/min|16 L/min|Net change is inflow minus outflow, $7-9=-2$ L/min.
-4.4|For $y'=t-y$, what slope is prescribed at $(1,3)$?|$-2$|$2$|$3$|Substitution gives $1-3=-2$. The tangent points downward as time increases.
-4.5|One Euler step for $y'=t+y$ from $(0,2)$ with $h=0.25$ gives what new height?|2.5|2.75|0.5|The old slope is $0+2=2$. Add $0.25(2)=0.5$ to the old height two.
-4.6|Before dividing $y'=ty$ by $y$, which solution needs a separate check?|$y=0$|$y=t$|$y=1$|Division excludes zero. Substituting the constant zero function makes both sides zero.
-4.7|For $y'=f(y)$ with smooth $f$, $f(2)=0$ and $f'(2)=-3$, what is $y=2$?|Locally attracting|Repelling|A nonconstant solution|The negative derivative makes the rate positive just below two and negative just above it.
-4.8|For $2y'+6y=t$, choose an integrating factor.|$e^{3t}$|$e^{6t}$|$e^{-3t}$|Divide by two first. Then $P=3$, so $\mu=e^{\int3dt}=e^{3t}$.
-4.9|A positive population doubles every five years under continuous exponential growth. What is $k$ per year?|$\ln2/5$|$2/5$|$5\ln2$|$e^{5k}=2$ gives $5k=\ln2$.
-4.10|Where does the logistic growth rate peak for $K=600$ and $r>0$?|$P=300$|$P=600$|$P=0$|The rate is a downward parabola with zeros zero and 600. Its vertex lies halfway between them.
-4.11|An 80°C drink is in a 20°C room. What is the temperature when its initial gap halves?|50°C|40°C|30°C|Half of $80-20=60$ is 30. Add back the room temperature to obtain 50°C.
-4.12|A well-mixed 40 L tank holds 12 g. Outflow is 5 L/min. How much solute leaves per minute?|1.5 g|2.4 g|60 g|The concentration is $12/40=0.3$ g/L. Multiply by the flow of 5 L/min.
-4.13|In $3v'=12-4v$, which speed persists at equilibrium?|3|4|12|Set $v'=0$ to get $4v=12$. Divide by four.
+3.9|For an ideal spring, how does work from rest change when the extension doubles?|Multiplies by four|Doubles|Stays the same|$W(b) = \frac{kb^2}{2}$, so $W(2b) = 4W(b)$.
+3.10|A water slice sits 3 m above the floor. The outlet is at 8 m. What lift distance applies?|5 m|3 m|8 m|Subtract the slice height from the outlet height, $8-3 = 5$ m.
+3.11|A function has signed integral 24 on $[2,8]$. What is its average?|4|3|12|Divide by the width $8-2 = 6$ to obtain $\frac{24}{6} = 4$.
+3.12|A rod has density $2x$ kg/m. What is its mass from 0 to 2 m?|4 kg|2 kg|8 kg|$\int_0^2 2x\,dx = [x^2]_0^2 = 4$ kg.
+3.13|A sheet has $M_y = 12$ kg·m and mass 4 kg. Which coordinate do these determine?|$\bar{x} = 3$ m|$\bar{y} = 3$ m|$\bar{x} = 48$ m|Moment about the vertical axis weights horizontal distance. $\bar{x} = \frac{M_y}{M} = \frac{12}{4}$.
+4.1|What is the order of $(y')^4+y = 0$?|First|Fourth|Zero|The highest derivative is the first derivative. Its fourth power makes the equation nonlinear.
+4.2|Which interval contains the initial point $t = 0$ for $y = \frac{1}{2-t}$ and stops at its pole?|$(-\infty,2)$|$(2,\infty)$|All real numbers|The denominator vanishes at two. Choose the connected side containing zero.
+4.3|A tank gains 7 and loses 9 L/min. What is $V'$?|$-2$ L/min|2 L/min|16 L/min|Net change is inflow minus outflow, $7-9 = -2$ L/min.
+4.4|For $y' = t-y$, what slope is prescribed at $(1,3)$?|$-2$|$2$|$3$|Substitution gives $1-3 = -2$. The tangent points downward as time increases.
+4.5|One Euler step for $y' = t+y$ from $(0,2)$ with $h = 0.25$ gives what new height?|2.5|2.75|0.5|The old slope is $0+2 = 2$. Add $0.25(2) = 0.5$ to the old height two.
+4.6|Before dividing $y' = ty$ by $y$, which solution needs a separate check?|$y = 0$|$y = t$|$y = 1$|Division excludes zero. Substituting the constant zero function makes both sides zero.
+4.7|For $y' = f(y)$ with smooth $f$, $f(2) = 0$ and $f'(2) = -3$, what is $y = 2$?|Locally attracting|Repelling|A nonconstant solution|The negative derivative makes the rate positive just below two and negative just above it.
+4.8|For $2y'+6y = t$, choose an integrating factor.|$e^{3t}$|$e^{6t}$|$e^{-3t}$|Divide by two first. Then $P = 3$, so $\mu = e^{\int 3dt} = e^{3t}$.
+4.9|A positive population doubles every five years under continuous exponential growth. What is $k$ per year?|$\frac{\ln 2}{5}$|$\frac{2}{5}$|$5\ln 2$|$e^{5k} = 2$ gives $5k = \ln 2$.
+4.10|Where does the logistic growth rate peak for $K = 600$ and $r > 0$?|$P = 300$|$P = 600$|$P = 0$|The rate is a downward parabola with zeros zero and 600. Its vertex lies halfway between them.
+4.11|An $80\,^\circ\mathrm{C}$ drink is in a $20\,^\circ\mathrm{C}$ room. What is the temperature when its initial gap halves?|$50\,^\circ\mathrm{C}$|$40\,^\circ\mathrm{C}$|$30\,^\circ\mathrm{C}$|Half of $80-20 = 60$ is 30. Add back the room temperature to obtain $50\,^\circ\mathrm{C}$.
+4.12|A well-mixed 40 L tank holds 12 g. Outflow is 5 L/min. How much solute leaves per minute?|1.5 g|2.4 g|60 g|The concentration is $\frac{12}{40} = 0.3$ g/L. Multiply by the flow of 5 L/min.
+4.13|In $3v' = 12-4v$, which speed persists at equilibrium?|3|4|12|Set $v' = 0$ to get $4v = 12$. Divide by four.
 4.14|A characteristic polynomial has a double root $-2$. Which independent pair works?|$e^{-2t},te^{-2t}$|$e^{-2t},2e^{-2t}$|$e^{-2t},e^{2t}$|For a repeated root multiply the first solution by $t$ to obtain a linearly independent second solution.
-4.15|For $x''+cx'+9x=0$ with $c\ge0$, what gives critical damping?|$c=6$|$c=3$|$c=9$|The discriminant must vanish. Solve $c^2-36=0$ and take the nonnegative root.
-5.1|How does $(\cos t,-\sin t)$ move just after $t=0$?|Clockwise from $(1,0)$|Counterclockwise from $(1,0)$|Clockwise from $(0,1)$|The initial point is $(1,0)$ and velocity is $(0,-1)$. Moving down from the rightmost point is clockwise.
-5.2|At a regular point $x'=0$ and $y'=5$. What tangent occurs?|Vertical|Horizontal|Slope 5|Only the vertical coordinate changes to first order, giving a vertical tangent.
-5.3|If $x'=3$ and the slope is $2t$, what is $d^2y/dx^2$?|$2/3$|$2$|$6$|Differentiate $2t$ with respect to $t$ to get two. Divide by $dx/dt=3$.
-5.4|For one counterclockwise traversal of a simple closed curve, which integral gives its positive area?|$\oint x\,dy$|$\oint y\,dx$|$\oint dx$|Counterclockwise orientation gives $A=\oint x\,dy=-\oint y\,dx$. The net change in $x$ is zero.
-5.5|A point completes a circle of radius 2 twice. What distance has it travelled?|$8\pi$|$4\pi$|0|Each trip covers $2\pi(2)=4\pi$. Double this even though the endpoint returns to the start.
-5.6|For nonzero velocity, what does $\mathbf v\cdot\mathbf a<0$ mean?|Speed is decreasing|Position must be negative|Speed is constant|Divide by the positive speed to get $d|\mathbf v|/dt<0$.
-5.7|Which positive-radius point is equivalent to $(-3,\pi/4)$?|$(3,5\pi/4)$|$(3,\pi/4)$|$(3,3\pi/4)$|Reverse the sign of the radius by adding $\pi$ to the angle.
-5.8|How many distinct petals does $r=2\cos5\theta$ have?|5|10|2|Five is odd. After a half turn the sign reverses and the later trace repeats existing petals.
-5.9|Two polar curves both pass through $r=0$ at different angles. What intersection is guaranteed?|The pole|No common point|An entire common ray|When $r=0$, both Cartesian coordinates vanish regardless of the angle.
-5.10|When differentiating $x=r\cos\theta$, which term comes from the moving radius?|$r'\cos\theta$|$-r\sin\theta$|$r'\sin\theta$|The product rule gives $r'\cos\theta-r\sin\theta$. Only the first term differentiates $r$.
-5.11|For constant radius two, what area is swept through one radian?|2|4|$2\pi$|A sector has area $r^2\Delta\theta/2$. Substitute $4(1)/2=2$.
+4.15|For $x''+cx'+9x = 0$ with $c \ge 0$, what gives critical damping?|$c = 6$|$c = 3$|$c = 9$|The discriminant must vanish. Solve $c^2-36 = 0$ and take the nonnegative root.
+5.1|How does $(\cos t,-\sin t)$ move just after $t = 0$?|Clockwise from $(1,0)$|Counterclockwise from $(1,0)$|Clockwise from $(0,1)$|The initial point is $(1,0)$ and velocity is $(0,-1)$. Moving down from the rightmost point is clockwise.
+5.2|At a regular point $x' = 0$ and $y' = 5$. What tangent occurs?|Vertical|Horizontal|Slope 5|Only the vertical coordinate changes to first order, giving a vertical tangent.
+5.3|If $x' = 3$ and the slope is $2t$, what is $\frac{d^2y}{dx^2}$?|$\frac{2}{3}$|$2$|$6$|Differentiate $2t$ with respect to $t$ to get two. Divide by $\frac{dx}{dt} = 3$.
+5.4|For one counterclockwise traversal of a simple closed curve, which integral gives its positive area?|$\oint x\,dy$|$\oint y\,dx$|$\oint dx$|Counterclockwise orientation gives $A = \oint x\,dy = -\oint y\,dx$. The net change in $x$ is zero.
+5.5|A point completes a circle of radius 2 twice. What distance has it travelled?|$8\pi$|$4\pi$|0|Each trip covers $2\pi(2) = 4\pi$. Double this even though the endpoint returns to the start.
+5.6|For nonzero velocity, what does $\mathbf{v}\cdot\mathbf{a} < 0$ mean?|Speed is decreasing|Position must be negative|Speed is constant|Divide by the positive speed to get $\frac{d\lvert\mathbf{v}\rvert}{dt} < 0$.
+5.7|Which positive-radius point is equivalent to $\left(-3,\frac{\pi}{4}\right)$?|$\left(3,\frac{5\pi}{4}\right)$|$\left(3,\frac{\pi}{4}\right)$|$\left(3,\frac{3\pi}{4}\right)$|Reverse the sign of the radius by adding $\pi$ to the angle.
+5.8|How many distinct petals does $r = 2\cos 5\theta$ have?|5|10|2|Five is odd. After a half turn the sign reverses and the later trace repeats existing petals.
+5.9|Two polar curves both pass through $r = 0$ at different angles. What intersection is guaranteed?|The pole|No common point|An entire common ray|When $r = 0$, both Cartesian coordinates vanish regardless of the angle.
+5.10|When differentiating $x = r\cos\theta$, which term comes from the moving radius?|$r'\cos\theta$|$-r\sin\theta$|$r'\sin\theta$|The product rule gives $r'\cos\theta-r\sin\theta$. Only the first term differentiates $r$.
+5.11|For constant radius two, what area is swept through one radian?|2|4|$2\pi$|A sector has area $\frac{r^2\Delta\theta}{2}$. Substitute $\frac{4(1)}{2} = 2$.
 5.12|On a ray, two filled regions extend from the origin to radii 2 and 5. What is the outer radius of their overlap?|2|3|5|Common coverage stops at the smaller radius. Points farther out belong only to the larger region.
-5.13|For $r=\theta$, what is $ds/d\theta$?|$\sqrt{\theta^2+1}$|$\theta^2/2$|$1$|Combine radial and angular motion using $\sqrt{r^2+(r')^2}$ with $r'=1$.
-6.1|If $a_2=4$ and $a_{n+1}=2a_n$, find $a_5$.|32|64|16|There are $5-2=3$ doublings. Use $4\cdot2^3=32$.
+5.13|For $r = \theta$, what is $\frac{ds}{d\theta}$?|$\sqrt{\theta^2+1}$|$\frac{\theta^2}{2}$|$1$|Combine radial and angular motion using $\sqrt{r^2+(r')^2}$ with $r' = 1$.
+6.1|If $a_2 = 4$ and $a_{n+1} = 2a_n$, find $a_5$.|32|64|16|There are $5-2 = 3$ doublings. Use $4\cdot 2^3 = 32$.
 6.2|Even terms tend to one and odd terms tend to zero. What follows?|The sequence diverges|The limit is one half|The limit is zero|Every subsequence of a convergent sequence has the same limit. These two disagree.
-6.3|Which grows fastest as $n\to\infty$?|$2^n$|$n^{100}$|$(\ln n)^{200}$|Any fixed positive power of $n$ is eventually dominated by $2^n$, and powers of logarithms grow more slowly than positive polynomial powers.
-6.4|For $n\ge1$, if $|a_n-5|\le1/n$, what is the limit?|5|0|1|The distance from five tends to zero because it is bounded by $1/n$.
-6.5|A positive sequence has $a_{n+1}/a_n=0.98$ for all $n$. How do its terms move?|Strictly decrease|Strictly increase|Stay constant|Multiplying a positive term by a factor between zero and one gives a smaller positive term.
+6.3|Which grows fastest as $n \to \infty$?|$2^n$|$n^{100}$|$(\ln n)^{200}$|Any fixed positive power of $n$ is eventually dominated by $2^n$, and powers of logarithms grow more slowly than positive polynomial powers.
+6.4|For $n \ge 1$, if $\lvert a_n-5\rvert \le \frac{1}{n}$, what is the limit?|5|0|1|The distance from five tends to zero because it is bounded by $\frac{1}{n}$.
+6.5|A positive sequence has $\frac{a_{n+1}}{a_n} = 0.98$ for all $n$. How do its terms move?|Strictly decrease|Strictly increase|Stay constant|Multiplying a positive term by a factor between zero and one gives a smaller positive term.
 6.6|What completes an induction proving all iterates stay in $[1,3]$ after checking the first term?|Show the update maps $[1,3]$ into itself|Check only one more term|Find any fixed point|Once every value in the interval produces another inside it, induction propagates the bound to all indices.
 6.7|A nondecreasing real sequence is bounded above. Where does it converge?|Its least upper bound|Its first term in every case|Any upper bound|Terms get arbitrarily close to the supremum and monotonicity prevents them from dropping back down.
-6.8|Why can solving $L=F(L)$ be insufficient?|The iterates may fail to converge|Fixed points are never limits|A limit must be zero|For $F(x)=1-x$ starting at zero the sequence alternates between zero and one, although $1/2$ is fixed.
-7.1|For partial sums $S_5=12$ and $S_4=9$, find $a_5$.|3|21|12|Subtract the common prefix. $a_5=S_5-S_4=12-9=3$.
-7.2|What is the sum of $4-2+1-\frac12+\cdots$ with a fixed ratio?|$8/3$|8|2|The signed ratio is $-1/2$ with magnitude below one. Use $4/(1+1/2)=8/3$.
-7.3|How many initial positive terms survive cancellation in $\sum_{n=1}^N(b_n-b_{n+2})$ for $N\ge3$?|Two|One|Three|The negative list starts with $b_3$, leaving $b_1+b_2-b_{N+1}-b_{N+2}$.
-7.4|If $a_n\to0$, what does the divergence test say?|Inconclusive|The sum converges|The sum diverges|Both $1/n$ and $1/n^2$ vanish, yet their series have different outcomes.
-7.5|Which series converges over positive integers?|$\sum n^{-1.2}$|$\sum n^{-1}$|$\sum n^{-0.9}$|Only $p=1.2$ satisfies the strict condition $p>1$ for a power series benchmark of the form $\sum1/n^p$.
+6.8|Why can solving $L = F(L)$ be insufficient?|The iterates may fail to converge|Fixed points are never limits|A limit must be zero|For $F(x) = 1-x$ starting at zero the sequence alternates between zero and one, although $\frac{1}{2}$ is fixed.
+7.1|For partial sums $S_5 = 12$ and $S_4 = 9$, find $a_5$.|3|21|12|Subtract the common prefix. $a_5 = S_5-S_4 = 12-9 = 3$.
+7.2|What is the sum of $4-2+1-\frac{1}{2}+\cdots$ with a fixed ratio?|$\frac{8}{3}$|8|2|The signed ratio is $-\frac{1}{2}$ with magnitude below one. Use $\frac{4}{1+1/2} = \frac{8}{3}$.
+7.3|How many initial positive terms survive cancellation in $\sum_{n=1}^N (b_n-b_{n+2})$ for $N \ge 3$?|Two|One|Three|The negative list starts with $b_3$, leaving $b_1+b_2-b_{N+1}-b_{N+2}$.
+7.4|If $a_n \to 0$, what does the divergence test say?|Inconclusive|The sum converges|The sum diverges|Both $\frac{1}{n}$ and $\frac{1}{n^2}$ vanish, yet their series have different outcomes.
+7.5|Which series converges over positive integers?|$\sum n^{-1.2}$|$\sum n^{-1}$|$\sum n^{-0.9}$|Only $p = 1.2$ satisfies the strict condition $p > 1$ for a power series benchmark of the form $\sum\frac{1}{n^p}$.
 7.6|For the integral test, where must positivity, continuity and monotone decrease hold?|On a tail beginning at some index|Only at the first index|Only at integer arguments|Choose an index after which the continuous curve satisfies all conditions. A finite number of earlier finite terms cannot change convergence.
-7.7|With $f$ positive decreasing and $\sum f(n)$ convergent, what upper bound applies after including $a_{10}$?|$\int_{10}^\infty f(x)dx$|$\int_{11}^\infty f(x)dx$|$f(11)$ alone|The rectangle for $f(11)$ fits below the curve on $[10,11]$. Repeat for each remaining rectangle.
-7.8|Which inequality proves convergence of a nonnegative series directly for all large $n$?|$a_n\le1/n^2$|$a_n\le1/n$|$a_n\ge1/n^2$|The upper comparison must converge. The square-power tail has exponent two, which exceeds one.
-7.9|For positive $a_n,b_n$ with $a_n/b_n\to0$ and divergent $\sum b_n$, what follows?|No verdict yet|Both diverge|Both converge|Take $b_n=1/\sqrt n$. Both $a_n=1/n$ and $a_n=1/n^2$ give ratio zero, but only the latter is summable.
-7.10|Which alternating magnitudes pass the alternating series test from $n=1$?|$1/\sqrt n$|$n/(n+1)$|$1+1/n$|The first magnitudes decrease to zero. The other two tend to one.
+7.7|With $f$ positive decreasing and $\sum f(n)$ convergent, what upper bound applies after including $a_{10}$?|$\int_{10}^{\infty} f(x)\,dx$|$\int_{11}^{\infty} f(x)\,dx$|$f(11)$ alone|The rectangle for $f(11)$ fits below the curve on $[10,11]$. Repeat for each remaining rectangle.
+7.8|Which inequality proves convergence of a nonnegative series directly for all large $n$?|$a_n \le \frac{1}{n^2}$|$a_n \le \frac{1}{n}$|$a_n \ge \frac{1}{n^2}$|The upper comparison must converge. The square-power tail has exponent two, which exceeds one.
+7.9|For positive $a_n,b_n$ with $\frac{a_n}{b_n} \to 0$ and divergent $\sum b_n$, what follows?|No verdict yet|Both diverge|Both converge|Take $b_n = \frac{1}{\sqrt{n}}$. Both $a_n = \frac{1}{n}$ and $a_n = \frac{1}{n^2}$ give ratio zero, but only the latter is summable.
+7.10|Which alternating magnitudes pass the alternating series test from $n = 1$?|$\frac{1}{\sqrt{n}}$|$\frac{n}{n+1}$|$1+\frac{1}{n}$|The first magnitudes decrease to zero. The other two tend to one.
 7.11|A convergent alternating tail starts with $-0.03$ and its magnitudes decrease to zero. Where is the full sum?|Between $S_N-0.03$ and $S_N$|Always above $S_N$|Exactly $S_N-0.03$|The next negative step brackets the total with the current partial sum.
-7.12|If $\sum a_n$ converges but $\sum|a_n|$ diverges, what is the classification?|Conditional convergence|Absolute convergence|Divergence|Ordinary convergence with failure of absolute convergence is precisely conditional convergence.
+7.12|If $\sum a_n$ converges but $\sum\lvert a_n\rvert$ diverges, what is the classification?|Conditional convergence|Absolute convergence|Divergence|Ordinary convergence with failure of absolute convergence is precisely conditional convergence.
 7.13|If the absolute ratio limit is one, what next?|Select another test|Conclude divergence|Conclude absolute convergence|The harmonic and square-power terms both have ratio limit one, but only the square-power series converges.
-7.14|For $a_n=(n/(3n+2))^{2n}$, what is the root-test limit?|$1/9$|$1/3$|$0$|The $n$th root leaves the square. The base tends to $1/3$, whose square is $1/9$.
-7.15|For $\sum n!/4^n$, which move cancels the factorial immediately?|Divide consecutive terms|Take the term limit by direct substitution of infinity|Treat the terms as geometric|The ratio is $(n+1)/4$, which grows without bound. The terms fail to vanish.
-8.1|What is the centre of $\sum_{n=0}^\infty c_n(2x+6)^n$?|$-3$|$3$|$-6$|Factor $2x+6=2(x+3)$. The coefficient absorbs $2^n$ and the displacement is $x-(-3)$.
-8.2|If $\lim|c_{n+1}/c_n|=5$ for eventually nonzero coefficients, what is $R$?|$1/5$|5|$\infty$|The full term ratio tends to $5|x-a|$. Its being below one requires distance less than $1/5$.
+7.14|For $a_n = \left(\frac{n}{3n+2}\right)^{2n}$, what is the root-test limit?|$\frac{1}{9}$|$\frac{1}{3}$|$0$|The $n$th root leaves the square. The base tends to $\frac{1}{3}$, whose square is $\frac{1}{9}$.
+7.15|For $\sum\frac{n!}{4^n}$, which move cancels the factorial immediately?|Divide consecutive terms|Take the term limit by direct substitution of infinity|Treat the terms as geometric|The ratio is $\frac{n+1}{4}$, which grows without bound. The terms fail to vanish.
+8.1|What is the centre of $\sum_{n=0}^{\infty} c_n(2x+6)^n$?|$-3$|$3$|$-6$|Factor $2x+6 = 2(x+3)$. The coefficient absorbs $2^n$ and the displacement is $x-(-3)$.
+8.2|If $\lim\left\lvert\frac{c_{n+1}}{c_n}\right\rvert = 5$ for eventually nonzero coefficients, what is $R$?|$\frac{1}{5}$|5|$\infty$|The full term ratio tends to $5\lvert x-a\rvert$. Its being below one requires distance less than $\frac{1}{5}$.
 8.3|Which open interval has centre $-2$ and radius $3$?|$(-5,1)$|$(-1,5)$|$(-3,3)$|Subtract and add three to the centre $-2$. Test the two boundary values separately.
 8.4|A real power series converges absolutely at its left endpoint for finite positive radius. What about the right endpoint?|It also converges absolutely|It must diverge|It can converge only conditionally|The two endpoint terms differ only by $(-1)^n$. Their absolute values agree at every index.
-8.5|Which ratio expands $1/(1+4x)$ about zero?|$-4x$|$4x$|$-x/4$|Match the denominator to $1-u$. Here $u=-4x$, so $|x|<1/4$.
-8.6|Substitute $u=3x^2$ into a series with $|u|<1$. What is the guaranteed interior?|$|x|<1/\sqrt3$|$|x|<1/3$ as the full interior|$|x|<3$|Solve $3x^2<1$ to get $x^2<1/3$. Taking square roots bounds the absolute value.
+8.5|Which ratio expands $\frac{1}{1+4x}$ about zero?|$-4x$|$4x$|$-\frac{x}{4}$|Match the denominator to $1-u$. Here $u = -4x$, so $\lvert x\rvert < \frac{1}{4}$.
+8.6|Substitute $u = 3x^2$ into a series with $\lvert u\rvert < 1$. What is the guaranteed interior?|$\lvert x\rvert < \frac{1}{\sqrt{3}}$|$\lvert x\rvert < \frac{1}{3}$ as the full interior|$\lvert x\rvert < 3$|Solve $3x^2 < 1$ to get $x^2 < \frac{1}{3}$. Taking square roots bounds the absolute value.
 8.7|Which feature must stay unchanged when differentiating a power series of positive radius?|Its radius|Its values at both endpoints|Its constant term|The differentiated series has the same radius. The original constant disappears and endpoint tests must be repeated.
-8.8|What is $\int_0^x t^n dt$ for integers $n\ge0$?|$x^{n+1}/(n+1)$|$x^n/n$|$nx^{n-1}$|Increase the exponent by one and divide by that exponent. The lower endpoint contributes zero.
+8.8|What is $\int_0^x t^n\,dt$ for integers $n \ge 0$?|$\frac{x^{n+1}}{n+1}$|$\frac{x^n}{n}$|$nx^{n-1}$|Increase the exponent by one and divide by that exponent. The lower endpoint contributes zero.
 8.9|Which coefficient multiplies $x^2$ in $(1+2x+3x^2)(1+x)$?|5|3|2|Collect $3x^2$ from the first factor times one and $2x$ times $x$. The coefficients add to five.
-8.10|Which operator turns $x^n$ into $nx^n$?|$x\,d/dx$|$d/dx$ alone|Multiplication by $x$|Differentiation gives $nx^{n-1}$. Multiplying by $x$ restores the exponent.
-9.1|Which information does the tangent approximation match at the centre?|Value and first derivative|Value and second derivative only|All derivatives|$P_1(x)=f(a)+f'(a)(x-a)$ gives $P_1(a)=f(a)$ and $P_1'(a)=f'(a)$.
-9.2|If $f'''(2)=18$, what coefficient multiplies $(x-2)^3$?|3|6|18|Divide the derivative value by $3!=6$ to get $18/6=3$.
+8.10|Which operator turns $x^n$ into $nx^n$?|$\frac{x\,d}{dx}$|$\frac{d}{dx}$ alone|Multiplication by $x$|Differentiation gives $nx^{n-1}$. Multiplying by $x$ restores the exponent.
+9.1|Which information does the tangent approximation match at the centre?|Value and first derivative|Value and second derivative only|All derivatives|$P_1(x) = f(a)+f'(a)(x-a)$ gives $P_1(a) = f(a)$ and $P'_1(a) = f'(a)$.
+9.2|If $f'''(2) = 18$, what coefficient multiplies $(x-2)^3$?|3|6|18|Divide the derivative value by $3! = 6$ to get $\frac{18}{6} = 3$.
 9.3|For a smooth even function around zero, which Maclaurin powers must have zero coefficients?|Odd powers|Even powers|The constant alone|Replacing $x$ by $-x$ leaves the function unchanged. Each odd derivative at zero vanishes.
-9.4|What proves that a Taylor series represents its function at a particular input?|$R_n(x)\to0$|Every derivative exists|The coefficient sequence is bounded|The remainder is exactly $f(x)-P_n(x)$. The partial sums approach the function value precisely when this difference vanishes.
-9.5|What is the coefficient of $x^3$ in $e^{-2x}$?|$-4/3$|$4/3$|$-8$|The cubic term is $(-2x)^3/3!=-8x^3/6=-4x^3/3$.
-9.6|What is the first nonzero term of $1-\cos x$ about zero?|$x^2/2$|$-x^2/2$|$x$|Since $\cos x=1-x^2/2+O(x^4)$, the constants cancel and the quadratic changes sign.
-9.7|How far from $a=2$ does the Taylor expansion of $1/(1-x)$ converge in its interior?|$|x-2|<1$|$|x-2|<2$|All real inputs|$1-x=-[1+(x-2)]$ gives geometric ratio $-(x-2)$. Its magnitude must be below one.
-9.8|Which endpoint is included in the Maclaurin interval of $\ln(1+x)$?|$x=1$ only|$x=-1$ only|Both|At $1$ the series is alternating harmonic. At $-1$ every term becomes $-1/n$, so it diverges.
-9.9|What is the quadratic coefficient in $(1+x)^{1/2}$?|$-1/8$|$1/8$|$-1/4$|Use the falling product $(1/2)(-1/2)/2!=-1/8$.
-9.10|To find the $x^4$ coefficient of $(1-\cos x)/x^2$, how far must cosine be expanded?|Degree six|Degree four|Degree two|Division by $x^2$ lowers each degree by two. The degree six term becomes degree four.
-9.11|Where does the point $\xi$ in Taylor’s Lagrange remainder lie when $x\ne a$?|Strictly between $a$ and $x$|Always at the midpoint|Always at $a$|Taylor’s theorem guarantees some intermediate point. It generally does not specify its exact location.
-9.12|To bound the degree-three Taylor error uniformly on an interval containing the centre, what derivative magnitude needs an upper bound?|Fourth|Third|Second|The next derivative enters the remainder. For degree three the bound is $M|x-a|^4/4!$ with $M$ controlling the fourth derivative on the interval.
-9.13|For the sine series at $x=0.5$, which term bounds the error after the cubic term?|$0.5^5/5!$|$0.5^3/3!$ as the first omitted term|Zero because the fourth coefficient vanishes|The nonzero terms alternate and shrink. The first omitted nonzero power is five.
-9.14|Find $\lim_{x\to0}(e^x-1-x)/x^2$.|$1/2$|1|0|Expand $e^x=1+x+x^2/2+O(x^3)$. Cancel and divide by $x^2$ to get $1/2+O(x)$.
-9.15|The pointwise error is at most $0.003$ throughout $[2,6]$. What integral error bound follows directly?|0.012|0.003|0.00075|Multiply the uniform bound by the length. $(6-2)(0.003)=0.012$.
-9.16|Which value should enter $\sin\theta\approx\theta$ for an angle of 3 degrees?|$\pi/60$|3|$3\pi$|Use radians. $3\pi/180=\pi/60$ and the magnitude of the error is bounded by $(\pi/60)^3/6$.
+9.4|What proves that a Taylor series represents its function at a particular input?|$R_n(x) \to 0$|Every derivative exists|The coefficient sequence is bounded|The remainder is exactly $f(x)-P_n(x)$. The partial sums approach the function value precisely when this difference vanishes.
+9.5|What is the coefficient of $x^3$ in $e^{-2x}$?|$-\frac{4}{3}$|$\frac{4}{3}$|$-8$|The cubic term is $\frac{(-2x)^3}{3!} = -\frac{8x^3}{6} = -\frac{4x^3}{3}$.
+9.6|What is the first nonzero term of $1-\cos x$ about zero?|$\frac{x^2}{2}$|$-\frac{x^2}{2}$|$x$|Since $\cos x = 1-\frac{x^2}{2}+O(x^4)$, the constants cancel and the quadratic changes sign.
+9.7|How far from $a = 2$ does the Taylor expansion of $\frac{1}{1-x}$ converge in its interior?|$\lvert x-2\rvert < 1$|$\lvert x-2\rvert < 2$|All real inputs|$1-x = -[1+(x-2)]$ gives geometric ratio $-(x-2)$. Its magnitude must be below one.
+9.8|Which endpoint is included in the Maclaurin interval of $\ln(1+x)$?|$x = 1$ only|$x = -1$ only|Both|At $1$ the series is alternating harmonic. At $-1$ every term becomes $-\frac{1}{n}$, so it diverges.
+9.9|What is the quadratic coefficient in $(1+x)^{1/2}$?|$-\frac{1}{8}$|$\frac{1}{8}$|$-\frac{1}{4}$|Use the falling product $\frac{(1/2)(-1/2)}{2!} = -\frac{1}{8}$.
+9.10|To find the $x^4$ coefficient of $\frac{1-\cos x}{x^2}$, how far must cosine be expanded?|Degree six|Degree four|Degree two|Division by $x^2$ lowers each degree by two. The degree six term becomes degree four.
+9.11|Where does the point $\xi$ in Taylor’s Lagrange remainder lie when $x \ne a$?|Strictly between $a$ and $x$|Always at the midpoint|Always at $a$|Taylor’s theorem guarantees some intermediate point. It generally does not specify its exact location.
+9.12|To bound the degree-three Taylor error uniformly on an interval containing the centre, what derivative magnitude needs an upper bound?|Fourth|Third|Second|The next derivative enters the remainder. For degree three the bound is $\frac{M\lvert x-a\rvert^4}{4!}$ with $M$ controlling the fourth derivative on the interval.
+9.13|For the sine series at $x = 0.5$, which term bounds the error after the cubic term?|$\frac{0.5^5}{5!}$|$\frac{0.5^3}{3!}$ as the first omitted term|Zero because the fourth coefficient vanishes|The nonzero terms alternate and shrink. The first omitted nonzero power is five.
+9.14|Find $\lim_{x\to 0} \frac{e^x-1-x}{x^2}$.|$\frac{1}{2}$|1|0|Expand $e^x = 1+x+\frac{x^2}{2}+O(x^3)$. Cancel and divide by $x^2$ to get $\frac{1}{2}+O(x)$.
+9.15|The pointwise error is at most $0.003$ throughout $[2,6]$. What integral error bound follows directly?|0.012|0.003|0.00075|Multiply the uniform bound by the length. $(6-2)(0.003) = 0.012$.
+9.16|Which value should enter $\sin\theta \approx \theta$ for an angle of 3 degrees?|$\frac{\pi}{60}$|3|$3\pi$|Use radians. $\frac{3\pi}{180} = \frac{\pi}{60}$ and the magnitude of the error is bounded by $\frac{(\pi/60)^3}{6}$.

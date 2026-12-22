@@ -1,0 +1,922 @@
+\chapter{Power series}
+\label{ch:8}
+
+\begin{lead}
+What if a polynomial never stopped? You gain a machine that turns one known sum into dozens of others by substituting, differentiating and integrating.
+\end{lead}
+\begin{puzzle}
+The fraction $\displaystyle \frac{1}{998999}$ begins $0.000001001002003005008013\ldots$. Read the digits in groups of three. Why are the Fibonacci numbers there?
+
+\hfill\emph{Answer at the end of the unit.}
+\end{puzzle}
+\begin{goals}
+\begin{itemize}
+\item Find a radius and test both endpoints
+\item Build new series from the geometric series
+\item Differentiate and integrate term by term
+\item Evaluate numerical sums in closed form
+\end{itemize}
+
+\end{goals}
+
+\section{Centres and coefficients}
+\label{sec:8.1}
+A power series is an infinite polynomial in the displacement from a centre. Each input selects a numerical series.
+
+\begin{think}
+Suppose a polynomial never ended. Could you still plug numbers into it?
+\end{think}
+\begin{keyresult}
+$\sum_{n=0}^{\infty} c_n(x-a)^n$ has centre $a$ and constant term $c_0$ at $x = a$. Interpret the zeroth power as the constant polynomial one. Missing powers have zero coefficients.
+\end{keyresult}
+\subsection*{When to use it}
+An expression contains variable powers indexed by integers.
+\subsection*{Method}
+\begin{enumerate}
+\item Rewrite in powers of $x-a$.
+\item Absorb constants into $c_n$.
+\item Substitute a trial value and test convergence.
+\end{enumerate}
+\begin{example}{Foundations}
+Identify $\displaystyle \sum_{n=0}^{\infty} 3^n(x+2)^n$
+\tcblower
+\begin{enumerate}
+\item $x+2 = x-(-2)$, so $a = -2$, $c_n = 3^n$.
+\item At the centre all positive powers vanish. Value $c_0 = 1$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Identify $\displaystyle \sum_{k=1}^{\infty} \frac{(-1)^k(2x-6)^{2k}}{k}$
+\tcblower
+\begin{enumerate}
+\item $2x-6 = 2(x-3)$ gives centre $3$ and $(2x-6)^{2k} = 4^k(x-3)^{2k}$.
+\item $c_{2k} = \frac{(-4)^k}{k}$ for $k \ge 1$, $c_0 = 0$ and all odd coefficients vanish.
+\item First terms $-4(x-3)^2+8(x-3)^4$ show the pattern.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+What is the centre of $\displaystyle \sum_{n=0}^{\infty} c_n(2x+6)^n$?
+\begin{enumerate}[label=(\Alph*)]
+\item $3$
+\item $-3$
+\item $-6$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A series defines a function only where it converges.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=0}^{\infty}\frac{(3x-6)^n}{n+1}$.
+\item The inner expression is $3x-6$.
+\item So the centre is $6$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.1.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Centre of $\displaystyle \sum_{n=0}^{\infty} \frac{(x+7)^n}{n!}$?
+\item \level{Standard} Coefficient of $x^4$ in $\displaystyle \sum_{n=0}^{\infty} \frac{x^{2n}}{n!}$?
+\item \level{Challenge} Evaluate $\displaystyle \sum_{n=0}^{\infty} \frac{(x-1)^n}{2^n}$ at $x = 2$.
+\end{enumerate}
+\subsection*{Connections}
+Geometric sums are the simplest examples.
+
+\section{Radius of convergence}
+\label{sec:8.2}
+Distance from the centre competes with coefficient growth. Inside a threshold, geometric decay wins.
+
+\begin{think}
+The coefficients of a power series grow like $3^n$. How small must $\lvert x\rvert$ be to keep the terms under control?
+\end{think}
+\begin{keyresult}
+For a power series about $a$, $R = \frac{1}{\limsup\lvert c_n\rvert^{1/n}}$ with reciprocal conventions $\frac{1}{0} = \infty$, $\frac{1}{\infty} = 0$. If coefficients are eventually nonzero and the limit exists use $R = \lim\left\lvert\frac{c_n}{c_{n+1}}\right\rvert$. Absolute convergence holds for $\lvert x-a\rvert < R$, divergence for $\lvert x-a\rvert > R$. The centre always converges.
+\end{keyresult}
+\subsection*{When to use it}
+Find the distance at which the ratio or root test changes outcome.
+\subsection*{Method}
+\begin{enumerate}
+\item Identify the actual exponent.
+\item Compute a root or consecutive-term ratio in magnitude.
+\item Solve for distance and handle zero or infinite radii.
+\end{enumerate}
+\begin{example}{Foundations}
+Radius of $\displaystyle \sum_{n=1}^{\infty} \frac{n(x-2)^n}{4^n}$
+\tcblower
+\begin{enumerate}
+\item At $x \ne 2$ the absolute ratio is $\frac{(n+1)\lvert x-2\rvert}{4n}$.
+\item Limit $\frac{\lvert x-2\rvert}{4} < 1$ requires $\lvert x-2\rvert < 4$. Thus $R = 4$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Compare $\displaystyle \sum_{n=0}^{\infty} n!x^n$ and $\displaystyle \sum_{n=0}^{\infty} \frac{x^n}{n!}$.
+\tcblower
+\begin{enumerate}
+\item For $x \ne 0$ the first ratio is $(n+1)\lvert x\rvert \to \infty$, so only zero works and $R = 0$.
+\item The second ratio is $\frac{\lvert x\rvert}{n+1} \to 0$ for every nonzero real input. The centre also works, so $R = \infty$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+If $\displaystyle \lim\left\lvert\frac{c_{n+1}}{c_n}\right\rvert = 5$ for eventually nonzero coefficients, what is $R$?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{1}{5}$
+\item 5
+\item $\infty$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Do not invert the ratio twice. Sparse powers often need the full term test.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=1}^{\infty}\frac{x^{2n}}{4^n}$ has coefficients $\displaystyle \frac{1}{4^n}$.
+\item The ratio of listed coefficients is $\displaystyle \frac{1}{4}$.
+\item So $R = 4$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.2.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Radius of $\displaystyle \sum_{n=0}^{\infty} (3x)^n$.
+\item \level{Standard} Radius of $\displaystyle \sum_{n=1}^{\infty} \frac{(x+1)^n}{n^2}$.
+\item \level{Challenge} Radius of $\displaystyle \sum_{n=1}^{\infty} \frac{(x-4)^{2n}}{n9^n}$.
+\end{enumerate}
+\subsection*{Connections}
+Unit 7 supplies the tests.
+
+\section{Interval of convergence}
+\label{sec:8.3}
+The radius determines the interior. Two extra numerical series determine the brackets.
+
+\begin{think}
+Could a power series converge exactly on $[0,1]\cup[2,3]$?
+\end{think}
+\begin{keyresult}
+For real $x$ and $0 < R < \infty$ the interior is $(a-R,a+R)$. Include each endpoint exactly when its substituted series converges. For $R = 0$ use $\{a\}$. For $R = \infty$ use all real numbers.
+\end{keyresult}
+\subsection*{When to use it}
+The answer requires interval notation.
+\subsection*{Method}
+\begin{enumerate}
+\item Solve the strict absolute inequality.
+\item Test left and right independently.
+\item Use brackets for included finite endpoints.
+\end{enumerate}
+\begin{example}{Foundations}
+Interval of $\displaystyle \sum_{n=0}^{\infty} \left(\frac{x-3}{2}\right)^n$
+\tcblower
+\begin{enumerate}
+\item $\left\lvert\frac{x-3}{2}\right\rvert < 1$ gives $1 < x < 5$.
+\item At $1,5$ ratios are $-1,1$. Neither gives vanishing terms, so $(1,5)$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Interval of $\displaystyle \sum_{n=1}^{\infty} \frac{(2x+4)^n}{n}$
+\tcblower
+\begin{enumerate}
+\item Root limit $\lvert 2x+4\rvert$ gives $-1 < 2x+4 < 1$, hence $-\frac{5}{2} < x < -\frac{3}{2}$.
+\item Left gives $\sum\frac{(-1)^n}{n}$, convergent by decreasing magnitudes. Right gives the divergent harmonic series.
+\item Interval $\left[-\frac{5}{2},-\frac{3}{2}\right)$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which open interval has centre $-2$ and radius $3$?
+\begin{enumerate}[label=(\Alph*)]
+\item $(-1,5)$
+\item $(-3,3)$
+\item $(-5,1)$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A radius is a length, not the interval itself.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=1}^{\infty}\frac{(x-1)^n}{n2^n}$ has $R = 2$.
+\item The interior is $(-1,3)$.
+\item At $x = 3$ the series is $\displaystyle \sum\frac{1}{n}$, which converges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.3.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Interval for $\displaystyle \sum_{n=0}^{\infty} (x+1)^n$.
+\item \level{Standard} Interval for $\displaystyle \sum_{n=1}^{\infty} \frac{(x-5)^n}{n^2}$.
+\item \level{Challenge} Interval for $\displaystyle \sum_{n=1}^{\infty} \frac{(-1)^n(x-2)^n}{3^nn}$.
+\end{enumerate}
+\subsection*{Connections}
+Use 8.4 for endpoint classification.
+
+\section{Endpoint testing}
+\label{sec:8.4}
+At the edge, exponential growth and decay cancel. The remaining coefficients decide convergence.
+
+\begin{think}
+Why does the ratio test always give up at the endpoints?
+\end{think}
+\begin{keyresult}
+For finite positive radius $R$, right terms are $c_nR^n$ and left terms $(-1)^nc_nR^n$. Absolute magnitudes agree, so if one endpoint is absolutely convergent both are. Conditional behaviour may differ.
+\end{keyresult}
+\subsection*{When to use it}
+The ratio or root limit is one at a boundary.
+\subsection*{Method}
+\begin{enumerate}
+\item Substitute the actual $x$ value.
+\item Simplify every sign and exponent.
+\item Check term decay, absolute values, then cancellation.
+\end{enumerate}
+\begin{example}{Foundations}
+Endpoints of $\displaystyle \sum_{n=1}^{\infty} \frac{x^n}{\sqrt{n}}$
+\tcblower
+\begin{enumerate}
+\item Root limit $\lvert x\rvert$ gives $R = 1$. At $1$, $p = \frac{1}{2}$ diverges.
+\item At $-1$ decreasing $\frac{1}{\sqrt{n}}$ alternates, so convergence is conditional. Interval $[-1,1)$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Endpoints of $\displaystyle \sum_{n=1}^{\infty} \frac{(-1)^n(x+1)^{2n}}{4^nn}$
+\tcblower
+\begin{enumerate}
+\item Root limit $\frac{\lvert x+1\rvert^2}{4}$ gives $-3 < x < 1$.
+\item At either boundary $(x+1)^{2n} = 4^n$, so both series are $\sum\frac{(-1)^n}{n}$.
+\item They converge by alternation but fail absolute convergence. Interval $[-3,1]$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A real power series converges absolutely at its left endpoint for finite positive radius. What about the right endpoint?
+\begin{enumerate}[label=(\Alph*)]
+\item It must diverge
+\item It also converges absolutely
+\item It can converge only conditionally
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Even powers can make both endpoints identical.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=1}^{\infty}\frac{x^n}{n^2+1}$ has $R = 1$.
+\item At $x = 1$, $\displaystyle \frac{1}{n^2+1}\le\frac{1}{n^2}$, so it converges.
+\item At $x = -1$ the signs alternate, so it converges only conditionally.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.4.\arabic*}, leftmargin=*]
+\item \level{Warm-up} At $x = -1$ test $\displaystyle \sum_{n=1}^{\infty} \frac{x^{2n}}{n}$.
+\item \level{Standard} At $x = 1$ test $\displaystyle \sum_{n=1}^{\infty} \frac{(-x)^n}{n^2}$.
+\item \level{Challenge} At both endpoints $x = \pm 2$ test $\displaystyle \sum_{n=1}^{\infty} \frac{x^n}{2^n\ln(n+1)}$.
+\end{enumerate}
+\subsection*{Connections}
+Recheck endpoints after differentiation or integration.
+
+\section{Geometric representations}
+\label{sec:8.5}
+Rewrite a denominator as one minus a simple expression. Every geometric term then creates a power.
+
+\begin{think}
+$\displaystyle \frac{1}{1-x}$ is perfectly fine at $x = 5$. Is $1+5+25+\cdots$?
+\end{think}
+\begin{keyresult}
+For real $u$ with $\lvert u\rvert < 1$, $\frac{1}{1-u} = \sum_{n=0}^{\infty} u^n$ by the finite geometric remainder $\frac{u^{N+1}}{1-u} \to 0$. Outside that range this expansion fails.
+\end{keyresult}
+\subsection*{When to use it}
+A rational function has a constant plus one power in its denominator.
+\subsection*{Method}
+\begin{enumerate}
+\item Factor out the constant.
+\item Identify $u$ with the right sign.
+\item Expand and enforce $\lvert u\rvert < 1$.
+\end{enumerate}
+\begin{example}{Foundations}
+Expand $\displaystyle \frac{1}{1+2x}$ about zero.
+\tcblower
+\begin{enumerate}
+\item Set $u = -2x$ so $1-u = 1+2x$.
+\item $\sum_{n=0}^{\infty} (-2)^nx^n = 1-2x+4x^2-\cdots$ for $\lvert x\rvert < \frac{1}{2}$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Expand $\displaystyle \frac{1}{5-x}$ about $x = 2$.
+\tcblower
+\begin{enumerate}
+\item \[ 5-x = 3-(x-2) = 3\left[1-\frac{x-2}{3}\right]. \]
+\item Factor $\frac{1}{3}$ outside the geometric expansion. Result $\sum_{n=0}^{\infty} \frac{(x-2)^n}{3^{n+1}}$.
+\item Require $\lvert x-2\rvert < 3$, giving $-1 < x < 5$. Endpoint terms have magnitude $\frac{1}{3}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which ratio expands $\displaystyle \frac{1}{1+4x}$ about zero?
+\begin{enumerate}[label=(\Alph*)]
+\item $-4x$
+\item $4x$
+\item $\displaystyle -\frac{x}{4}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The rational function may exist far beyond the convergence interval.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \frac{1}{2+x} = \frac{1}{2}\cdot\frac{1}{1+x/2}$.
+\item The ratio is $\displaystyle u = -\frac{x}{2}$.
+\item So $\displaystyle \frac{1}{2+x} = \sum_{n=0}^{\infty}\left(-\frac{x}{2}\right)^n$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.5.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Expand $\displaystyle \frac{1}{1-x^2}$.
+\item \level{Standard} Expand $\displaystyle \frac{2}{4+x}$.
+\item \level{Challenge} Expand $\displaystyle \frac{1}{x}$ at $x = 3$.
+\end{enumerate}
+\subsection*{Connections}
+This generates the logarithm and arctangent series.
+
+\section{Shifts and transformations}
+\label{sec:8.6}
+A substitution changes both the powers and which inputs are allowed.
+
+\begin{think}
+If $\displaystyle \sum c_nu^n$ converges for $\lvert u\rvert < 9$, where does $\displaystyle \sum c_nx^{2n}$ converge?
+\end{think}
+\begin{keyresult}
+If $F(u) = \sum c_nu^n$ for $\lvert u\rvert < R$, then $A(x)F(g(x)) = \sum A(x)c_ng(x)^n$ wherever $\lvert g(x)\rvert < R$ and $A$ is finite. Check boundary points separately. A power series about $a$ needs powers of $x-a$.
+\end{keyresult}
+\subsection*{When to use it}
+The target resembles a known function with a modified argument.
+\subsection*{Method}
+\begin{enumerate}
+\item Name the outer function.
+\item Replace the whole argument in every term.
+\item Multiply outside factors and translate the domain.
+\end{enumerate}
+\begin{example}{Foundations}
+Expand $\displaystyle \frac{x^3}{1+x^2}$
+\tcblower
+\begin{enumerate}
+\item Use $u = -x^2$ so the denominator is $1-u$.
+\item Multiply the geometric series by $x^3$ to get $\sum_{n=0}^{\infty} (-1)^nx^{2n+3}$ for $\lvert x\rvert < 1$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Expand $\displaystyle \frac{(x-1)^2}{4-3(x-1)^2}$.
+\tcblower
+\begin{enumerate}
+\item Write $h = x-1$. The expression equals $\frac{h^2/4}{1-3h^2/4}$.
+\item Expansion $\sum_{n=0}^{\infty} \frac{3^nh^{2n+2}}{4^{n+1}}$ follows.
+\item $\frac{3h^2}{4} < 1$ gives $\lvert x-1\rvert < \frac{2}{\sqrt{3}}$. Boundary terms fail to vanish.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Substitute $u = 3x^2$ into a series with $\lvert u\rvert < 1$. What is the guaranteed interior?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \lvert x\rvert < \frac{1}{3}$ as the full interior
+\item $\lvert x\rvert < 3$
+\item $\displaystyle \lvert x\rvert < \frac{1}{\sqrt{3}}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Powers distribute over the entire substituted expression.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Expand $\displaystyle \frac{1}{1-2x^3}$.
+\item Use $u = 2x^3$.
+\item The series is $\displaystyle \sum_{n=0}^{\infty}2x^{3n}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.6.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Expand $\displaystyle \frac{x}{1-x}$.
+\item \level{Standard} Expand $\displaystyle \frac{1}{1+9x^2}$.
+\item \level{Challenge} Coefficient of $(x-2)^8$ in $\displaystyle \frac{(x-2)^2}{1+2(x-2)^3}$?
+\end{enumerate}
+\subsection*{Connections}
+This is the main construction tool for Unit 9.
+
+\section{Differentiating series}
+\label{sec:8.7}
+Inside the radius, differentiating each polynomial term produces the derivative of the sum.
+
+\begin{think}
+You know $\displaystyle \sum x^n = \frac{1}{1-x}$. How could you obtain $\displaystyle \sum nx^{n-1}$ without adding anything?
+\end{think}
+\begin{keyresult}
+If $F = \sum_{n=0}^{\infty} c_n(x-a)^n$ has $R > 0$, then $F' = \sum_{n=1}^{\infty} nc_n(x-a)^{n-1}$ for $\lvert x-a\rvert < R$ with the same radius. Endpoint inclusion can change.
+\end{keyresult}
+\subsection*{When to use it}
+An extra factor of $n$ or a squared denominator appears.
+\subsection*{Method}
+\begin{enumerate}
+\item Start from a known series.
+\item Differentiate both sides and drop constant terms.
+\item Adjust powers and recheck endpoints.
+\end{enumerate}
+\begin{example}{Foundations}
+Expand $\displaystyle \frac{1}{(1-x)^2}$.
+\tcblower
+\begin{enumerate}
+\item Differentiate $(1-x)^{-1} = \sum_{n=0}^{\infty} x^n$ for $\lvert x\rvert < 1$.
+\item Two minus signs cancel. Result $\sum_{n=1}^{\infty} nx^{n-1}$, with endpoint terms of magnitude $n$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Differentiate $\displaystyle \sum_{n=1}^{\infty} \frac{x^n}{n^2}$ and find its new interval.
+\tcblower
+\begin{enumerate}
+\item Root limit $\lvert x\rvert$ gives $R = 1$. Both original endpoints converge absolutely.
+\item Derivative $\sum_{n=1}^{\infty} \frac{x^{n-1}}{n}$ has the same radius.
+\item At $1$ it is harmonic. At $-1$ it alternates with decreasing $\frac{1}{n}$. New interval $[-1,1)$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which feature must stay unchanged when differentiating a power series of positive radius?
+\begin{enumerate}[label=(\Alph*)]
+\item Its values at both endpoints
+\item Its radius
+\item Its constant term
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The differentiated exponent decreases by one.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=0}^{\infty}x^n = \frac{1}{1-x}$ for $\lvert x\rvert < 1$.
+\item Differentiate the right side to get $\displaystyle -\frac{1}{(1-x)^2}$.
+\item So $\displaystyle \sum_{n=1}^{\infty}nx^{n-1} = -\frac{1}{(1-x)^2}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.7.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Differentiate $\displaystyle \sum_{n=0}^{\infty} x^{2n}$ inside $\lvert x\rvert < 1$.
+\item \level{Standard} Find $\displaystyle \sum_{n=1}^{\infty} nx^n$ for $\lvert x\rvert < 1$.
+\item \level{Challenge} Expand $(1-x)^{-3}$ for $\lvert x\rvert < 1$.
+\end{enumerate}
+\subsection*{Connections}
+Use this to evaluate weighted sums in 8.10.
+
+\section{Integrating series}
+\label{sec:8.8}
+Integrating divides coefficients by growing integers. This can improve endpoint behaviour.
+
+\begin{think}
+Which familiar function has the derivative $1+x+x^2+x^3+\cdots$?
+\end{think}
+\begin{keyresult}
+For $F(x) = \sum_{n=0}^{\infty} c_n(x-a)^n$ of radius $R > 0$, $\int_a^x F(t)\,dt = \sum_{n=0}^{\infty} \frac{c_n(x-a)^{n+1}}{n+1}$ for $\lvert x-a\rvert < R$. Radius remains $R$. For an indefinite integral add $C$.
+\end{keyresult}
+\subsection*{When to use it}
+A factor $\frac{1}{n+1}$ or a known derivative appears.
+\subsection*{Method}
+\begin{enumerate}
+\item Choose a convenient lower bound.
+\item Integrate each power and the closed form.
+\item Determine the constant and test endpoints.
+\end{enumerate}
+\begin{example}{Foundations}
+Expand $-\ln(1-x)$
+\tcblower
+\begin{enumerate}
+\item Integrate $\sum_{n=0}^{\infty} t^n = \frac{1}{1-t}$ from zero to $x$ inside $\lvert x\rvert < 1$.
+\item \[ [-\ln(1-t)]_0^x = \sum_{n=0}^{\infty} \frac{x^{n+1}}{n+1}. \]
+Left endpoint alternates and right diverges, giving $[-1,1)$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Expand $\displaystyle \int_0^x \frac{dt}{1+t^4}$ and find the convergence interval.
+\tcblower
+\begin{enumerate}
+\item For $\lvert t\rvert < 1$ use $\sum_{n=0}^{\infty} (-1)^nt^{4n}$.
+\item Integrate to $\sum_{n=0}^{\infty} \frac{(-1)^nx^{4n+1}}{4n+1}$.
+\item At $x = \pm 1$ the signs alternate with decreasing magnitudes tending to zero, so both converge. Outside, terms grow. Interval $[-1,1]$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+What is $\displaystyle \int_0^x t^n\,dt$ for integers $n \ge 0$?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{x^{n+1}}{n+1}$
+\item $\displaystyle \frac{x^n}{n}$
+\item $nx^{n-1}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Equality at a convergent endpoint follows by taking an interior limit using Abel’s theorem, not from the interior identity alone.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Expand $\ln(1+x)$ by integrating $\displaystyle \frac{1}{1+x} = \sum_{n=0}^{\infty}(-1)^nx^n$.
+\item Integration gives $\displaystyle C+\sum_{n=0}^{\infty}\frac{(-1)^nx^{n+1}}{n+1}$.
+\item At $x = 0$, $\ln 1 = 1$, so $C = 1$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.8.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Integrate $\displaystyle \sum_{n=0}^{\infty} x^n$ indefinitely inside $\lvert x\rvert < 1$.
+\item \level{Standard} Expand $\displaystyle \int_0^x \frac{dt}{1-t^2}$ for $\lvert x\rvert < 1$.
+\item \level{Challenge} Do the preceding endpoints converge?
+\end{enumerate}
+\subsection*{Connections}
+Integration builds both series in 9.8.
+
+\section{Combining and reindexing}
+\label{sec:8.9}
+Match like powers before combining. For products, collect every pair whose exponents sum to the target degree.
+
+\begin{think}
+In $(1+x+x^2+\cdots)(1+x+x^2+\cdots)$, how many ways can you make $x^3$?
+\end{think}
+\begin{keyresult}
+Inside both radii for series with the same centre, coefficients add termwise. Absolute convergence justifies product coefficient $d_n = \sum_{k=0}^n a_kb_{n-k}$. Cancellation may enlarge the resulting radius.
+\end{keyresult}
+\subsection*{When to use it}
+Two series interact or indices do not align.
+\subsection*{Method}
+\begin{enumerate}
+\item Choose one centre and exponent variable.
+\item Shift both the starting index and coefficient.
+\item Collect contributions to each power.
+\end{enumerate}
+\begin{example}{Foundations}
+Reindex $\displaystyle \sum_{n=1}^{\infty} nx^{n-1}$ for $\lvert x\rvert < 1$.
+\tcblower
+\begin{enumerate}
+\item Set $k = n-1$. At $n = 1$, $k = 0$, and $n = k+1$.
+\item The sum becomes $\sum_{k=0}^{\infty} (k+1)x^k$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Coefficient of $x^4$ in $\displaystyle \frac{1}{(1-x)(1-2x)}$
+\tcblower
+\begin{enumerate}
+\item Inside $\lvert x\rvert < \frac{1}{2}$, expand as $(\sum x^n)(\sum 2^nx^n)$ from zero.
+\item Degree four uses pairs $(4,0)$, $(3,1)$, $(2,2)$, $(1,3)$, $(0,4)$.
+\item Sum $1+2+4+8+16 = 31$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which coefficient multiplies $x^2$ in $(1+2x+3x^2)(1+x)$?
+\begin{enumerate}[label=(\Alph*)]
+\item 3
+\item 2
+\item 5
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Multiplying only equal indices misses cross terms.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Multiply $\displaystyle \sum_{n=0}^{\infty}a_nx^n$ by $\displaystyle \sum_{n=0}^{\infty}b_nx^n$.
+\item The constant term is $a_0b_0$.
+\item The coefficient of $x$ is $a_1b_1$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.9.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Reindex $\displaystyle \sum_{n=2}^{\infty} \frac{x^{n+1}}{n}$ for $\lvert x\rvert < 1$.
+\item \level{Standard} Add $\displaystyle \frac{1}{1-x}+\frac{1}{1+x}$ near zero.
+\item \level{Challenge} Coefficient of $x^6$ in $\displaystyle \frac{1}{(1-x^2)(1-x^3)}$?
+\end{enumerate}
+\subsection*{Connections}
+The same convolution gives Taylor coefficients in 9.10.
+
+\section{Summing numerical series}
+\label{sec:8.10}
+Recognize a numerical series as a familiar power series evaluated at a specific point.
+
+\begin{think}
+You flip a fair coin until the first head. How many flips would you expect on average?
+\end{think}
+\begin{keyresult}
+For $\lvert x\rvert < 1$, $\sum_{n=0}^{\infty} x^n = \frac{1}{1-x}$ and applying $\frac{x\,d}{dx}$ multiplies coefficients by $n$. Consequently 
+\[ \sum_{n=1}^{\infty} nx^n = \frac{x}{(1-x)^2}. \]
+For division by $n$ integrate a suitable series.
+\end{keyresult}
+\subsection*{When to use it}
+A geometric factor comes with powers of $n$ or a reciprocal index.
+\subsection*{Method}
+\begin{enumerate}
+\item Replace the numerical base by $x$.
+\item Transform a known sum inside its radius.
+\item Substitute back and correct missing initial terms.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \frac{n}{3^n}$
+\tcblower
+\begin{enumerate}
+\item Set $x = \frac{1}{3}$ in the weighted geometric formula since $\lvert x\rvert < 1$.
+\item \[ \frac{1/3}{(1-1/3)^2} = \frac{1/3}{4/9} = \frac{3}{4}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=1}^{\infty} \frac{n^2}{2^n}$
+\tcblower
+\begin{enumerate}
+\item Apply $\frac{x\,d}{dx}$ to $x(1-x)^{-2}$. This gives $x[(1-x)^{-2}+2x(1-x)^{-3}]$.
+\item Collect to $\frac{x(1+x)}{(1-x)^3}$.
+\item At $x = \frac{1}{2}$, $\frac{(1/2)(3/2)}{(1/2)^3} = 6$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which operator turns $x^n$ into $nx^n$?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{d}{dx}$ alone
+\item $\displaystyle \frac{x\,d}{dx}$
+\item Multiplication by $x$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Establish convergence before plugging in a boundary value.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=1}^{\infty}nx^n = \frac{x}{(1-x)^2}$ for $\lvert x\rvert < 1$.
+\item Take $\displaystyle x = \frac{1}{4}$.
+\item $\displaystyle \frac{1/4}{(3/4)^2} = \frac{1}{4}\cdot\frac{9}{16} = \frac{9}{64}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{8.10.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \sum_{n=2}^{\infty} \left(\frac{1}{4}\right)^n$.
+\item \level{Standard} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{n2^n}$.
+\item \level{Challenge} $\displaystyle \sum_{n=2}^{\infty} \frac{n(n-1)}{3^n}$.
+\end{enumerate}
+\subsection*{Connections}
+Taylor functions give more numerical sums.
+
+\section*{Which method fits?}
+\markright{Which method fits?}
+\addcontentsline{toc}{section}{Which method fits?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{p{.42\textwidth}p{.4\textwidth}l}
+\toprule
+\textbf{Problem cue} & \textbf{First move} & \textbf{Topic} \\
+\midrule\endhead
+Read the centre & Normalize & \hyperref[sec:8.1]{8.1} \\
+General radius & Root formula & \hyperref[sec:8.2]{8.2} \\
+Consecutive coefficients & Ratio formula & \hyperref[sec:8.2]{8.2} \\
+Interior & Translate distance & \hyperref[sec:8.3]{8.3} \\
+Finite positive radius & Test endpoints & \hyperref[sec:8.4]{8.4} \\
+One minus a term & Geometric & \hyperref[sec:8.5]{8.5} \\
+Transformed argument & Substitute & \hyperref[sec:8.6]{8.6} \\
+Extra index factor & Differentiate & \hyperref[sec:8.7]{8.7} \\
+Reciprocal index & Integrate & \hyperref[sec:8.8]{8.8} \\
+Combining & Reindex & \hyperref[sec:8.9]{8.9} \\
+Weighted geometric sums & Apply $\frac{x\,d}{dx}$ & \hyperref[sec:8.10]{8.10} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Hints}
+\markright{Hints}
+\addcontentsline{toc}{section}{Hints}
+\subsection*{8.1\quad Centres and coefficients}
+\begin{enumerate}[label=\textbf{8.1.\arabic*}, leftmargin=*]
+\item Rewrite the sign.
+\item Solve $2n = 4$.
+\item Find the ratio.
+\end{enumerate}
+\subsection*{8.2\quad Radius of convergence}
+\begin{enumerate}[label=\textbf{8.2.\arabic*}, leftmargin=*]
+\item Geometric ratio.
+\item Use the coefficient ratio.
+\item Use the $n$th root of the full term.
+\end{enumerate}
+\subsection*{8.3\quad Interval of convergence}
+\begin{enumerate}[label=\textbf{8.3.\arabic*}, leftmargin=*]
+\item Solve $\lvert x+1\rvert < 1$.
+\item Root limit $\lvert x-5\rvert$.
+\item Track the extra sign.
+\end{enumerate}
+\subsection*{8.4\quad Endpoint testing}
+\begin{enumerate}[label=\textbf{8.4.\arabic*}, leftmargin=*]
+\item Even powers remove signs.
+\item Take magnitudes.
+\item Compare $\ln(n+1)$ with $n$.
+\end{enumerate}
+\subsection*{8.5\quad Geometric representations}
+\begin{enumerate}[label=\textbf{8.5.\arabic*}, leftmargin=*]
+\item Set $u = x^2$.
+\item Factor four.
+\item Write $x = 3+(x-3)$.
+\end{enumerate}
+\subsection*{8.6\quad Shifts and transformations}
+\begin{enumerate}[label=\textbf{8.6.\arabic*}, leftmargin=*]
+\item Multiply by $x$.
+\item Use a negative ratio.
+\item Solve the exponent equation.
+\end{enumerate}
+\subsection*{8.7\quad Differentiating series}
+\begin{enumerate}[label=\textbf{8.7.\arabic*}, leftmargin=*]
+\item Start at one.
+\item Multiply the differentiated sum by $x$.
+\item Differentiate the geometric sum twice.
+\end{enumerate}
+\subsection*{8.8\quad Integrating series}
+\begin{enumerate}[label=\textbf{8.8.\arabic*}, leftmargin=*]
+\item Raise powers.
+\item Use even powers.
+\item Inspect signs at each endpoint.
+\end{enumerate}
+\subsection*{8.9\quad Combining and reindexing}
+\begin{enumerate}[label=\textbf{8.9.\arabic*}, leftmargin=*]
+\item Set $k = n+1$.
+\item Compare signs.
+\item Solve $2j+3k = 6$.
+\end{enumerate}
+\subsection*{8.10\quad Summing numerical series}
+\begin{enumerate}[label=\textbf{8.10.\arabic*}, leftmargin=*]
+\item Use actual first term.
+\item Use 8.8 at $\frac{1}{2}$.
+\item Use the second derivative of the geometric series.
+\end{enumerate}
+
+\section*{Solutions}
+\markright{Solutions}
+\addcontentsline{toc}{section}{Solutions}
+\subsection*{8.1\quad Centres and coefficients}
+\begin{enumerate}[label=\textbf{8.1.\arabic*}, leftmargin=*]
+\item $x+7 = x-(-7)$ gives $-7$.
+\item $n = 2$ gives $\frac{1}{2!} = \frac{1}{2}$.
+\item $\frac{2-1}{2} = \frac{1}{2}$, so $\frac{1}{1-1/2} = 2$.
+\end{enumerate}
+\subsection*{8.2\quad Radius of convergence}
+\begin{enumerate}[label=\textbf{8.2.\arabic*}, leftmargin=*]
+\item $\lvert 3x\rvert < 1$ gives $R = \frac{1}{3}$.
+\item $\frac{(n+1)^2}{n^2} \to 1$, so $R = 1$.
+\item \[ \frac{\lvert x-4\rvert^2}{9n^{1/n}} \to \frac{\lvert x-4\rvert^2}{9}. \]
+Require $\lvert x-4\rvert < 3$, so $R = 3$.
+\end{enumerate}
+\subsection*{8.3\quad Interval of convergence}
+\begin{enumerate}[label=\textbf{8.3.\arabic*}, leftmargin=*]
+\item $-2 < x < 0$. At either endpoint terms have magnitude one, so $(-2,0)$.
+\item Interior $(4,6)$. Both endpoints have absolute terms $\frac{1}{n^2}$, giving $[4,6]$.
+\item $\lvert x-2\rvert < 3$ gives $(-1,5)$. Left signs cancel to harmonic divergence. Right alternates with decreasing $\frac{1}{n}$, giving $(-1,5]$.
+\end{enumerate}
+\subsection*{8.4\quad Endpoint testing}
+\begin{enumerate}[label=\textbf{8.4.\arabic*}, leftmargin=*]
+\item $(-1)^{2n} = 1$ gives harmonic divergence.
+\item Absolute series $\sum\frac{1}{n^2}$ converges.
+\item Absolute terms $\frac{1}{\ln(n+1)} \ge \frac{1}{n}$ diverge in sum. Right diverges, left alternates with decreasing magnitudes tending to zero, so conditional.
+\end{enumerate}
+\subsection*{8.5\quad Geometric representations}
+\begin{enumerate}[label=\textbf{8.5.\arabic*}, leftmargin=*]
+\item $\sum_{n=0}^{\infty} x^{2n}$ for $\lvert x\rvert < 1$.
+\item $\frac{\frac{1}{2}}{1+x/4} = \frac{1}{2}\sum_{n=0}^{\infty} \left(-\frac{x}{4}\right)^n$ for $\lvert x\rvert < 4$.
+\item $\frac{1}{3}\sum_{n=0}^{\infty} \left[-\frac{x-3}{3}\right]^n$ when $\lvert x-3\rvert < 3$, i.e. $0 < x < 6$.
+\end{enumerate}
+\subsection*{8.6\quad Shifts and transformations}
+\begin{enumerate}[label=\textbf{8.6.\arabic*}, leftmargin=*]
+\item $x\sum_{n=0}^{\infty} x^n = \sum_{n=0}^{\infty} x^{n+1}$ for $\lvert x\rvert < 1$.
+\item $\sum_{n=0}^{\infty} (-9)^nx^{2n}$ when $9x^2 < 1$, so $\lvert x\rvert < \frac{1}{3}$.
+\item For $h = x-2$, series $\sum_{n=0}^{\infty} (-2)^nh^{3n+2}$ holds for $2\lvert h\rvert^3 < 1$. $3n+2 = 8$ gives $n = 2$, coefficient $4$.
+\end{enumerate}
+\subsection*{8.7\quad Differentiating series}
+\begin{enumerate}[label=\textbf{8.7.\arabic*}, leftmargin=*]
+\item $\sum_{n=1}^{\infty} 2nx^{2n-1} = \frac{2x}{(1-x^2)^2}$ by the chain rule.
+\item \[ x\sum nx^{n-1} = \frac{x}{(1-x)^2}. \]
+\item \[ 2(1-x)^{-3} = \sum_{n=2}^{\infty} n(n-1)x^{n-2}. \]
+Divide by two.
+\end{enumerate}
+\subsection*{8.8\quad Integrating series}
+\begin{enumerate}[label=\textbf{8.8.\arabic*}, leftmargin=*]
+\item $C+\sum_{n=0}^{\infty} \frac{x^{n+1}}{n+1}$.
+\item Integrating $\sum t^{2n}$ gives $\sum_{n=0}^{\infty} \frac{x^{2n+1}}{2n+1}$.
+\item At $1$ terms $\frac{1}{2n+1}$ compare by limit $\frac{1}{2}$ with $\frac{1}{n}$, so diverge. At $-1$ every sign flips, also divergent.
+\end{enumerate}
+\subsection*{8.9\quad Combining and reindexing}
+\begin{enumerate}[label=\textbf{8.9.\arabic*}, leftmargin=*]
+\item $n = k-1$ and $k$ starts at three, giving $\sum_{k=3}^{\infty} \frac{x^k}{k-1}$.
+\item Coefficient $1+(-1)^n$ is two for even powers and zero for odd. Thus $2\sum_{k=0}^{\infty} x^{2k}$ for $\lvert x\rvert < 1$.
+\item The two geometric series converge for $\lvert x\rvert < 1$. Pairs $(3,0),(0,2)$ each contribute one, giving $2$.
+\end{enumerate}
+\subsection*{8.10\quad Summing numerical series}
+\begin{enumerate}[label=\textbf{8.10.\arabic*}, leftmargin=*]
+\item $\frac{1/16}{1-1/4} = \frac{1}{12}$.
+\item \[ -\ln\left(1-\frac{1}{2}\right) = -\ln\left(\frac{1}{2}\right) = \ln 2. \]
+\item Twice differentiating gives $\frac{2}{(1-x)^3}$. Multiply by $x^2$, then evaluate at $\frac{1}{3}$ to get $\frac{2/9}{8/27} = \frac{3}{4}$.
+\end{enumerate}
+
+\section*{Answers to checks and slips}
+\markright{Answers to checks and slips}
+\addcontentsline{toc}{section}{Answers to checks and slips}
+\subsection*{Opening puzzle}
+The series $\sum F_nx^{n+1} = \frac{x^2}{1-x-x^2}$, starting at $n = 1$ with $F_1 = F_2 = 1$, evaluated at $x = \frac{1}{1000}$ gives $\frac{1}{998999}$. Each power of $x$ shifts by three digits.
+\subsection*{8.1\quad Centres and coefficients}
+\textbf{Think first.} Yes, for inputs where the resulting numerical series converges. At the centre it always does.
+
+\textbf{Quick check.} (B). Factor $2x+6 = 2(x+3)$. The coefficient absorbs $2^n$ and the displacement is $x-(-3)$.
+
+\textbf{Spot the slip.} Line 3. The centre makes $3x-6 = 0$, so it is $2$.
+
+\subsection*{8.2\quad Radius of convergence}
+\textbf{Think first.} Below $\frac{1}{3}$. Growth of the coefficients and decay of the powers must balance in your favour.
+
+\textbf{Quick check.} (A). The full term ratio tends to $5\lvert x-a\rvert$. Its being below one requires distance less than $\frac{1}{5}$.
+
+\textbf{Spot the slip.} Line 3. The powers go up by two. The terms have ratio $\frac{x^2}{4}$, so $\lvert x\rvert < 2$ and $R = 2$.
+
+\subsection*{8.3\quad Interval of convergence}
+\textbf{Think first.} No. Convergence sets are always intervals symmetric about the centre, apart from the endpoints.
+
+\textbf{Quick check.} (C). Subtract and add three to the centre $-2$. Test the two boundary values separately.
+
+\textbf{Spot the slip.} Line 3. The harmonic series diverges. At $x = -1$ it alternates and converges, so the interval is $[-1,3)$.
+
+\subsection*{8.4\quad Endpoint testing}
+\textbf{Think first.} There the ratio limit is exactly $1$ by construction. You need a test that sees finer detail than exponential growth.
+
+\textbf{Quick check.} (B). The two endpoint terms differ only by $(-1)^n$. Their absolute values agree at every index.
+
+\textbf{Spot the slip.} Line 3. The absolute values are the same as at $x = 1$, so convergence is absolute at both ends.
+
+\subsection*{8.5\quad Geometric representations}
+\textbf{Think first.} No. The function and its series agree only where the series converges, for $\lvert x\rvert < 1$.
+
+\textbf{Quick check.} (A). Match the denominator to $1-u$. Here $u = -4x$, so $\lvert x\rvert < \frac{1}{4}$.
+
+\textbf{Spot the slip.} Line 3. The factor $\frac{1}{2}$ was lost. At $x = 0$ the left side is $\frac{1}{2}$, but this sum gives $1$.
+
+\subsection*{8.6\quad Shifts and transformations}
+\textbf{Think first.} For $\lvert x\rvert < 3$. Substitute $u = x^2$ and solve $x^2 < 9$.
+
+\textbf{Quick check.} (C). Solve $3x^2 < 1$ to get $x^2 < \frac{1}{3}$. Taking square roots bounds the absolute value.
+
+\textbf{Spot the slip.} Line 3. Raise the whole of $u$ to the power: $\sum_{n=0}^{\infty}2^nx^{3n}$.
+
+\subsection*{8.7\quad Differentiating series}
+\textbf{Think first.} Differentiate both sides to get $\frac{1}{(1-x)^2}$. One known series produces a whole family.
+
+\textbf{Quick check.} (B). The differentiated series has the same radius. The original constant disappears and endpoint tests must be repeated.
+
+\textbf{Spot the slip.} Line 2. The chain rule gives a second minus sign, so the derivative is $+\frac{1}{(1-x)^2}$. Test $x = 0$: the series gives $1$.
+
+\subsection*{8.8\quad Integrating series}
+\textbf{Think first.} $-\ln(1-x)$, because its derivative is $\frac{1}{1-x}$. Integrating a geometric series builds logarithms.
+
+\textbf{Quick check.} (A). Increase the exponent by one and divide by that exponent. The lower endpoint contributes zero.
+
+\textbf{Spot the slip.} Line 3. $\ln 1 = 0$, so $C = 0$.
+
+\subsection*{8.9\quad Combining and reindexing}
+\textbf{Think first.} Four: $0+3$, $1+2$, $2+1$ and $3+0$. So its coefficient is $4$. Multiplying series means counting pairs.
+
+\textbf{Quick check.} (C). Collect $3x^2$ from the first factor times one and $2x$ times $x$. The coefficients add to five.
+
+\textbf{Spot the slip.} Line 3. $a_1b_1$ belongs to $x^2$. The coefficient of $x$ is $a_0b_1+a_1b_0$.
+
+\subsection*{8.10\quad Summing numerical series}
+\textbf{Think first.} Two. The average is $\sum_{n=1}^{\infty}\frac{n}{2^n}$, which the weighted geometric formula evaluates at $x = \frac{1}{2}$.
+
+\textbf{Quick check.} (B). Differentiation gives $nx^{n-1}$. Multiplying by $x$ restores the exponent.
+
+\textbf{Spot the slip.} Line 3. Divide by $\frac{9}{16}$ instead of multiplying: $\frac{1}{4}\cdot\frac{16}{9} = \frac{4}{9}$.
+

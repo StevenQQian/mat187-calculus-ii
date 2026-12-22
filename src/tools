@@ -1,4 +1,4 @@
-const general={progress:'Practice insights',index:'All 107 topics',explore:'Interactive examples',formulas:'Full formula sheets',review:'Mixed review · 20',plans:'Study plans'};
+const general={studio:'Practice studio',progress:'Practice insights',index:'All 107 topics',explore:'Interactive examples',formulas:'Full formula sheets',review:'Mixed review · 20',plans:'Study plans'};
 const icon=n=>icons[n]||'', node=(tag,cl,html)=>{let n=document.createElement(tag);n.className=cl;n.innerHTML=html;return n};
 let cleanup=[],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function symbols(){document.querySelectorAll('[data-icon]').forEach(n=>{n.insertAdjacentHTML('afterbegin',icon(n.dataset.icon));n.removeAttribute('data-icon')})}
@@ -23,7 +23,7 @@ function attachScene(el){
  const kind=el.dataset.kind||'signed',src=scenes[kind],input=el.querySelector('input'),initial=+input.value;
  if(kind!=='signed'){
   el.classList.add('interactive');el.firstChild.remove();
-  let h=el.querySelector('h3');let heading=node('div','labtitle','<i>'+icon('chart-no-axes-combined')+'</i><h3>'+h.textContent+'</h3><button class="reset" title="Reset graph" aria-label="Reset graph">'+icon('rotate-ccw')+'</button>');h.replaceWith(heading);
+  let h=el.querySelector('h3');let heading=node('div','labtitle','<i>'+icon('chart-no-axes-combined')+'</i><h3>'+h.innerHTML+'</h3><button class="reset" title="Reset graph" aria-label="Reset graph">'+icon('rotate-ccw')+'</button>');h.replaceWith(heading);
   let control=node('div','playbar','<button class="play" aria-label="Play animation">'+icon('play')+'</button>');input.before(control);control.append(input);
  }
  let play=el.querySelector('.play'),reset=el.querySelector('.reset'),tabs=node('div','guidebar','<button class="guidehint">'+icon('route')+'<span>Guided tour</span></button>'+[0,1,2].map(i=>'<button class="stop"><span>'+(i+1)+'</span>'+src[i*3+1]+'</button>').join('')+'<div class="caption" aria-live="polite"></div>');
@@ -36,7 +36,7 @@ function attachScene(el){
  cleanup.push(halt);
  function label(i){
   step=i;select.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));cap.hidden=i<0;
-  if(i>=0){cap.textContent=src[i*3+2];cap.classList.remove('show');void cap.offsetWidth;cap.classList.add('show')}
+  if(i>=0){cap.innerHTML=toHTML(src[i*3+2]);typeset(cap);cap.classList.remove('show');void cap.offsetWidth;cap.classList.add('show')}
  }
  function move(i,auto){
    halt();btn(auto);label(i);const a=+input.value,b=+src[i*3],start=performance.now(),ms=reduce?0:auto?1800:750;
@@ -70,8 +70,8 @@ function checkup(base){
 function buildRail(s,t,m,u){
  let rail=$('#rail');rail.innerHTML='';
  if(!u||!Number(t))return;
- let heads=m?all('.problem'):[$('#lab,#live'),$('.rule'),$('article>h2'),all('article>h2')[1],...all('.example'),$('.checkup'),$('.trap')];
- const names=m?['Warm-up','Standard','Challenge']:['Interactive graph','Key results','Recognition','Method','Example 1','Example 2','Quick check','Exam traps'];
+ let heads=m?all('.problem'):[$('#lab,#live'),$('.rule'),$('article>h2'),all('article>h2')[1],...all('.example'),$('.checkup'),$('.trap'),$('.slip')];
+ const names=m?['Warm-up','Standard','Challenge']:['Interactive graph','Key results','Recognition','Method','Example 1','Example 2','Quick check','Exam traps','Spot the slip'];
  rail.innerHTML='<label>On this page</label>';
  let entries=[];heads.forEach((h,i)=>{if(h){let b=node('button','',names[i]);b.dataset.jump=i;rail.append(b);entries.push([h,b]);b.onclick=()=>h.scrollIntoView({behavior:reduce?'instant':'smooth',block:'start'})}});
  rail.insertAdjacentHTML('beforeend','<hr><button data-go="'+s+'.guide">'+icon('route')+'Method guide</button><button data-go="'+s+'.sheet">'+icon('sigma')+'Formula sheet</button><button class="noteitem">'+icon('pen-line')+'My notes</button>');
@@ -90,12 +90,12 @@ function enhance(s,t,m,u){
   if(!m){
    $('.rule label').insertAdjacentHTML('afterbegin',icon('book-marked'));
    $('.trap label').insertAdjacentHTML('afterbegin',icon('triangle-alert'));
-   all('.example').forEach(makeWalk);checkup(id);related(s,t);
+   all('.example').forEach(makeWalk);checkup(id);related(s,t);thinkFirst(id);spotSlip(id);
    if($('#lab,#live'))attachScene($('#lab,#live'));
   }
  }else document.title=$('article h1').textContent+' · MAT187';
  $('#flag').setAttribute('aria-pressed',saved.has(current));$('#journal').classList.toggle('hasnotes',!!notes[current]);
- if(current==='index')overview();buildRail(s,t,m,u);symbols();
+ if(current==='index')overview();if(t==='start')unitProgress();buildRail(s,t,m,u);symbols();
  let article=$('article');article.style.animation='none';void article.offsetHeight;article.style.animation='';
  let active=$('nav [aria-current=true]');if(active&&active.getBoundingClientRect().bottom>innerHeight-80)$('aside').scrollTop=active.offsetTop-180;
 }
@@ -104,7 +104,7 @@ const noteKey='mat187-notebook';
 try{const x=JSON.parse(localStorage.getItem(noteKey));if(x){saved=new Set(x.saved);notes=x.notes; fontSize=x.fontSize;reduce=x.reduce||reduce}}catch{}
 function keep(){try{localStorage.setItem(noteKey,JSON.stringify({saved:[...saved],notes,fontSize,reduce}));return true}catch{return false}}
 function prefs(){document.documentElement.style.setProperty('--font',fontSize+'px');document.body.classList.toggle('quiet',reduce)}
-function pageName(id){let [s,t,m]=id.split('.');return !+s?general[id]:(t==='sheet'?'Unit '+s+' · Formula sheet':t==='guide'?'Unit '+s+' · Method guide':s+'.'+t+'　'+toc[s-1].items[t-1]+(m?' · Practice':''))}
+function pageName(id){let [s,t,m]=id.split('.');return !+s?general[id]:(t==='start'?'Unit '+s+' · Overview':t==='sheet'?'Unit '+s+' · Formula sheet':t==='guide'?'Unit '+s+' · Method guide':s+'.'+t+'　'+toc[s-1].items[t-1]+(m?' · Practice':''))}
 const directory=Object.keys(content).filter(k=>!k.endsWith('.p')).map(id=>[id,pageName(id)]);
 let lookup={};
 function openPanel(view){

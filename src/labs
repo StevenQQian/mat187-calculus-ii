@@ -1,40 +1,40 @@
 function mountLab(el){
 const kind=el.dataset.kind, config={
-sub:['One integral, two coordinate systems','Upper bound x',0,1.5,.01,1,'Substitute u = 1 + x² into the integral of 2x(1 + x²) from zero to the selected endpoint. The right plot uses du = 2x dx. The axes use different scales.'],
-tri:['Recover the missing length','Angle in degrees',5,85,1,35,'In a right triangle with hypotenuse 5, the vertical leg is x = 5 sin θ. The adjacent side is both 5 cos θ and the positive square root of 25 − x².'],
-cut:['Where does the tail go?','Cutoff R',1,10,.05,3,'Integrate 1/x² from 1 to the moving cutoff. The shaded area is 1 − 1/R. The unshaded tail extends beyond the plot to infinity.'],
-power:['Power tails','Exponent p',0.5,3,0.1,1.5,'The curve shows area accumulated from 1 to cutoff R under x⁻ᵖ. A finite cutoff always yields a finite area. Change p across 1 to see which totals have a finite limit.'],
-area:['Vertical strips','Right endpoint',0,1,.01,.7,'The shaded area between y = x and y = x² starts at zero. The strip height is x − x². Move to 1 for the full area.'],
-disk:['Rotate a triangle','Sweep in degrees',0,360,5,240,'Rotate the region under y = x from x = 0 to 1 about the horizontal axis. Each cross-section sweeps the same fraction of a disk. One full turn creates a cone of volume π/3.'],
-washer:['Washer cross-section','Position x',0,1,.01,.6,'Rotate the segment from x² to x around y = 0. The green ring is one perpendicular slice with outer radius x and inner radius x².'],
-shell:['Cylindrical shells','Radius x',0,1,.01,.6,'Rotate the region between x and x² about the vertical axis. The diagram shows one shell unrolled. Its width is 2πx and its height is x − x². Vertical scale is enlarged.'],
-slope:['Read a slope field','Initial height',0,4,.1,3.6,'Each short segment gives the local direction for y′ = 2 − y. The selected solution moves toward the dashed equilibrium.'],
-euler:['Euler versus exact','Steps to time 1',1,20,1,4,'For y′ = −2y with y(0) = 1, the smooth curve is the exact solution. Each green segment follows the slope at its left endpoint.'],
-logistic:['Carrying capacity','Initial population',10,180,10,30,'For P′ = P(1 − P/100), the dashed line marks capacity. Start above and below it and compare the direction of change.'],
-cool:['Cooling toward ambient','Minutes elapsed',0,40,1,10,'Starting at 80°C, the excess over 20°C decays at 0.1 per minute. The dashed line is room temperature.'],
-spring:['Damped motion','Damping c',0,6,.1,1,'For x″ + cx′ + 4x = 0, release the mass from x = 1 with zero speed. Compare repeated crossings with the return at critical damping c = 4.'],
-ellipse:['Trace a parametric ellipse','Parameter t in units of π',0,3,.02,.7,'Follow (3 cos t, 2 sin t). The faint ellipse marks the entire path. Beyond 2π the moving point repeats part of the curve.'],
-rose:['Trace a polar rose','Integer frequency n',1,8,1,3,'For r = cos(nθ) the highlighted petal runs between the two zeros nearest θ = 0. Compare odd and even frequencies.'],
-polar:['Sweep a cardioid','Angle in units of π',0,2,.01,.6,'The shading sweeps r = 1 + cos θ counterclockwise from angle zero. Area integrates half the squared radius.'],
-seq:['Convergence by iteration','Last index n',0,14,1,4,'Start with a₀ = 3 and use aₙ₊₁ = 4 − aₙ/2. The signed error changes sign and halves in magnitude at each step.'],
-sum:['Geometric partial sums','Terms N',1,16,1,5,'Sum the first N terms of 1 + ½ + ¼ + … . Dots represent running totals. The dashed line marks the limit.'],
-tail:['Integral error bracket','Last index N',1,20,1,4,'For the sum of 1/n² from n = 1, add the lower and upper integral bounds to each partial sum. Green bands mark possible totals. The dotted line marks a numerical reference for the sum, about 1.645.'],
-alt:['Alternating errors','Last index N',1,20,1,6,'Partial sums of 1 − ½ + ⅓ − … approach ln 2 from alternating sides. The dashed line marks ln 2.'],
-radius:['Endpoint explorer','Input x',-1.5,1.5,.05,-1,'Plot the first 16 partial sums of ∑ xⁿ/n from n = 1. Compare x = −1 with x = 1. The verdict uses the convergence tests, not the finite plot.'],
-taylor:['Exponential approximation','Degree n',0,10,1,2,'The solid curve is exp(x). The dashed polynomial matches its derivatives at zero through the selected degree. Compare the two at x = 2.'],
-sine:['Sine approximation','Nonzero terms',1,8,1,2,'Compare sine with its dashed Maclaurin polynomial from −π to π. Each new term adds two degrees.'],
-err:['Taylor error at x = 0.5','Degree n',0,9,1,3,'For exp(0.5), the lower dots show actual absolute error and the upper dots the Lagrange bound using M = 2. Each vertical unit is a factor of ten on the log₁₀ scale.']
+sub:['One integral, two coordinate systems','Upper bound $x$',0,1.5,.01,1,'Substitute $u = 1+x^2$ into $\\int_0^x 2s(1+s^2)\\,ds$. The right plot uses $du = 2x\\,dx$. The axes use different scales.'],
+tri:['Recover the missing length','Angle in degrees',5,85,1,35,'In a right triangle with hypotenuse 5, the vertical leg is $x = 5\\sin\\theta$. The adjacent side is both $5\\cos\\theta$ and $\\sqrt{25-x^2}$.'],
+cut:['Where does the tail go?','Cutoff $R$',1,10,.05,3,'Integrate $\\frac{1}{x^2}$ from $1$ to the moving cutoff. The shaded area is $1-\\frac{1}{R}$. The unshaded tail extends beyond the plot to infinity.'],
+power:['Power tails','Exponent $p$',0.5,3,0.1,1.5,'The curve shows area accumulated from $1$ to cutoff $R$ under $x^{-p}$. A finite cutoff always yields a finite area. Change $p$ across $1$ to see which totals have a finite limit.'],
+area:['Vertical strips','Right endpoint',0,1,.01,.7,'The shaded area between $y = x$ and $y = x^2$ starts at zero. The strip height is $x-x^2$. Move to $1$ for the full area.'],
+disk:['Rotate a triangle','Sweep in degrees',0,360,5,240,'Rotate the region under $y = x$ from $x = 0$ to $1$ about the horizontal axis. Each cross-section sweeps the same fraction of a disk. One full turn creates a cone of volume $\\frac{\\pi}{3}$.'],
+washer:['Washer cross-section','Position $x$',0,1,.01,.6,'Rotate the segment from $x^2$ to $x$ around $y = 0$. The green ring is one perpendicular slice with outer radius $x$ and inner radius $x^2$.'],
+shell:['Cylindrical shells','Radius $x$',0,1,.01,.6,'Rotate the region between $x$ and $x^2$ about the vertical axis. The diagram shows one shell unrolled. Its width is $2\\pi x$ and its height is $x-x^2$. Vertical scale is enlarged.'],
+slope:['Read a slope field','Initial height',0,4,.1,3.6,'Each short segment gives the local direction for $y\' = 2-y$. The selected solution moves toward the dashed equilibrium.'],
+euler:['Euler versus exact','Steps to time $1$',1,20,1,4,'For $y\' = -2y$ with $y(0) = 1$, the smooth curve is the exact solution. Each green segment follows the slope at its left endpoint.'],
+logistic:['Carrying capacity','Initial population',10,180,10,30,'For $P\' = P\\left(1-\\frac{P}{100}\\right)$, the dashed line marks capacity. Start above and below it and compare the direction of change.'],
+cool:['Cooling toward ambient','Minutes elapsed',0,40,1,10,'Starting at $80\\,^\\circ\\mathrm{C}$, the excess over $20\\,^\\circ\\mathrm{C}$ decays at $0.1$ per minute. The dashed line is room temperature.'],
+spring:['Damped motion','Damping $c$',0,6,.1,1,'For $x\'\'+cx\'+4x = 0$, release the mass from $x = 1$ with zero speed. Compare repeated crossings with the return at critical damping $c = 4$.'],
+ellipse:['Trace a parametric ellipse','Parameter $t$ in units of $\\pi$',0,3,.02,.7,'Follow $(3\\cos t,2\\sin t)$. The faint ellipse marks the entire path. Beyond $2\\pi$ the moving point repeats part of the curve.'],
+rose:['Trace a polar rose','Integer frequency $n$',1,8,1,3,'For $r = \\cos(n\\theta)$ the highlighted petal runs between the two zeros nearest $\\theta = 0$. Compare odd and even frequencies.'],
+polar:['Sweep a cardioid','Angle in units of $\\pi$',0,2,.01,.6,'The shading sweeps $r = 1+\\cos\\theta$ counterclockwise from angle zero. Area integrates half the squared radius.'],
+seq:['Convergence by iteration','Last index $n$',0,14,1,4,'Start with $a_0 = 3$ and use $a_{n+1} = 4-\\frac{a_n}{2}$. The signed error changes sign and halves in magnitude at each step.'],
+sum:['Geometric partial sums','Terms $N$',1,16,1,5,'Sum the first $N$ terms of $1+\\frac{1}{2}+\\frac{1}{4}+\\cdots$. Dots represent running totals. The dashed line marks the limit.'],
+tail:['Integral error bracket','Last index $N$',1,20,1,4,'For $\\sum_{n=1}^{\\infty}\\frac{1}{n^2}$, add the lower and upper integral bounds to each partial sum. Green bands mark possible totals. The dotted line marks a numerical reference for the sum, about 1.645.'],
+alt:['Alternating errors','Last index $N$',1,20,1,6,'Partial sums of $1-\\frac{1}{2}+\\frac{1}{3}-\\cdots$ approach $\\ln 2$ from alternating sides. The dashed line marks $\\ln 2$.'],
+radius:['Endpoint explorer','Input $x$',-1.5,1.5,.05,-1,'Plot the first 16 partial sums of $\\sum_{n=1}^{\\infty}\\frac{x^n}{n}$. Compare $x = -1$ with $x = 1$. The verdict uses the convergence tests, not the finite plot.'],
+taylor:['Exponential approximation','Degree $n$',0,10,1,2,'The solid curve is $e^x$. The dashed polynomial matches its derivatives at zero through the selected degree. Compare the two at $x = 2$.'],
+sine:['Sine approximation','Nonzero terms',1,8,1,2,'Compare sine with its dashed Maclaurin polynomial from $-\\pi$ to $\\pi$. Each new term adds two degrees.'],
+err:['Taylor error at $x = 0.5$','Degree $n$',0,9,1,3,'For $e^{0.5}$, the lower dots show actual absolute error and the upper dots the Lagrange bound using $M = 2$. Each vertical unit is a factor of ten on the $\\log_{10}$ scale.']
 }[kind];
 let [title,label,min,max,step,value,desc]=config;
-el.innerHTML='<label>Interactive example</label><h3>'+title+'</h3><div class="row"><label for="parameter">'+label+'　<output></output></label><b aria-live="polite"></b></div><div class="figure"></div><input id="parameter" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"><p>'+desc+'</p>';
+el.innerHTML='<label>Interactive example</label><h3>'+toHTML(title)+'</h3><div class="row"><label for="parameter">'+toHTML(label)+'　<output></output></label><b aria-live="polite"></b></div><div class="figure"></div><input id="parameter" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"><p>'+toHTML(desc)+'</p>';
 const input=el.querySelector('input');
 function paint(){
-const t=+input.value,K=kind,{PI:p,exp:E,sin:S,cos:C,sqrt:rt,abs:A,log:L,pow}=Math,rust='#ab4428',green='#237264',grey='#afa899',wash='#d5e9de',fmt=(z,d=4)=>Number(z.toFixed(d)),range=n=>Array.from({length:n},(_,j)=>j);
-let g='',out='',X,Y;
+const t=+input.value,K=kind,{PI:p,exp:E,sin:S,cos:C,sqrt:rt,abs:A,log:L,pow}=Math,rust='#ab4428',green='#237264',grey='#afa899',wash='#d5e9de',fmt=(z,d=4)=>Number(z.toFixed(d)),sci=z=>{let [m,e]=z.toExponential(2).split('e');return m+'\\times10^{'+ +e+'}'},range=n=>Array.from({length:n},(_,j)=>j);
+let g='',out='',marks='',X,Y;
 const xy=(x,y)=>X(x)+','+Y(y),path=(pts,color=rust,fill='none',dash='',width=2.3)=>{g+='<polyline points="'+pts.join(' ')+'" stroke="'+color+'" stroke-width="'+width+'" fill="'+fill+'" stroke-dasharray="'+dash+'" stroke-linejoin="round"/>'},
 line=(x,y,a,b,c=grey,d='',w=1)=>path([xy(x,y),xy(a,b)],c,'none',d,w),
 point=(x,y,c=green,r=4)=>{g+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+r+'" fill="'+c+'"/>'},
-txt=(x,y,s,a='middle')=>{g+='<text x="'+x+'" y="'+y+'" font-size="13" fill="#62594e" text-anchor="'+a+'">'+s+'</text>'},
+txt=(x,y,s,a='middle')=>{if(/\$/.test(s)){marks+=overlay(x,y,s,a,412,232);return}g+='<text x="'+x+'" y="'+y+'" font-size="13" fill="#62594e" text-anchor="'+a+'">'+s+'</text>'},
 trace=(fn,a,b,n=180)=>range(n+1).map(i=>fn(a+(b-a)*i/n)),
 curve=(f,a,b,c=rust,d='')=>path(trace(x=>xy(x,f(x)),a,b),c,'none',d),
 axes=(a,b,c,d,s='')=>{
@@ -54,9 +54,9 @@ if(K==='sub'){
  curve(fn,l,r,c);line(stop,0,stop,fn(stop),c,'4 3',1.6);
  point(stop,fn(stop),c);txt(a+78,25,tag);txt(a-8,53,top,'end');txt(a,198,l);txt(a+158,198,r);txt(a+79,217,axis)
  }
- pane(26,0,1.5,10,x=>2*x*(1+x*x),t,'2x(1 + x²)','x = '+fmt(t),rust,'#f5d0bb');
- pane(235,1,3.25,3.5,x=>x,b,'u','u = '+fmt(b),green,wash);
- out='Equal areas · '+fmt(v,5);
+ pane(26,0,1.5,10,x=>2*x*(1+x*x),t,'$2x(1+x^2)$','$x = '+fmt(t)+'$',rust,'#f5d0bb');
+ pane(235,1,3.25,3.5,x=>x,b,'$u$','$u = '+fmt(b)+'$',green,wash);
+ out='Equal areas · $'+fmt(v,5)+'$';
 }else if(K==='tri'){
  let z=p*t/180,x=5*S(z),h=5*C(z);
  X=v=>50+34*v;Y=v=>200-34*v;
@@ -64,22 +64,22 @@ if(K==='sub'){
  path([xy(0,0),xy(h,0),xy(h,x),xy(0,0)],green,wash);
  line(0,0,h,x,rust,'',2.5);path(trace(w=>xy(.7*C(w),.7*S(w)),0,z),rust);
  let side=Math.min(h,x,.3);path([xy(h-side,0),xy(h-side,side),xy(h,side)],green,'none','',1);
- point(h,x,rust);txt(X(h/2)-10,Y(x/2)-10,'5');txt(X(h)+13,Y(x/2)+3,'x');txt(X(h/2),221,'5 cos θ');
- txt(334,83,'θ = '+t+'°');txt(334,113,'x = '+fmt(x,3));txt(334,143,'5 cos θ = '+fmt(h,3));out='√(25 − x²) ≈ '+fmt(h);
+ point(h,x,rust);txt(X(h/2)-10,Y(x/2)-10,'$5$');txt(X(h)+13,Y(x/2)+3,'$x$');txt(X(h/2),221,'$5\\cos\\theta$');
+ txt(334,83,'$\\theta = '+t+'^\\circ$');txt(334,113,'$x = '+fmt(x,3)+'$');txt(334,143,'$5\\cos\\theta = '+fmt(h,3)+'$');out='$\\sqrt{25-x^2} \\approx '+fmt(h)+'$';
 }else if(K==='cut'){
- axes(1,11,0,1,'Position x');const f=x=>1/x**2;
+ axes(1,11,0,1,'Position $x$');const f=x=>1/x**2;
  path([xy(1,0),...trace(x=>xy(x,f(x)),1,t),xy(t,0)],'none',wash);
  curve(f,1,11);line(t,0,t,1,rust,'4 3',1.6);point(t,f(t),rust);
- txt(245,60,'Remaining area = 1/R');txt(245,82,'≈ '+fmt(1/t,5));
- out='Area ≈ '+fmt(1-1/t,5)
+ txt(245,60,'Remaining area $= \\frac{1}{R}$');txt(245,82,'$\\approx '+fmt(1/t,5)+'$');
+ out='Area $\\approx '+fmt(1-1/t,5)+'$'
 }else 
 if(K==='power'){
  const f=x=>t===1?L(x):(pow(x,1-t)-1)/(1-t);
- axes(1,51,0,13,'Cutoff R');curve(f,1,51);
+ axes(1,51,0,13,'Cutoff $R$');curve(f,1,51);
  if(t>1)line(1,1/(t-1),51,1/(t-1),green,'5 4',2);
- out='At 51: '+fmt(f(51))+' · '+(t>1?'Limit '+fmt(1/(t-1)):'Diverges');
+ out='At $51$: $'+fmt(f(51))+'$ · '+(t>1?'Limit $'+fmt(1/(t-1))+'$':'Diverges');
 }else if(K==='area'){
- axes(0,1,0,1,'x');path([...trace(x=>xy(x,x),0,t),...trace(x=>xy(x,x*x),t,0)],'none',wash);curve(x=>x,0,1);curve(x=>x*x,0,1,green);line(t,t*t,t,t,rust,'',3);out='Area '+fmt(t*t/2-t**3/3);
+ axes(0,1,0,1,'$x$');path([...trace(x=>xy(x,x),0,t),...trace(x=>xy(x,x*x),t,0)],'none',wash);curve(x=>x,0,1);curve(x=>x*x,0,1,green);line(t,t*t,t,t,rust,'',3);out='Area $'+fmt(t*t/2-t**3/3)+'$';
 }else if(K==='disk'){
  let a=t*p/180,at=(r,z)=>(75+229*r+34*r*S(z))+','+(111-91*r*C(z));
  g+='<path d="M40 111H380" stroke="#968b7b" stroke-dasharray="5 4"/>';
@@ -87,39 +87,39 @@ if(K==='power'){
  path([...trace(z=>at(r,z),0,a),...trace(z=>at(h,z),a,0),at(r,0)],'#80aa99','none','',1)}
  path([at(0,0),...trace(z=>at(1,z),0,a),at(0,0)],green,'#357f6b32');
  path([at(0,0),at(1,a),'304,111',at(0,0)],rust,'#b6502328');
- txt(66,133,'0');txt(364,132,'x = 1');out='Volume '+fmt(p*t/1080);
+ txt(66,133,'0');txt(364,132,'$x = 1$');out='Volume $'+fmt(p*t/1080)+'$';
 }else if(K==='washer'){
- geometry(93);point(0,0,green,93*t);point(0,0,'#fffefa',93*t*t);line(0,0,t,0,rust,'',2);line(0,0,0,t*t,green,'',2);out='Ring area '+fmt(p*(t*t-t**4));
+ geometry(93);point(0,0,green,93*t);point(0,0,'#fffefa',93*t*t);line(0,0,t,0,rust,'',2);line(0,0,0,t*t,green,'',2);out='Ring area $'+fmt(p*(t*t-t**4))+'$';
 }else if(K==='shell'){
- axes(0,6.4,0,.26,'Circumference');let a=2*p*t,b=t-t*t;path([xy(0,0),xy(a,0),xy(a,b),xy(0,b),xy(0,0)],green,wash);out='Area per unit thickness '+fmt(a*b);
+ axes(0,6.4,0,.26,'Circumference');let a=2*p*t,b=t-t*t;path([xy(0,0),xy(a,0),xy(a,b),xy(0,b),xy(0,0)],green,wash);out='Area per unit thickness $'+fmt(a*b)+'$';
 }else if(K==='slope'||K==='cool'||K==='logistic'){
  let M=K==='slope'?4:K==='cool'?40:6,H=K==='slope'?4:K==='cool'?80:200,B=K==='slope'?2:K==='cool'?20:100;
  let f=x=>K==='slope'?2+(t-2)*E(-x):K==='cool'?20+60*E(-x/10):100/(1+(100/t-1)*E(-x));axes(0,M,0,H,'Time');
  if(K==='slope')for(let x=.2;x<4;x+=.36)for(let y=.2;y<4;y+=.45){let v=2-y,h=.12/rt(1+v*v);line(x-h,y-v*h,x+h,y+v*h,grey,'',1.3)}
- line(0,B,M,B,green,'5 4',1.8);curve(f,0,M);let z=K==='cool'?t:M;point(z,f(z));out=K==='cool'?fmt(f(z),2)+' °C':'At t = '+z+'　'+fmt(f(z),3);
+ line(0,B,M,B,green,'5 4',1.8);curve(f,0,M);let z=K==='cool'?t:M;point(z,f(z));out=K==='cool'?'$'+fmt(f(z),2)+'\\,^\\circ\\mathrm{C}$':'At $t = '+z+'$　$'+fmt(f(z),3)+'$';
 }else if(K==='euler'){
- axes(0,1,-1,1,'Time');curve(x=>E(-2*x),0,1);let pts=range(t+1).map(i=>[i/t,(1-2/t)**i]);path(pts.map(q=>xy(...q)),green);dots(pts);out='Final error '+fmt(A(pts[t][1]-E(-2)));
+ axes(0,1,-1,1,'Time');curve(x=>E(-2*x),0,1);let pts=range(t+1).map(i=>[i/t,(1-2/t)**i]);path(pts.map(q=>xy(...q)),green);dots(pts);out='Final error $'+fmt(A(pts[t][1]-E(-2)))+'$';
 }else if(K==='spring'){
  axes(0,7,-1,1,'Time');let a=t/2,b=rt(A(a*a-4));
  let f=x=>E(-a*x)*(a===2?1+a*x:a<2?C(b*x)+a*S(b*x)/b:Math.cosh(b*x)+a*Math.sinh(b*x)/b);
  curve(f,0,7);out=t===0?'Undamped':t<4?'Underdamped':t===4?'Critical damping':'Overdamped';
 }else if(K==='ellipse'){
- geometry(44);let pt=z=>xy(3*C(z),2*S(z));path(trace(pt,0,2*p),grey);path(trace(pt,0,t*p),rust);point(3*C(t*p),2*S(t*p));out='('+fmt(3*C(t*p),2)+', '+fmt(2*S(t*p),2)+')';
+ geometry(44);let pt=z=>xy(3*C(z),2*S(z));path(trace(pt,0,2*p),grey);path(trace(pt,0,t*p),rust);point(3*C(t*p),2*S(t*p));out='$('+fmt(3*C(t*p),2)+',\\,'+fmt(2*S(t*p),2)+')$';
 }else if(K==='rose'||K==='polar'){
  geometry(K==='rose'?94:68,K==='rose'?208:140);let pt=z=>{let r=K==='rose'?C(t*z):1+C(z);return xy(r*C(z),r*S(z))};
  path(trace(pt,0,2*p,720),rust);
  let z=t*p;path([xy(0,0),...trace(pt,K==='rose'?-p/(2*t):0,K==='rose'?p/(2*t):z),xy(0,0)],green,wash);
- out=K==='rose'?(t%2?t:2*t)+' petals':'Area '+fmt(.75*z+S(z)+S(2*z)/8);
+ out=K==='rose'?'$'+(t%2?t:2*t)+'$ petals':'Area $'+fmt(.75*z+S(z)+S(2*z)/8)+'$';
 }else if(K==='err'){
- axes(0,9,-10,0,'Degree · log₁₀ error');let fac=1;
- for(let n=0;n<=t;n++){fac*=n+1;let b=2*.5**(n+1)/fac,a=E(.5)-poly(.5,n);point(n,Math.log10(b),rust);point(n,Math.log10(a),green);out='Error ≈ '+a.toExponential(2)+' · Bound ≈ '+b.toExponential(2)}
+ axes(0,9,-10,0,'Degree · $\\log_{10}$ error');let fac=1;
+ for(let n=0;n<=t;n++){fac*=n+1;let b=2*.5**(n+1)/fac,a=E(.5)-poly(.5,n);point(n,Math.log10(b),rust);point(n,Math.log10(a),green);out='Error $\\approx '+sci(a)+'$ · Bound $\\approx '+sci(b)+'$'}
 }else if(K==='taylor'||K==='sine'){
  let end=K==='sine'?p:2,exact=K==='sine'?S:E;
  let f=x=>{if(K==='taylor')return poly(x,t);let h=x,sum=x;for(let i=1;i<t;i++){h*=-x*x/((2*i)*(2*i+1));sum+=h}return sum};
- axes(-end,end,K==='sine'?-3.2:-1.1,K==='sine'?3.2:8,'x');curve(exact,-end,end);curve(f,-end,end,green,'6 4');out='Right-end error '+A(exact(end)-f(end)).toPrecision(4);
+ axes(-end,end,K==='sine'?-3.2:-1.1,K==='sine'?3.2:8,'$x$');curve(exact,-end,end);curve(f,-end,end,green,'6 4');out='Right-end error $'+A(exact(end)-f(end)).toPrecision(4).replace(/e([+-])(\d+)/,(_,s,n)=>'\\times10^{'+(s==='-'?'-':'')+n+'}')+'$';
 }else{
  let pts=[],v=0,bounds=[],target=null,N=K==='radius'?16:t;
- if(K==='seq'){axes(0,14,2.4,3.1,'Index n');target=8/3;v=3;for(let j=0;j<=t;j++){pts.push([j,v]);if(j<t)v=4-v/2}}
+ if(K==='seq'){axes(0,14,2.4,3.1,'Index $n$');target=8/3;v=3;for(let j=0;j<=t;j++){pts.push([j,v]);if(j<t)v=4-v/2}}
  else{
  for(let j=1;j<=N;j++){
  v+=K==='sum'?2**(1-j):K==='tail'?1/j**2:K==='alt'?(-1)**(j-1)/j:t**j/j;
@@ -130,9 +130,9 @@ if(K==='power'){
  if(K==='radius'){let ys=pts.map(q=>q[1]);axes(0,16,Math.min(-1,...ys),Math.max(1,...ys),'Terms')}
  }
  if(target!==null)line(0,target,K==='seq'?14:K==='sum'?16:20,target,rust,'4 4',1.8);
- dots(pts);out=K==='radius'?A(t)<1?'Absolute convergence':t===-1?'Conditional convergence':'Diverges':K==='tail'?Math.floor((v+1/(t+1))*1e6)/1e6+' ≤ S ≤ '+Math.ceil((v+1/t)*1e6)/1e6:'Value '+fmt(v,6)+(K==='alt'?' · Bound 1/'+(t+1):'');
+ dots(pts);out=K==='radius'?A(t)<1?'Absolute convergence':t===-1?'Conditional convergence':'Diverges':K==='tail'?'$'+Math.floor((v+1/(t+1))*1e6)/1e6+' \\le S \\le '+Math.ceil((v+1/t)*1e6)/1e6+'$':'Value $'+fmt(v,6)+'$'+(K==='alt'?' · Bound $\\frac{1}{'+(t+1)+'}$':'');
 }
-el.querySelector('output').textContent=t;el.querySelector('b').textContent=out;el.querySelector('.figure').innerHTML='<svg viewBox="0 0 412 232" role="img" aria-label="'+title+' · '+out+'">'+g+'</svg>';
+el.querySelector('output').textContent=t;el.querySelector('b').innerHTML=toHTML(out);const say=(title+' · '+out).replace(/\\(times|le|approx)/g,(_,w)=>({times:'×',le:'≤',approx:'≈'})[w]).replace(/[$\\{}]/g,'');el.querySelector('.figure').innerHTML='<div class="figwrap" style="--w:412;--h:232"><svg viewBox="0 0 412 232" role="img" aria-label="'+say+'">'+g+'</svg>'+marks+'</div>';typeset(el);
 }
 input.oninput=paint;paint();
 }

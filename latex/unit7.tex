@@ -1,0 +1,1388 @@
+\chapter{Infinite series}
+\label{ch:7}
+
+\begin{lead}
+Add infinitely many positive numbers and the result may be finite or infinite. Telling which is detective work. Each test looks for a different clue.
+\end{lead}
+\begin{puzzle}
+A bug crawls $1$ cm along a rubber band each second. After each second the band, first $100$ cm long, stretches evenly by another $100$ cm. Does the bug ever reach the end?
+
+\hfill\emph{Answer at the end of the unit.}
+\end{puzzle}
+\begin{goals}
+\begin{itemize}
+\item Separate terms from partial sums
+\item Match each series to a sensible first test
+\item State the hypotheses that a test needs
+\item Bound the error after finitely many terms
+\end{itemize}
+
+\end{goals}
+
+\section{Series and partial sums}
+\label{sec:7.1}
+An infinite sum is the limit of running totals. The individual terms and running totals answer different questions.
+
+\begin{think}
+What does it even mean to add infinitely many numbers?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,xlabel=$N$,ylabel=$S_N$,xmin=0,xmax=10.5,ymin=0,ymax=2.3]
+\addplot[only marks,tea,mark size=1.8pt,samples at={1,...,10}] {2-2^(1-x)};
+\addplot[rust,dashed,domain=0:10] {2};
+\end{axis}
+\end{tikzpicture}
+\figcaption{Partial sums of $1+\frac{1}{2}+\frac{1}{4}+\cdots$ approach $2$.}
+\end{center}
+\begin{keyresult}
+For $S_N = \sum_{n=m}^N a_n$, the series converges to $S$ exactly when $S_N \to S$ finite. Then $a_n = S_n-S_{n-1}$ for $n > m$. Changing finitely many finite terms affects the value but not convergence.
+\end{keyresult}
+\subsection*{When to use it}
+A sigma expression extends indefinitely or a formula for $S_n$ is given.
+\subsection*{Method}
+\begin{enumerate}
+\item Identify the first index.
+\item Write finite sums before taking limits.
+\item Recover individual terms by differencing if needed.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle S_n = 5-\frac{2}{n}$ for $n \ge 1$. Find the sum and first term.
+\tcblower
+\begin{enumerate}
+\item $S_n \to 5$ since $\frac{2}{n} \to 0$.
+\item $a_1 = S_1 = 5-2 = 3$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle S_n = \frac{n}{n+2}$ for $n \ge 1$. Find $a_n$ and the sum.
+\tcblower
+\begin{enumerate}
+\item $S_0 = 0$ agrees with the formula. $a_n = \frac{n}{n+2}-\frac{n-1}{n+1}$.
+\item The numerator is $n^2+n-(n^2+n-2) = 2$, so 
+\[ a_n = \frac{2}{(n+1)(n+2)}. \]
+\item $S_n = \frac{1}{1+2/n} \to 1$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For partial sums $S_5 = 12$ and $S_4 = 9$, find $a_5$.
+\begin{enumerate}[label=(\Alph*)]
+\item 3
+\item 21
+\item 12
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A limit of terms alone rarely gives the sum.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle S_n = \frac{3n}{n+1}$ are the partial sums of $\displaystyle \sum a_n$.
+\item $S_n\to3$.
+\item So $a_n\to3$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.1.\arabic*}, leftmargin=*]
+\item \level{Warm-up} First three partial sums of $a_n = 2n$, $n \ge 1$.
+\item \level{Standard} If $S_n = 1+(-1)^n$, does the series converge?
+\item \level{Challenge} If $\displaystyle S_n = 4-\frac{1}{n}$ from $1$, find $\displaystyle \sum_{n=4}^{\infty} a_n$.
+\end{enumerate}
+\subsection*{Connections}
+This uses sequence limits from Unit 6.
+
+\section{Geometric series}
+\label{sec:7.2}
+Each term repeats a fixed fraction of the last. Subtracting a shifted copy cancels the middle terms.
+
+\begin{think}
+Is $0.999\ldots$ slightly less than $1$?
+\end{think}
+\begin{keyresult}
+For $N$ terms $a,ar,\dots,ar^{N-1}$, $(1-r)S_N = a(1-r^N)$. For $a \ne 0$ the infinite sum exists exactly for $\lvert r\rvert < 1$ and equals $\frac{a}{1-r}$. At $r = 1$, $S_N = Na$. If $a = 0$ all terms vanish.
+\end{keyresult}
+\subsection*{When to use it}
+A constant multiplier links consecutive terms.
+\subsection*{Method}
+\begin{enumerate}
+\item Evaluate the actual first term.
+\item Find the signed ratio.
+\item Check its magnitude before summing.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=0}^{\infty} 6\left(-\frac{1}{3}\right)^n$
+\tcblower
+\begin{enumerate}
+\item First term $6$, ratio $-\frac{1}{3}$ has magnitude below one.
+\item \[ S = \frac{6}{1+1/3} = 6\left(\frac{3}{4}\right) = \frac{9}{2}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=2}^{\infty} \frac{3^n+2^n}{5^n}$
+\tcblower
+\begin{enumerate}
+\item Split into geometric series with ratios $\frac{3}{5},\frac{2}{5}$, both convergent.
+\item First terms $\frac{9}{25}$ and $\frac{4}{25}$ give $\frac{9/25}{2/5}+\frac{4/25}{3/5}$.
+\item \[ \frac{9}{10}+\frac{4}{15} = \frac{27}{30}+\frac{8}{30} = \frac{7}{6}. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+What is the sum of $\displaystyle 4-2+1-\frac{1}{2}+\cdots$ with a fixed ratio?
+\begin{enumerate}[label=(\Alph*)]
+\item 8
+\item 2
+\item $\displaystyle \frac{8}{3}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A starting index other than zero changes the numerator.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=1}^{\infty}3\left(\frac{1}{2}\right)^n$ has ratio $\displaystyle \frac{1}{2}$.
+\item The first term is $3$.
+\item The sum is $\displaystyle \frac{3}{1-1/2} = 6$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.2.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \sum_{n=1}^{\infty} 2^{-n}$.
+\item \level{Standard} $\displaystyle \sum_{n=0}^{\infty} (-1)^n$.
+\item \level{Challenge} Find $x$ for convergence of $\displaystyle \sum_{n=0}^{\infty} (2x-1)^n$.
+\end{enumerate}
+\subsection*{Connections}
+Geometric expansions drive Unit 8.
+
+\section{Telescoping sums}
+\label{sec:7.3}
+Write a term as a difference of shifted expressions so interior terms cancel before the limit.
+
+\begin{think}
+Simplify $\displaystyle (1-\frac{1}{2})+(\frac{1}{2}-\frac{1}{3})+(\frac{1}{3}-\frac{1}{4})$ without a common denominator.
+\end{think}
+\begin{keyresult}
+For finite $b_n$, 
+\[ \sum_{n=m}^N (b_n-b_{n+1}) = b_m-b_{N+1}. \]
+The infinite sum exists if and only if $b_{N+1}$ has a finite limit. Larger shifts leave several terms at each end.
+\end{keyresult}
+\subsection*{When to use it}
+Consecutive factors or paired logarithms suggest cancellation.
+\subsection*{Method}
+\begin{enumerate}
+\item Split into differences.
+\item Write the first and last few finite terms.
+\item Cancel and evaluate the surviving limits.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \frac{1}{n(n+1)}$
+\tcblower
+\begin{enumerate}
+\item \[ \frac{1}{n}-\frac{1}{n+1} = \frac{n+1-n}{n(n+1)}. \]
+\item \[ S_N = 1-\frac{1}{2}+\frac{1}{2}-\cdots-\frac{1}{N+1} = 1-\frac{1}{N+1} \to 1. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=1}^{\infty} \frac{1}{n(n+2)}$
+\tcblower
+\begin{enumerate}
+\item The difference $\frac{1}{n}-\frac{1}{n+2} = \frac{2}{n(n+2)}$, so divide by two.
+\item \[ S_N = \frac{1+1/2-1/(N+1)-1/(N+2)}{2}. \]
+\item Both tail fractions vanish. The sum is $\frac{3}{4}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+How many initial positive terms survive cancellation in $\displaystyle \sum_{n=1}^N (b_n-b_{n+2})$ for $N \ge 3$?
+\begin{enumerate}[label=(\Alph*)]
+\item One
+\item Two
+\item Three
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A shift of two usually leaves two terms at each end.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=1}^{\infty}\left(\frac{1}{n}-\frac{1}{n+3}\right)$ telescopes.
+\item Only the first term $1$ survives.
+\item The sum is $1$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.3.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \sum_{n=2}^{\infty} \left(\frac{1}{n}-\frac{1}{n+1}\right)$.
+\item \level{Standard} $\displaystyle \sum_{n=1}^{\infty} \ln\left(\frac{n+1}{n}\right)$.
+\item \level{Challenge} $\displaystyle \sum_{n=1}^{\infty} \frac{1}{\sqrt{n+1}+\sqrt{n}}$.
+\end{enumerate}
+\subsection*{Connections}
+Use partial fractions from 1.8.
+
+\section{Divergence test}
+\label{sec:7.4}
+A convergent running total cannot keep making jumps of nonvanishing size.
+
+\begin{think}
+If you add amounts that shrink to zero, must the total be finite?
+\end{think}
+\begin{keyresult}
+If $\sum a_n$ converges then $a_n = S_n-S_{n-1} \to S-S = 0$. A nonzero or nonexistent term limit proves divergence. A zero limit is inconclusive.
+\end{keyresult}
+\subsection*{When to use it}
+Check before trying other convergence tests.
+\subsection*{Method}
+\begin{enumerate}
+\item Find the term limit.
+\item Stop if it fails to be zero.
+\item Otherwise select another test.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \frac{3n+1}{5n-1}$
+\tcblower
+\begin{enumerate}
+\item Divide the term by $n$ above and below to get $\frac{3+1/n}{5-1/n}$.
+\item Limit $\frac{3}{5} \ne 0$ proves divergence.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=1}^{\infty} \left(1-\frac{1}{2n}\right)^n$
+\tcblower
+\begin{enumerate}
+\item Take logs of the positive term. With $u = \frac{1}{n}$, 
+\[ \ln a_n = \frac{\ln(1-u/2)}{u}. \]
+\item As $u \to 0^+$ L’Hôpital gives $\frac{-1/2}{1-u/2} \to -\frac{1}{2}$.
+\item Exponentiating gives $a_n \to e^{-1/2} > 0$. Diverges.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+If $a_n \to 0$, what does the divergence test say?
+\begin{enumerate}[label=(\Alph*)]
+\item Inconclusive
+\item The sum converges
+\item The sum diverges
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Do not conclude convergence just because terms vanish.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Consider $\displaystyle \sum_{n=1}^{\infty}\frac{1}{\sqrt{n}}$.
+\item The terms satisfy $\displaystyle \frac{1}{\sqrt{n}}\to0$.
+\item By the divergence test the series converges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.4.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Test $\displaystyle \sum\cos(n\pi)$.
+\item \level{Standard} What does this test say about $\displaystyle \sum\frac{1}{n^2}$?
+\item \level{Challenge} Test $\displaystyle \sum(\sqrt{n^2+n}-n)$.
+\end{enumerate}
+\subsection*{Connections}
+The harmonic series is the standard counterexample.
+
+\section{Harmonic and p-series benchmarks}
+\label{sec:7.5}
+The competition between the number of terms and their decay sets a threshold at exponent one.
+
+\begin{think}
+Which is closer to the boundary between convergence and divergence: $\displaystyle \sum\frac{1}{n^{1.01}}$ or $\displaystyle \sum\frac{1}{n^{0.99}}$?
+\end{think}
+\begin{keyresult}
+For real $p$, $\sum_{n=1}^{\infty} \frac{1}{n^p}$ converges exactly when $p > 1$. For $p > 0$ compare the decreasing curve with its tail integral. For $p \le 0$ terms fail to vanish. At $p = 1$ the series is harmonic.
+\end{keyresult}
+\subsection*{When to use it}
+A pure power or a dominant power is visible.
+\subsection*{Method}
+\begin{enumerate}
+\item Rewrite roots as exponents.
+\item Combine powers into $n^{-p}$.
+\item Compare $p$ with one.
+\end{enumerate}
+\begin{example}{Foundations}
+Classify $\displaystyle \sum\frac{1}{\sqrt[3]{n^4}}$ from $1$.
+\tcblower
+\begin{enumerate}
+\item $\sqrt[3]{n^4} = n^{4/3}$.
+\item $p = \frac{4}{3} > 1$, so convergent.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+For which $a$ does $\displaystyle \sum_{n=1}^{\infty} \frac{n^{2a}}{\sqrt{n}}$ converge?
+\tcblower
+\begin{enumerate}
+\item Rewrite $n^{2a-1/2} = \frac{1}{n^{1/2-2a}}$.
+\item Require $\frac{1}{2}-2a > 1$, so $-2a > \frac{1}{2}$ and $a < -\frac{1}{4}$. Equality gives the harmonic series.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which series converges over positive integers?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \sum n^{-1}$
+\item $\displaystyle \sum n^{-0.9}$
+\item $\displaystyle \sum n^{-1.2}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The threshold concerns a sum over positive integers, not an integral near zero.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=1}^{\infty}\frac{n}{\sqrt{n^3}}$ has exponent $\displaystyle 1-\frac{3}{2} = -\frac{1}{2}$.
+\item So $a_n = n^{-1/2}$.
+\item $\displaystyle p = \frac{1}{2} > 0$, so the series converges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.5.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Classify $\displaystyle \sum\frac{1}{n}$.
+\item \level{Standard} Classify $\displaystyle \sum\frac{\sqrt{n}}{n^2}$.
+\item \level{Challenge} Find $q$ for $\displaystyle \sum\frac{1}{n^q\sqrt[3]{n}}$.
+\end{enumerate}
+\subsection*{Connections}
+Use the infinity rule from 2.4.
+
+\section{Integral test}
+\label{sec:7.6}
+Rectangles at integer positions trap the area beneath a decreasing positive curve between shifted sums.
+
+\begin{think}
+Why would an area under a curve say anything about a sum of numbers?
+\end{think}
+\begin{keyresult}
+If $a_n = f(n)$ with $f$ continuous, positive and nonincreasing on $[N,\infty)$, then $\sum_{n=N}^{\infty} a_n$ and $\int_N^{\infty} f(x)\,dx$ converge or diverge together.
+\end{keyresult}
+\subsection*{When to use it}
+A logarithm and its derivative appear or the continuous analogue is easy to integrate.
+\subsection*{Method}
+\begin{enumerate}
+\item State the tail and check positivity, continuity and decrease.
+\item Integrate with a cutoff.
+\item Transfer only the convergence conclusion.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=2}^{\infty} \frac{1}{n\ln n}$
+\tcblower
+\begin{enumerate}
+\item For $x \ge 2$, $x\ln x$ is positive and increasing since $1+\ln x > 0$. Its reciprocal is continuous and decreasing.
+\item $u = \ln x$ gives 
+\[ \int_2^R \frac{dx}{x\ln x} = \ln\ln R-\ln\ln 2 \to \infty. \]
+Diverges.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=2}^{\infty} \frac{\ln n}{n^2}$
+\tcblower
+\begin{enumerate}
+\item $f = \frac{\ln x}{x^2}$ is positive and continuous. $f' = \frac{1-2\ln x}{x^3} < 0$ for $x \ge 2$.
+\item By parts, 
+\[ \int_2^R f = \left[-\frac{\ln x}{x}\right]_2^R+\int_2^R x^{-2}\,dx. \]
+\item $\left[-\frac{\ln x+1}{x}\right]_2^R \to \frac{\ln 2+1}{2}$ since $\frac{\ln R}{R} \to 0$. Converges.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For the integral test, where must positivity, continuity and monotone decrease hold?
+\begin{enumerate}[label=(\Alph*)]
+\item Only at the first index
+\item On a tail beginning at some index
+\item Only at integer arguments
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The integral rarely equals the sum.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $f(x) = xe^{-x^2}$ is positive and decreasing for $x\ge1$.
+\item $\displaystyle \int_1^{\infty}xe^{-x^2}\,dx = \frac{1}{2e}$.
+\item So $\displaystyle \sum_{n=1}^{\infty}ne^{-n^2} = \frac{1}{2e}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.6.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Test $\displaystyle \sum_{n=1}^{\infty} e^{-n}$.
+\item \level{Standard} Test $\displaystyle \sum_{n=2}^{\infty} \frac{1}{n(\ln n)^2}$.
+\item \level{Challenge} Test $\displaystyle \sum_{n=3}^{\infty} \frac{1}{n\ln n\ln\ln n}$.
+\end{enumerate}
+\subsection*{Connections}
+Unit 2 provides the necessary limit tests.
+
+\section{Integral remainder bounds}
+\label{sec:7.7}
+The missing tail lies between two integrals offset by one rectangle.
+
+\begin{think}
+You add the first $100$ terms of $\displaystyle \sum\frac{1}{n^2}$. About how much is missing?
+\end{think}
+\begin{keyresult}
+For a convergent series $a_n = f(n)$ with continuous positive nonincreasing $f$ on $[N,\infty)$, $R_N = S-S_N$ obeys 
+\[ \int_{N+1}^{\infty} f \le R_N \le \int_N^{\infty} f. \]
+\end{keyresult}
+\subsection*{When to use it}
+Estimate a positive tail or guarantee a tolerance.
+\subsection*{Method}
+\begin{enumerate}
+\item Identify the last included index.
+\item Evaluate both integrals.
+\item Use the upper bound for a guarantee and add $S_N$ for a sum interval.
+\end{enumerate}
+\begin{example}{Foundations}
+Bound the tail of $\displaystyle \sum n^{-2}$ after index 10.
+\tcblower
+\begin{enumerate}
+\item The function is positive continuous decreasing and $p = 2 > 1$. $\int_b^{\infty} x^{-2}\,dx = \frac{1}{b}$.
+\item Thus $\frac{1}{11} \le R_{10} \le \frac{1}{10}$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Guarantee $R_N < 10^{-4}$ for $\displaystyle \sum n^{-3}$ using a strictly smaller upper bound.
+\tcblower
+\begin{enumerate}
+\item The hypotheses hold for $x \ge 1$. $\int_N^{\infty} x^{-3}\,dx = \frac{1}{2N^2}$.
+\item Require $\frac{1}{2N^2} < 10^{-4}$, so $N^2 > 5000$.
+\item $70^2 = 4900$, $71^2 = 5041$. Taking $71$ terms suffices.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+With $f$ positive decreasing and $\displaystyle \sum f(n)$ convergent, what upper bound applies after including $a_{10}$?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \int_{10}^{\infty} f(x)\,dx$
+\item $\displaystyle \int_{11}^{\infty} f(x)\,dx$
+\item $f(11)$ alone
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Strict error requirements can require rounding up past an integer.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \sum\frac{1}{n^3}$, bound the tail after $N = 10$.
+\item $\displaystyle R_{10}\le\int_{11}^{\infty}\frac{dx}{x^3}$.
+\item So $\displaystyle R_{10}\le\frac{1}{242}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.7.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Upper bound for $\displaystyle \sum_{n>20} n^{-2}$.
+\item \level{Standard} Lower bound for the tail of $\displaystyle \sum n^{-3}$ after 4.
+\item \level{Challenge} Bracket $\displaystyle \sum_{n=1}^{\infty} n^{-2}$ using $S_2$.
+\end{enumerate}
+\subsection*{Connections}
+Compare the sharper alternating estimate in 7.11.
+
+\section{Direct comparison}
+\label{sec:7.8}
+Nonnegative terms preserve order when summed. A convergent upper sum bounds every smaller partial sum.
+
+\begin{think}
+Your friend spends less than you every day, and your total spending is finite. What about theirs?
+\end{think}
+\begin{keyresult}
+For $0 \le a_n \le b_n$ eventually, convergence of $\sum b_n$ forces convergence of $\sum a_n$. Divergence of $\sum a_n$ forces divergence of $\sum b_n$.
+\end{keyresult}
+\subsection*{When to use it}
+Bounded factors, positive denominators or easy inequalities appear.
+\subsection*{Method}
+\begin{enumerate}
+\item Choose a known benchmark.
+\item Prove the inequality for all large indices.
+\item State why the direction works.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \frac{\sin^2n}{n^2}$
+\tcblower
+\begin{enumerate}
+\item $0 \le \frac{\sin^2n}{n^2} \le \frac{1}{n^2}$.
+\item The upper $p$-series has $p = 2$, so convergence follows.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=1}^{\infty} \frac{1}{\sqrt{n^2+1}+n}$
+\tcblower
+\begin{enumerate}
+\item Since $1 \le n^2$, $\sqrt{n^2+1} \le \sqrt{2}n$.
+\item The reciprocal is at least $\frac{1}{(1+\sqrt{2})n}$, a positive constant times the harmonic term.
+\item The lower series diverges, so the given series diverges.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which inequality proves convergence of a nonnegative series directly for all large $n$?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle a_n \le \frac{1}{n}$
+\item $\displaystyle a_n \ge \frac{1}{n^2}$
+\item $\displaystyle a_n \le \frac{1}{n^2}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A divergent upper bound cannot decide a smaller sum.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $n\ge2$, $\displaystyle \frac{1}{n^2-1}\ge\frac{1}{n^2}$.
+\item $\displaystyle \sum\frac{1}{n^2}$ converges.
+\item So $\displaystyle \sum_{n=2}^{\infty}\frac{1}{n^2-1}$ converges by comparison.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.8.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Test $\displaystyle \sum\frac{1}{n^3+1}$ from $1$.
+\item \level{Standard} Test $\displaystyle \sum\frac{1}{3n+2}$ from $1$.
+\item \level{Challenge} Test $\displaystyle \sum\frac{2+\cos n}{n}$ from $1$.
+\end{enumerate}
+\subsection*{Connections}
+The proof uses monotone convergence from 6.7.
+
+\section{Limit comparison}
+\label{sec:7.9}
+A finite positive limiting ratio means two positive tails differ only by bounded factors.
+
+\begin{think}
+For large $n$, what matters most in $\displaystyle \frac{3n^2+100n}{n^4+5}$?
+\end{think}
+\begin{keyresult}
+For eventually positive $a_n,b_n$ with $\frac{a_n}{b_n} \to L \in (0,\infty)$, both series have the same convergence behaviour. Eventually $\frac{L}{2} < \frac{a_n}{b_n} < \frac{3L}{2}$ so direct comparison works both ways.
+\end{keyresult}
+\subsection*{When to use it}
+Leading powers are obvious but inequalities are awkward.
+\subsection*{Method}
+\begin{enumerate}
+\item Choose a simple positive comparison.
+\item Divide terms and compute the limit.
+\item Check positivity and transfer the benchmark result.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \frac{2n+3}{n^3+1}$
+\tcblower
+\begin{enumerate}
+\item Compare to $n^{-2}$. Ratio 
+\[ \frac{2n^3+3n^2}{n^3+1} = \frac{2+3/n}{1+1/n^3} \to 2. \]
+\item Both positive and $p = 2 > 1$, so converges.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=1}^{\infty} (\sqrt{n^2+1}-n)$
+\tcblower
+\begin{enumerate}
+\item Rationalize to $\frac{1}{\sqrt{n^2+1}+n} > 0$.
+\item Divide by $\frac{1}{n}$ to get 
+\[ \frac{1}{\sqrt{1+1/n^2}+1} \to \frac{1}{2}. \]
+\item Harmonic divergence transfers.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For positive $a_n,b_n$ with $\displaystyle \frac{a_n}{b_n} \to 0$ and divergent $\displaystyle \sum b_n$, what follows?
+\begin{enumerate}[label=(\Alph*)]
+\item Both diverge
+\item No verdict yet
+\item Both converge
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A ratio tending to zero only gives a useful upper comparison when the benchmark converges.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle a_n = \frac{1}{n^{1+1/n}}$ has exponent larger than $1$ for every $n$.
+\item A $p$-series with $p > 1$ converges.
+\item So $\displaystyle \sum a_n$ converges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.9.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Test $\displaystyle \sum\frac{1}{n^2+n}$.
+\item \level{Standard} Test $\displaystyle \sum\frac{n}{\sqrt{n^4+3}}$.
+\item \level{Challenge} Test $\displaystyle \sum_{n=1}^{\infty} \sin\left(\frac{1}{n}\right)$.
+\end{enumerate}
+\subsection*{Connections}
+Related to 2.6 and growth rates in 6.3.
+
+\section{Alternating series}
+\label{sec:7.10}
+Alternating steps of decreasing size trap later totals between successive partial sums.
+
+\begin{think}
+Step forward $1$, back $\displaystyle \frac{1}{2}$, forward $\displaystyle \frac{1}{3}$, back $\displaystyle \frac{1}{4}$, and so on. Do you settle down?
+\end{think}
+\begin{keyresult}
+If $b_n \ge 0$ eventually, $b_{n+1} \le b_n$ eventually and $b_n \to 0$, then $\sum(-1)^nb_n$ converges. The even and odd running totals approach each other because their gap tends to zero.
+\end{keyresult}
+\subsection*{When to use it}
+Signs alternate and magnitudes are tractable.
+\subsection*{Method}
+\begin{enumerate}
+\item Strip the sign.
+\item Prove eventual decrease and zero limit.
+\item Conclude convergence and separately test the absolute series.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n}$
+\tcblower
+\begin{enumerate}
+\item $b_n = \frac{1}{n}$ decreases to zero, so the series converges.
+\item Absolute values give the divergent harmonic series. Convergence is conditional.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=2}^{\infty} \frac{(-1)^n\ln n}{n}$
+\tcblower
+\begin{enumerate}
+\item $b_n > 0$ and $\frac{\ln n}{n} \to 0$ by L’Hôpital. The derivative $\frac{1-\ln x}{x^2}$ is negative for $x > e$.
+\item Hence convergence by eventual decrease. For $n \ge 3$, $\ln n \ge 1$ gives $b_n \ge \frac{1}{n}$.
+\item The absolute series diverges, so convergence is conditional.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which alternating magnitudes pass the alternating series test from $n = 1$?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{1}{\sqrt{n}}$
+\item $\displaystyle \frac{n}{n+1}$
+\item $\displaystyle 1+\frac{1}{n}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Alternating signs alone are insufficient.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=1}^{\infty}(-1)^n\frac{n}{2n+1}$ alternates.
+\item The magnitudes $\displaystyle \frac{n}{2n+1}$ have a limit.
+\item So the series converges by the alternating test.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.10.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Test $\displaystyle \sum\frac{(-1)^n}{\sqrt{n}}$.
+\item \level{Standard} Test $\displaystyle \sum\frac{(-1)^nn}{n+1}$.
+\item \level{Challenge} Test $\displaystyle \sum_{n=1}^{\infty} \frac{(-1)^nn}{1+n^2}$.
+\end{enumerate}
+\subsection*{Connections}
+The shrinking gap controls the next error bound.
+
+\section{Alternating remainder}
+\label{sec:7.11}
+The first neglected jump bounds how far the remaining oscillation can move the total.
+
+\begin{think}
+An alternating sum has been stopped just before adding $+0.004$. Is the estimate high or low, and by how much at most?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,xlabel=$N$,ylabel=$S_N$,xmin=0,xmax=10.6,ymin=0.4,ymax=1.08]
+\addplot[tea,mark=*,mark size=1.6pt,thin] coordinates {(1,1) (2,.5) (3,.8333) (4,.5833) (5,.7833) (6,.6167) (7,.7595) (8,.6345) (9,.7456) (10,.6456)};
+\addplot[rust,dashed,domain=0:10] {ln(2)};
+\end{axis}
+\end{tikzpicture}
+\figcaption{Partial sums of the alternating harmonic series fall on alternate sides of $\ln 2$.}
+\end{center}
+\begin{keyresult}
+For a tail alternating with nonnegative nonincreasing magnitudes tending to zero from the first omitted term onward, $\lvert S-S_N\rvert \le b_{N+1}$. The sum lies between $S_N,S_{N+1}$, so a nonzero error has the first omitted sign.
+\end{keyresult}
+\subsection*{When to use it}
+Approximate an alternating series or certify precision.
+\subsection*{Method}
+\begin{enumerate}
+\item Write the first omitted term explicitly.
+\item Solve the error inequality for the last index.
+\item Convert the index to a count using the start.
+\end{enumerate}
+\begin{example}{Foundations}
+Alternating harmonic sum after four terms starting positive
+\tcblower
+\begin{enumerate}
+\item \[ S_4 = 1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4} = \frac{7}{12}. \]
+Magnitudes decrease to zero.
+\item Next term is $+\frac{1}{5}$, so 
+\[ \frac{7}{12} \le S \le \frac{7}{12}+\frac{1}{5} = \frac{47}{60}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Guarantee error below $0.001$ for $\displaystyle \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)^2}$ using the next-term bound.
+\tcblower
+\begin{enumerate}
+\item Magnitudes decrease to zero. After index $N$ the bound is $\frac{1}{(2N+3)^2}$.
+\item Require $2N+3 > \sqrt{1000} \approx 31.62$. Thus $N > 14.31$.
+\item $N = 15$ works. Count $16$ terms from zero through $15$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A convergent alternating tail starts with $-0.03$ and its magnitudes decrease to zero. Where is the full sum?
+\begin{enumerate}[label=(\Alph*)]
+\item Always above $S_N$
+\item Exactly $S_N-0.03$
+\item Between $S_N-0.03$ and $S_N$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Index zero means $N+1$ terms through index $N$.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Estimate $\displaystyle \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^2}$ using $S_3$.
+\item $\displaystyle S_3 = 1-\frac{1}{4}+\frac{1}{9} = \frac{31}{36}$.
+\item The error is at most the last term used, $\displaystyle \frac{1}{9}$, and that is the best this test can give.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.11.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Bound the alternating harmonic error after 20 terms.
+\item \level{Standard} Sign after 7 terms of $\displaystyle 1-\frac{1}{2}+\frac{1}{3}-\cdots$?
+\item \level{Challenge} For $\displaystyle \sum_{n=1}^{\infty} \frac{(-1)^n}{n^3}$, guarantee bound below $10^{-6}$.
+\end{enumerate}
+\subsection*{Connections}
+Taylor approximations often use this bound directly.
+
+\section{Absolute and conditional convergence}
+\label{sec:7.12}
+A series can converge because magnitudes are small enough or because positive and negative contributions cancel.
+
+\begin{think}
+Can rearranging the terms change the value of an infinite sum?
+\end{think}
+\begin{keyresult}
+Absolute means $\sum\lvert a_n\rvert$ converges and implies ordinary convergence by the triangle inequality on tails. Conditional means $\sum a_n$ converges while $\sum\lvert a_n\rvert$ diverges.
+\end{keyresult}
+\subsection*{When to use it}
+Terms change sign, regularly or irregularly.
+\subsection*{Method}
+\begin{enumerate}
+\item Test absolute values first.
+\item If absolute convergence fails, return to the original signs.
+\item Prove ordinary convergence or divergence separately.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \frac{\cos n}{n^2}$
+\tcblower
+\begin{enumerate}
+\item $\left\lvert\frac{\cos n}{n^2}\right\rvert \le \frac{1}{n^2}$. The benchmark converges.
+\item Therefore the series converges absolutely, even without regular alternation.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Classify $\displaystyle \sum_{n=1}^{\infty} \frac{(-1)^n}{\sqrt{n+1}}$
+\tcblower
+\begin{enumerate}
+\item Absolute terms compared with $\frac{1}{\sqrt{n}}$ give ratio $\sqrt{n/(n+1)} \to 1$, so the absolute sum diverges.
+\item The original magnitudes decrease to zero and signs alternate. Thus the series converges conditionally.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+If $\displaystyle \sum a_n$ converges but $\displaystyle \sum\lvert a_n\rvert$ diverges, what is the classification?
+\begin{enumerate}[label=(\Alph*)]
+\item Absolute convergence
+\item Conditional convergence
+\item Divergence
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Diverging magnitudes as a sum do not settle the signed sum.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \sum_{n=1}^{\infty}\frac{(-1)^n}{n^{2/3}}$: take absolute values.
+\item $\displaystyle \sum\frac{1}{n^{2/3}}$ diverges.
+\item So the original series diverges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.12.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Classify $\displaystyle \sum\frac{(-1)^n}{3^n}$.
+\item \level{Standard} Classify $\displaystyle \sum\frac{(-1)^n}{\ln(n+1)}$ from 1.
+\item \level{Challenge} Classify $\displaystyle \sum_{n=1}^{\infty} \left(\frac{(-1)^n}{n}+\frac{1}{n}\right)$.
+\end{enumerate}
+\subsection*{Connections}
+Endpoint classification in Unit 8 depends on this distinction.
+
+\section{Ratio test}
+\label{sec:7.13}
+Consecutive magnitudes that eventually shrink by a fixed factor below one fit under a geometric series.
+
+\begin{think}
+If each term is eventually about half the previous one, what familiar series does the tail resemble?
+\end{think}
+\begin{keyresult}
+For eventually nonzero terms let $L = \lim\left\lvert\frac{a_{n+1}}{a_n}\right\rvert$ if it exists, possibly infinite. $L < 1$ gives absolute convergence, $L > 1$ divergence by nonvanishing terms, $L = 1$ is inconclusive.
+\end{keyresult}
+\subsection*{When to use it}
+Factorials and exponentials cancel between neighbours.
+\subsection*{Method}
+\begin{enumerate}
+\item Replace every $n$ by $n+1$.
+\item Divide and cancel factorials or powers.
+\item Take the limit before comparing with one.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \frac{3^n}{n!}$
+\tcblower
+\begin{enumerate}
+\item Ratio 
+\[ \frac{3^{n+1}n!}{3^n(n+1)!} = \frac{3}{n+1}. \]
+\item Limit $0 < 1$ gives absolute convergence.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=1}^{\infty} \frac{(n!)^23^n}{(2n)!}$
+\tcblower
+\begin{enumerate}
+\item $(2n+2)! = (2n+2)(2n+1)(2n)!$. Thus the ratio is $\frac{3(n+1)^2}{(2n+2)(2n+1)}$.
+\item Cancel $n+1$ to get $\frac{3(n+1)}{2(2n+1)} \to \frac{3}{4}$.
+\item The limit is below one, so the series converges.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+If the absolute ratio limit is one, what next?
+\begin{enumerate}[label=(\Alph*)]
+\item Select another test
+\item Conclude divergence
+\item Conclude absolute convergence
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A ratio tending to one may occur in both harmonic and square-summable power examples.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle a_n = \frac{2^n}{n!}$, form the ratio.
+\item $\displaystyle \frac{a_{n+1}}{a_n} = \frac{2^{n+1}}{(n+1)!}\cdot\frac{n!}{2^n} = \frac{2}{n+1}$.
+\item The limit is $0$, so the test is inconclusive.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.13.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Test $\displaystyle \sum\frac{n!}{5^n}$.
+\item \level{Standard} Test $\displaystyle \sum\frac{n^2}{2^n}$.
+\item \level{Challenge} Test $\displaystyle \sum\frac{n!}{n^n}$.
+\end{enumerate}
+\subsection*{Connections}
+This usually finds power series radii.
+
+\section{Root test}
+\label{sec:7.14}
+An $n$th root reveals the effective exponential base even if adjacent ratios oscillate.
+
+\begin{think}
+What is the $n$th root of $\displaystyle \left(\frac{2}{3}\right)^n n^{50}$ for huge $n$?
+\end{think}
+\begin{keyresult}
+Let $L = \limsup\lvert a_n\rvert^{1/n}$, the limiting upper envelope of the roots. Use the ordinary limit if it exists. $L < 1$ gives absolute convergence by a geometric upper bound, $L > 1$ divergence, $L = 1$ no conclusion.
+\end{keyresult}
+\subsection*{When to use it}
+A whole expression is raised to $n$ or a multiple of $n$.
+\subsection*{Method}
+\begin{enumerate}
+\item Take the absolute $n$th root.
+\item Simplify using $n^{1/n} \to 1$.
+\item Compare with one.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \left(\frac{2n+1}{3n}\right)^n$
+\tcblower
+\begin{enumerate}
+\item The root is $\frac{2+1/n}{3}$.
+\item Limit $\frac{2}{3} < 1$ gives absolute convergence.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=1}^{\infty} n^3\left(1-\frac{2}{n}\right)^{n^2}$
+\tcblower
+\begin{enumerate}
+\item For $n > 2$ the root is $n^{3/n}\left(1-\frac{2}{n}\right)^n$.
+\item First factor $e^{3\ln n/n} \to 1$. The log of the second tends to $-2$ by $\frac{\ln(1+u)}{u} \to 1$.
+\item Root limit $e^{-2} < 1$ gives convergence.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $\displaystyle a_n = \left(\frac{n}{3n+2}\right)^{2n}$, what is the root-test limit?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{1}{3}$
+\item $0$
+\item $\displaystyle \frac{1}{9}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A power outside the parentheses must also be rooted.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle a_n = \left(\frac{n+1}{n}\right)^{n}$.
+\item The $n$th root is $\displaystyle \frac{n+1}{n}\to1$.
+\item The limit is $1$, so the series converges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.14.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Test $\displaystyle \sum\left(\frac{4}{3}\right)^n$.
+\item \level{Standard} Test $\displaystyle \sum\left(\frac{n}{2n+1}\right)^{2n}$.
+\item \level{Challenge} Test $\displaystyle \sum_{n=1}^{\infty} \left[\frac{2+(-1)^n}{4}\right]^n$.
+\end{enumerate}
+\subsection*{Connections}
+The root test can handle power series with missing coefficients.
+
+\section{Choosing a convergence test}
+\label{sec:7.15}
+Choose a test that removes the most complicated feature. Establishing convergence and computing a sum are different tasks.
+
+\begin{think}
+You see $\displaystyle \sum\frac{n!}{n^2+1}$. Which test needs the least writing?
+\end{think}
+\begin{keyresult}
+For finite initial terms, convergence depends only on the tail. Linearity holds for convergent sums. If one component converges and another diverges, their termwise sum diverges by subtraction. Two divergent components require fresh analysis.
+\end{keyresult}
+\subsection*{When to use it}
+Mixed signs, factorials, powers or unfamiliar combinations occur.
+\subsection*{Method}
+\begin{enumerate}
+\item Check term decay and exact geometric or telescoping structure.
+\item For magnitudes try ratios, roots, comparison or integrals.
+\item If necessary test the signed series and state the classification.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \sum_{n=1}^{\infty} \frac{n+1}{n^3+2}$
+\tcblower
+\begin{enumerate}
+\item The ratio test tends to one because terms decay like a power. Compare directly by limit to $\frac{1}{n^2}$.
+\item \[ \frac{n^2(n+1)}{n^3+2} = \frac{1+1/n}{1+2/n^3} \to 1. \]
+Thus convergent.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \sum_{n=2}^{\infty} \frac{(-1)^n}{n\ln n}$
+\tcblower
+\begin{enumerate}
+\item Absolute terms are positive decreasing. The integral after $u = \ln x$ is $\int_{\ln 2}^{\infty} \frac{du}{u}$, divergent.
+\item Since $n\ln n$ increases to infinity, magnitudes decrease to zero.
+\item Alternation proves convergence, hence conditional convergence.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $\displaystyle \sum\frac{n!}{4^n}$, which move cancels the factorial immediately?
+\begin{enumerate}[label=(\Alph*)]
+\item Take the term limit by direct substitution of infinity
+\item Divide consecutive terms
+\item Treat the terms as geometric
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+An inconclusive test is a reason to change tests.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Classify $\displaystyle \sum_{n=1}^{\infty}\frac{5n+1}{n^3}$.
+\item Terms are rational, so try the ratio test.
+\item The ratio limit is $1$, so the series diverges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{7.15.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Test $\displaystyle \sum_{n=1}^{\infty} \frac{2n+1}{n+4}$.
+\item \level{Standard} Test $\displaystyle \sum_{n=1}^{\infty} \frac{(-3)^n}{n!}$.
+\item \level{Challenge} Test $\displaystyle \sum_{n=1}^{\infty} \left[\frac{(-1)^n}{n}+\frac{1}{n^2}\right]$.
+\end{enumerate}
+\subsection*{Connections}
+Repeat this decision process separately at both power-series endpoints.
+
+\section*{Which method fits?}
+\markright{Which method fits?}
+\addcontentsline{toc}{section}{Which method fits?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{p{.42\textwidth}p{.4\textwidth}l}
+\toprule
+\textbf{Problem cue} & \textbf{First move} & \textbf{Topic} \\
+\midrule\endhead
+Meaning & Partial sums & \hyperref[sec:7.1]{7.1} \\
+Constant ratio & Geometric & \hyperref[sec:7.2]{7.2} \\
+Shifted difference & Telescope & \hyperref[sec:7.3]{7.3} \\
+First check & Term test & \hyperref[sec:7.4]{7.4} \\
+Power law & Benchmark & \hyperref[sec:7.5]{7.5} \\
+Easy primitive & Integral test & \hyperref[sec:7.6]{7.6} \\
+Positive tail error & Integral bounds & \hyperref[sec:7.7]{7.7} \\
+Term inequality & Direct comparison & \hyperref[sec:7.8]{7.8} \\
+Dominant terms & Limit comparison & \hyperref[sec:7.9]{7.9} \\
+Alternating signs & Alternating test & \hyperref[sec:7.10]{7.10} \\
+Alternating tail & Next omitted term & \hyperref[sec:7.11]{7.11} \\
+Signed sum & Classify & \hyperref[sec:7.12]{7.12} \\
+Factorials & Ratio & \hyperref[sec:7.13]{7.13} \\
+Whole powers & Root & \hyperref[sec:7.14]{7.14} \\
+Still inconclusive & Change methods & \hyperref[sec:7.15]{7.15} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Hints}
+\markright{Hints}
+\addcontentsline{toc}{section}{Hints}
+\subsection*{7.1\quad Series and partial sums}
+\begin{enumerate}[label=\textbf{7.1.\arabic*}, leftmargin=*]
+\item Add successively.
+\item Use parity.
+\item Remove $S_3$.
+\end{enumerate}
+\subsection*{7.2\quad Geometric series}
+\begin{enumerate}[label=\textbf{7.2.\arabic*}, leftmargin=*]
+\item First term one half.
+\item Check magnitude.
+\item Solve an absolute inequality.
+\end{enumerate}
+\subsection*{7.3\quad Telescoping sums}
+\begin{enumerate}[label=\textbf{7.3.\arabic*}, leftmargin=*]
+\item Keep the first term.
+\item Split the log.
+\item Rationalize.
+\end{enumerate}
+\subsection*{7.4\quad Divergence test}
+\begin{enumerate}[label=\textbf{7.4.\arabic*}, leftmargin=*]
+\item Use parity.
+\item Check terms only.
+\item Rationalize.
+\end{enumerate}
+\subsection*{7.5\quad Harmonic and p-series benchmarks}
+\begin{enumerate}[label=\textbf{7.5.\arabic*}, leftmargin=*]
+\item Find $p$.
+\item Subtract exponents.
+\item Combine denominator powers.
+\end{enumerate}
+\subsection*{7.6\quad Integral test}
+\begin{enumerate}[label=\textbf{7.6.\arabic*}, leftmargin=*]
+\item Use $e^{-x}$.
+\item Use $u = \ln x$.
+\item Use $u = \ln\ln x$.
+\end{enumerate}
+\subsection*{7.7\quad Integral remainder bounds}
+\begin{enumerate}[label=\textbf{7.7.\arabic*}, leftmargin=*]
+\item Start at 20.
+\item Start at 5.
+\item Add both tail bounds.
+\end{enumerate}
+\subsection*{7.8\quad Direct comparison}
+\begin{enumerate}[label=\textbf{7.8.\arabic*}, leftmargin=*]
+\item Drop the positive one.
+\item Use $2 \le 2n$.
+\item Find a positive lower bound.
+\end{enumerate}
+\subsection*{7.9\quad Limit comparison}
+\begin{enumerate}[label=\textbf{7.9.\arabic*}, leftmargin=*]
+\item Compare with $\frac{1}{n^2}$.
+\item Try $\frac{1}{n}$.
+\item Use the small-angle limit.
+\end{enumerate}
+\subsection*{7.10\quad Alternating series}
+\begin{enumerate}[label=\textbf{7.10.\arabic*}, leftmargin=*]
+\item Check magnitudes.
+\item Find the magnitude limit.
+\item Differentiate the magnitude function.
+\end{enumerate}
+\subsection*{7.11\quad Alternating remainder}
+\begin{enumerate}[label=\textbf{7.11.\arabic*}, leftmargin=*]
+\item Use term 21.
+\item Next term is negative.
+\item Solve for $N+1$.
+\end{enumerate}
+\subsection*{7.12\quad Absolute and conditional convergence}
+\begin{enumerate}[label=\textbf{7.12.\arabic*}, leftmargin=*]
+\item Take absolute values.
+\item Use $\ln(n+1) \le n$.
+\item Separate even and odd indices.
+\end{enumerate}
+\subsection*{7.13\quad Ratio test}
+\begin{enumerate}[label=\textbf{7.13.\arabic*}, leftmargin=*]
+\item Expand the next factorial.
+\item Factor powers.
+\item Cancel the new factor.
+\end{enumerate}
+\subsection*{7.14\quad Root test}
+\begin{enumerate}[label=\textbf{7.14.\arabic*}, leftmargin=*]
+\item Remove the exponent.
+\item Keep the square.
+\item Compare even and odd roots.
+\end{enumerate}
+\subsection*{7.15\quad Choosing a convergence test}
+\begin{enumerate}[label=\textbf{7.15.\arabic*}, leftmargin=*]
+\item Start with the term limit.
+\item Try absolute ratios.
+\item Test both parts and then the magnitude.
+\end{enumerate}
+
+\section*{Solutions}
+\markright{Solutions}
+\addcontentsline{toc}{section}{Solutions}
+\subsection*{7.1\quad Series and partial sums}
+\begin{enumerate}[label=\textbf{7.1.\arabic*}, leftmargin=*]
+\item $2,2+4 = 6,6+6 = 12$.
+\item Even totals are $2$ and odd totals $0$. No limit.
+\item $4-\left(4-\frac{1}{3}\right) = \frac{1}{3}$.
+\end{enumerate}
+\subsection*{7.2\quad Geometric series}
+\begin{enumerate}[label=\textbf{7.2.\arabic*}, leftmargin=*]
+\item $\frac{1/2}{1-1/2} = 1$.
+\item $\lvert r\rvert = 1$ and terms alternate between $\pm 1$. Diverges.
+\item $-1 < 2x-1 < 1$ gives $0 < x < 1$. At the endpoints the ratios are $-1,1$, both divergent.
+\end{enumerate}
+\subsection*{7.3\quad Telescoping sums}
+\begin{enumerate}[label=\textbf{7.3.\arabic*}, leftmargin=*]
+\item $\frac{1}{2}-\frac{1}{N+1} \to \frac{1}{2}$.
+\item $\ln(N+1)-\ln 1 \to \infty$. Diverges.
+\item The term equals $\sqrt{n+1}-\sqrt{n}$. Total $\sqrt{N+1}-1 \to \infty$.
+\end{enumerate}
+\subsection*{7.4\quad Divergence test}
+\begin{enumerate}[label=\textbf{7.4.\arabic*}, leftmargin=*]
+\item Terms alternate $-1,1$ and have no limit. Diverges.
+\item $\frac{1}{n^2} \to 0$, so this test is inconclusive.
+\item \[ \frac{n}{\sqrt{n^2+n}+n} = \frac{1}{\sqrt{1+1/n}+1} \to \frac{1}{2}. \]
+Diverges.
+\end{enumerate}
+\subsection*{7.5\quad Harmonic and p-series benchmarks}
+\begin{enumerate}[label=\textbf{7.5.\arabic*}, leftmargin=*]
+\item $p = 1$, so logarithmic integral divergence gives series divergence.
+\item $n^{1/2-2} = n^{-3/2}$ with $\frac{3}{2} > 1$. Converges.
+\item $q+\frac{1}{3} > 1$ gives $q > \frac{2}{3}$.
+\end{enumerate}
+\subsection*{7.6\quad Integral test}
+\begin{enumerate}[label=\textbf{7.6.\arabic*}, leftmargin=*]
+\item Positive continuous decreasing, $\int_1^{\infty} e^{-x}\,dx = e^{-1}$, so converges.
+\item Denominator is increasing positive and smooth. 
+\[ \int_{\ln 2}^{\infty} u^{-2}\,du = \frac{1}{\ln 2}. \]
+Converges.
+\item All denominator factors increase and are positive for $x \ge 3$. The continuous tail integral becomes $\int_{\ln\ln 3}^{\infty} \frac{du}{u}$, which diverges.
+\end{enumerate}
+\subsection*{7.7\quad Integral remainder bounds}
+\begin{enumerate}[label=\textbf{7.7.\arabic*}, leftmargin=*]
+\item Positive decreasing power gives $\int_{20}^{\infty} x^{-2}\,dx = \frac{1}{20}$.
+\item \[ \int_5^{\infty} x^{-3}\,dx = \frac{1}{2\cdot 25} = \frac{1}{50}. \]
+\item $S_2 = \frac{5}{4}$, so $\frac{5}{4}+\frac{1}{3} \le S \le \frac{5}{4}+\frac{1}{2}$, giving $\left[\frac{19}{12},\frac{7}{4}\right]$.
+\end{enumerate}
+\subsection*{7.8\quad Direct comparison}
+\begin{enumerate}[label=\textbf{7.8.\arabic*}, leftmargin=*]
+\item $0 < a_n \le \frac{1}{n^3}$ gives convergence.
+\item $a_n \ge \frac{1}{5n}$ gives divergence.
+\item $2+\cos n \ge 1$ gives $a_n \ge \frac{1}{n}$ and divergence.
+\end{enumerate}
+\subsection*{7.9\quad Limit comparison}
+\begin{enumerate}[label=\textbf{7.9.\arabic*}, leftmargin=*]
+\item Ratio $\frac{1}{1+1/n} \to 1$ gives convergence.
+\item Ratio $\frac{1}{\sqrt{1+3/n^4}} \to 1$ gives divergence.
+\item Terms are positive. Ratio to $\frac{1}{n}$ is $\frac{\sin(1/n)}{1/n} \to 1$ by the derivative at zero. Diverges.
+\end{enumerate}
+\subsection*{7.10\quad Alternating series}
+\begin{enumerate}[label=\textbf{7.10.\arabic*}, leftmargin=*]
+\item $n^{-1/2}$ decreases to zero, so converges. The absolute $p = \frac{1}{2}$ series diverges.
+\item $\frac{n}{n+1} \to 1$, so terms fail to vanish and the series diverges.
+\item $\frac{1-x^2}{(1+x^2)^2} \le 0$ for $x \ge 1$ and $b_n \to 0$. Absolute ratio to $\frac{1}{n}$ tends to $1$, giving conditional convergence.
+\end{enumerate}
+\subsection*{7.11\quad Alternating remainder}
+\begin{enumerate}[label=\textbf{7.11.\arabic*}, leftmargin=*]
+\item $\frac{1}{n}$ decreases to zero, so $\lvert R_{20}\rvert \le \frac{1}{21}$.
+\item Term eight is $-\frac{1}{8}$, so $S_7-\frac{1}{8} \le S \le S_7$. The estimate is high.
+\item $\frac{1}{(N+1)^3} < 10^{-6}$ means $N+1 > 100$. Take $N = 100$.
+\end{enumerate}
+\subsection*{7.12\quad Absolute and conditional convergence}
+\begin{enumerate}[label=\textbf{7.12.\arabic*}, leftmargin=*]
+\item Positive geometric ratio $\frac{1}{3} < 1$ gives absolute convergence.
+\item Absolute terms exceed or equal $\frac{1}{n}$ so diverge. Magnitudes decrease to zero, giving conditional convergence.
+\item Odd terms vanish. Even terms at $n = 2k$ equal $\frac{2}{2k} = \frac{1}{k}$. Partial sums at $2N$ are harmonic, hence divergence.
+\end{enumerate}
+\subsection*{7.13\quad Ratio test}
+\begin{enumerate}[label=\textbf{7.13.\arabic*}, leftmargin=*]
+\item Ratio $\frac{n+1}{5} \to \infty$ gives divergence.
+\item Ratio $\frac{(1+1/n)^2}{2} \to \frac{1}{2}$ gives convergence.
+\item Ratio 
+\[ \left(\frac{n}{n+1}\right)^n = \left(1+\frac{1}{n}\right)^{-n} \to e^{-1} < 1. \]
+Converges.
+\end{enumerate}
+\subsection*{7.14\quad Root test}
+\begin{enumerate}[label=\textbf{7.14.\arabic*}, leftmargin=*]
+\item Root $\frac{4}{3} > 1$ gives divergence.
+\item Root $\left(\frac{n}{2n+1}\right)^2 \to \frac{1}{4}$ gives convergence.
+\item Roots are $\frac{3}{4},\frac{1}{4}$. The upper limit is $\frac{3}{4} < 1$, hence convergence.
+\end{enumerate}
+\subsection*{7.15\quad Choosing a convergence test}
+\begin{enumerate}[label=\textbf{7.15.\arabic*}, leftmargin=*]
+\item $\frac{2+1/n}{1+4/n} \to 2$, so diverges.
+\item $\frac{3}{n+1} \to 0$, so absolutely convergent.
+\item Alternating harmonic and $p = 2$ sums both converge. For $n \ge 2$ magnitude is at least $\frac{1}{n}-\frac{1}{n^2} \ge \frac{1}{2n}$, so conditional convergence.
+\end{enumerate}
+
+\section*{Answers to checks and slips}
+\markright{Answers to checks and slips}
+\addcontentsline{toc}{section}{Answers to checks and slips}
+\subsection*{Opening puzzle}
+Yes. In second $n$ it covers the fraction $\frac{1}{100n}$ of the band. The total $\frac{1}{100}\sum\frac{1}{n}$ passes $1$ because the harmonic series diverges. It takes more than $10^{43}$ seconds.
+\subsection*{7.1\quad Series and partial sums}
+\textbf{Think first.} Add finitely many, watch the running totals, and ask whether they approach one number. That limit is the sum.
+
+\textbf{Quick check.} (A). Subtract the common prefix. $a_5 = S_5-S_4 = 12-9 = 3$.
+
+\textbf{Spot the slip.} Line 3. $3$ is the sum. The terms are differences $S_n-S_{n-1}$, so they tend to $0$.
+
+\subsection*{7.2\quad Geometric series}
+\textbf{Think first.} It equals $1$. It is the geometric series 
+\[ \frac{9}{10}+\frac{9}{100}+\cdots = \frac{9/10}{1-1/10} = 1. \]
+
+\textbf{Quick check.} (C). The signed ratio is $-\frac{1}{2}$ with magnitude below one. Use $\frac{4}{1+1/2} = \frac{8}{3}$.
+
+\textbf{Spot the slip.} Line 2. The series starts at $n = 1$, so the first term is $\frac{3}{2}$ and the sum is $3$.
+
+\subsection*{7.3\quad Telescoping sums}
+\textbf{Think first.} Neighbours cancel and leave $1-\frac{1}{4}$. A telescoping series does this forever.
+
+\textbf{Quick check.} (B). The negative list starts with $b_3$, leaving $b_1+b_2-b_{N+1}-b_{N+2}$.
+
+\textbf{Spot the slip.} Line 2. A shift of three leaves three terms: $1+\frac{1}{2}+\frac{1}{3} = \frac{11}{6}$.
+
+\subsection*{7.4\quad Divergence test}
+\textbf{Think first.} No. $1+\frac{1}{2}+\frac{1}{3}+\cdots$ passes every number, very slowly. It needs over $12000$ terms to pass $10$.
+
+\textbf{Quick check.} (A). Both $\frac{1}{n}$ and $\frac{1}{n^2}$ vanish, yet their series have different outcomes.
+
+\textbf{Spot the slip.} Line 3. The divergence test can never prove convergence. This is a $p$-series with $p = \frac{1}{2}$, so it diverges.
+
+\subsection*{7.5\quad Harmonic and p-series benchmarks}
+\textbf{Think first.} They are equally close, on opposite sides. The first converges and the second diverges. The line sits exactly at $p = 1$.
+
+\textbf{Quick check.} (C). Only $p = 1.2$ satisfies the strict condition $p > 1$ for a power series benchmark of the form $\sum\frac{1}{n^p}$.
+
+\textbf{Spot the slip.} Line 3. The threshold is $1$, not $0$. Since $\frac{1}{2}\le1$, the series diverges.
+
+\subsection*{7.6\quad Integral test}
+\textbf{Think first.} Draw each term as a rectangle of width $1$. For a decreasing curve the rectangles sit just above or just below it, so both totals are finite or both are infinite.
+
+\textbf{Quick check.} (B). Choose an index after which the continuous curve satisfies all conditions. A finite number of earlier finite terms cannot change convergence.
+
+\textbf{Spot the slip.} Line 3. The test transfers convergence, not the value. The first term alone is $\frac{1}{e}$, already bigger than $\frac{1}{2e}$.
+
+\subsection*{7.7\quad Integral remainder bounds}
+\textbf{Think first.} About $\frac{1}{100}$. The tail lies between $\frac{1}{101}$ and $\frac{1}{100}$, so you know the error without knowing the sum.
+
+\textbf{Quick check.} (A). The rectangle for $f(11)$ fits below the curve on $[10,11]$. Repeat for each remaining rectangle.
+
+\textbf{Spot the slip.} Line 2. The upper bound starts at $N = 10$. Starting at $11$ gives the lower bound. So $\frac{1}{242}\le R_{10}\le\frac{1}{200}$.
+
+\subsection*{7.8\quad Direct comparison}
+\textbf{Think first.} Also finite. If your total were infinite, you would learn nothing about theirs. Direction matters.
+
+\textbf{Quick check.} (C). The upper comparison must converge. The square-power tail has exponent two, which exceeds one.
+
+\textbf{Spot the slip.} Line 3. Being larger than a convergent series proves nothing. Use $\frac{1}{n^2-1}\le\frac{2}{n^2}$ for $n\ge2$, or limit comparison. The conclusion happens to be true, but the argument is not.
+
+\subsection*{7.9\quad Limit comparison}
+\textbf{Think first.} The leading powers: it behaves like $\frac{3}{n^2}$. The $100n$ loses in the end.
+
+\textbf{Quick check.} (B). Take $b_n = \frac{1}{\sqrt{n}}$. Both $a_n = \frac{1}{n}$ and $a_n = \frac{1}{n^2}$ give ratio zero, but only the latter is summable.
+
+\textbf{Spot the slip.} Line 2. $p$ must be a fixed number. Here $\frac{a_n}{1/n} = n^{-1/n}\to1$, so the series diverges with the harmonic series.
+
+\subsection*{7.10\quad Alternating series}
+\textbf{Think first.} Yes, at $\ln 2$. Each step is shorter than the last and reverses direction, so you are trapped in a shrinking interval.
+
+\textbf{Quick check.} (A). The first magnitudes decrease to zero. The other two tend to one.
+
+\textbf{Spot the slip.} Line 3. The limit must be zero. Here it is $\frac{1}{2}$, so the terms do not vanish and the series diverges.
+
+\subsection*{7.11\quad Alternating remainder}
+\textbf{Think first.} Low, by at most $0.004$. The first omitted term gives both the direction and the size.
+
+\textbf{Quick check.} (C). The next negative step brackets the total with the current partial sum.
+
+\textbf{Spot the slip.} Line 3. Use the first omitted term, $\frac{1}{16}$. It is smaller and shows that $S_3$ is too high.
+
+\subsection*{7.12\quad Absolute and conditional convergence}
+\textbf{Think first.} For a conditionally convergent series, yes. Its positive and negative parts are each infinite. For an absolutely convergent series, never.
+
+\textbf{Quick check.} (B). Ordinary convergence with failure of absolute convergence is precisely conditional convergence.
+
+\textbf{Spot the slip.} Line 3. Only absolute convergence fails. The magnitudes decrease to zero, so the series converges conditionally.
+
+\subsection*{7.13\quad Ratio test}
+\textbf{Think first.} A geometric series with ratio $\frac{1}{2}$. The ratio test is a comparison with that geometric series.
+
+\textbf{Quick check.} (A). The harmonic and square-power terms both have ratio limit one, but only the square-power series converges.
+
+\textbf{Spot the slip.} Line 3. Only a limit of $1$ is inconclusive. A limit of $0 < 1$ gives absolute convergence.
+
+\subsection*{7.14\quad Root test}
+\textbf{Think first.} About $\frac{2}{3}$. The polynomial factor fades because $n^{50/n}\to1$. Roots ignore polynomial factors.
+
+\textbf{Quick check.} (C). The $n$th root leaves the square. The base tends to $\frac{1}{3}$, whose square is $\frac{1}{9}$.
+
+\textbf{Spot the slip.} Line 3. A limit of $1$ is inconclusive. Here $a_n\to e\ne0$, so the series diverges.
+
+\subsection*{7.15\quad Choosing a convergence test}
+\textbf{Think first.} The term test. $n!$ overwhelms $n^2$, so the terms do not vanish and you are done.
+
+\textbf{Quick check.} (B). The ratio is $\frac{n+1}{4}$, which grows without bound. The terms fail to vanish.
+
+\textbf{Spot the slip.} Line 3. A limit of $1$ says nothing. Compare with $\frac{1}{n^2}$. The series converges. Rational terms always give ratio limit $1$.
+

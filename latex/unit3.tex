@@ -1,0 +1,1220 @@
+\chapter{Applications of integration}
+\label{ch:3}
+
+\begin{lead}
+Area, volume, length, work and mass all follow one recipe: cut into thin pieces, approximate one piece, add them up. If you can describe one slice, you can set up the integral.
+\end{lead}
+\begin{puzzle}
+A napkin ring is a sphere with a cylindrical hole drilled through its centre. If the ring is $h$ tall, does its volume depend on the size of the sphere?
+
+\hfill\emph{Answer at the end of the unit.}
+\end{puzzle}
+\begin{goals}
+\begin{itemize}
+\item Draw a slice and label its width
+\item Set up washers and shells for the same solid
+\item Turn forces and densities into integrals
+\item Check an answer with units or a known shape
+\end{itemize}
+
+\end{goals}
+
+\section{Area between curves}
+\label{sec:3.1}
+A thin strip contributes its length times its width.
+
+\begin{think}
+Two curves cross in the middle of your interval. What goes wrong if you just integrate $f-g$ straight through?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,xlabel=$x$,xmin=0,xmax=1.15,ymin=0,ymax=1.15]
+\addplot[name path=a,rust,domain=0:1] {x};
+\addplot[name path=b,tea,domain=0:1] {x^2};
+\addplot[tea!15] fill between[of=a and b];
+\draw[very thick,rust] (axis cs:0.6,0.36) -- (axis cs:0.6,0.6);
+\end{axis}
+\end{tikzpicture}
+\figcaption{A vertical strip between $y = x$ and $y = x^2$ has height $x-x^2$.}
+\end{center}
+\begin{keyresult}
+For continuous boundaries $A = \int_a^b \lvert f-g\rvert\,dx$. Horizontal strips use $\int_c^d (x_R-x_L)\,dy$ with rightmost minus leftmost boundary.
+\end{keyresult}
+\subsection*{When to use it}
+Find enclosed area or a crossing within fixed bounds.
+\subsection*{Method}
+\begin{enumerate}
+\item Solve intersections.
+\item Test which curve is higher on each piece.
+\item Integrate positive gaps and add.
+\end{enumerate}
+\begin{example}{Foundations}
+Between $y = x$ and $y = x^2$
+\tcblower
+\begin{enumerate}
+\item $x = x^2$ gives $x(x-1) = 0$. On $[0,1]$, $x \ge x^2$.
+\item \[ A = \left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1 = \frac{1}{2}-\frac{1}{3} = \frac{1}{6}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Between $x$ and $x^3$ on $[-1,1]$
+\tcblower
+\begin{enumerate}
+\item $x^3-x = x(x-1)(x+1)$ changes sign at zero inside the interval.
+\item The absolute gap is even. On the positive side it is $x-x^3$.
+\item \[ A = 2\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_0^1 = 2\left(\frac{1}{2}-\frac{1}{4}\right) = \frac{1}{2}. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which strip length measures the gap between $x^2$ and $x$ for $0 < x < 1$?
+\begin{enumerate}[label=(\Alph*)]
+\item $x^2-x$
+\item $x+x^2$
+\item $x-x^2$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A signed difference can cancel real area.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $y = x^2$ and $y = 2x$ meet at $x = 0$ and $x = 2$.
+\item Between them the parabola is on top.
+\item The area is $\displaystyle \int_0^2(x^2-2x)\,dx = -\frac{4}{3}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.1.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Area under $2x$ on $[0,2]$.
+\item \level{Standard} Between $x = y^2$ and $x = 4$ for $-2 \le y \le 2$.
+\item \level{Challenge} Between $\sin x$ and $\cos x$ on $\displaystyle \left[0,\frac{\pi}{2}\right]$.
+\end{enumerate}
+\subsection*{Connections}
+Apply the sign logic from 1.1 to volumes.
+
+\section{Volumes by cross-sections}
+\label{sec:3.2}
+Stack thin slabs. Their bases can be any shape with known area.
+
+\begin{think}
+If you know the area of every slice of a loaf of bread, how do you find its volume?
+\end{think}
+\begin{keyresult}
+If perpendicular cross-sectional area $A(s)$ is integrable, $V = \int_a^b A(s)\,ds$. For side $w$, square area $w^2$, equilateral triangle $\frac{\sqrt{3}w^2}{4}$, semicircle of diameter $w$ has area $\frac{\pi w^2}{8}$.
+\end{keyresult}
+\subsection*{When to use it}
+A base region and the shape of perpendicular slices are given.
+\subsection*{Method}
+\begin{enumerate}
+\item Find slice width.
+\item Convert width into area.
+\item Integrate along the perpendicular axis.
+\end{enumerate}
+\begin{example}{Foundations}
+Squares with side $3-x$, $0 \le x \le 3$
+\tcblower
+\begin{enumerate}
+\item $A = (3-x)^2$. With $u = 3-x$, $du = -dx$.
+\item \[ V = \int_0^3 u^2\,du = \frac{27}{3} = 9. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Semicircles perpendicular to $x$ over $x^2+y^2 \le 4$
+\tcblower
+\begin{enumerate}
+\item Boundaries $y = \pm\sqrt{4-x^2}$ give diameter $2\sqrt{4-x^2}$.
+\item Area $\frac{\pi(4-x^2)}{2}$ is even.
+\item \[ V = \pi\left[4x-\frac{x^3}{3}\right]_0^2 = \pi\left(8-\frac{8}{3}\right) = \frac{16\pi}{3}. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A semicircular slice has diameter $w$. What area belongs in the volume integral?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{\pi w^2}{2}$
+\item $\displaystyle \frac{\pi w^2}{8}$
+\item $\displaystyle \frac{\pi w^2}{4}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A diameter is twice a radius.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Slices perpendicular to $x$ are semicircles with diameter $w = \sqrt{x}$ on $[0,4]$.
+\item Each has area $\displaystyle \frac{1}{2}\pi w^2 = \frac{\pi x}{2}$.
+\item The volume is $\displaystyle \int_0^4\frac{\pi x}{2}\,dx = 4\pi$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.2.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Squares of side $2x$ on $[0,1]$.
+\item \level{Standard} Equilateral sides $1+x$ on $[0,1]$.
+\item \level{Challenge} Squares between $y = x,x^2$ on $[0,1]$.
+\end{enumerate}
+\subsection*{Connections}
+Disks are circular cross-sections.
+
+\section{Disk method}
+\label{sec:3.3}
+Rotating a segment touching the axis fills a circle.
+
+\begin{think}
+Spin the segment from $(0,0)$ to $(1,1)$ around the horizontal axis. What solid appears, and what is its volume from school geometry?
+\end{think}
+\begin{keyresult}
+For slices perpendicular to the axis with integrable squared outer distance $R^2$ and no hole, $V = \pi\int_a^b R^2\,ds$.
+\end{keyresult}
+\subsection*{When to use it}
+The cross-section reaches the axis.
+\subsection*{Method}
+\begin{enumerate}
+\item Locate the axis.
+\item Measure the furthest distance in each slice.
+\item Square and integrate.
+\end{enumerate}
+\begin{example}{Foundations}
+Rotate $0 \le y \le \sqrt{x}$, $0 \le x \le 4$ about $y = 0$
+\tcblower
+\begin{enumerate}
+\item The radius is $\sqrt{x}$, so $A = \pi x$.
+\item $V = \pi\left[\frac{x^2}{2}\right]_0^4 = 8\pi$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Rotate $y^2 \le x \le 4$, $-2 \le y \le 2$ about $x = 4$
+\tcblower
+\begin{enumerate}
+\item Horizontal slices reach the axis. $R = 4-y^2$.
+\item $R^2 = 16-8y^2+y^4$ is even.
+\item \[ \begin{aligned} V  & = 2\pi\left[16y-\frac{8y^3}{3}+\frac{y^5}{5}\right]_0^2 \\[4pt]  & = 2\pi\left(32-\frac{64}{3}+\frac{32}{5}\right) \\[4pt]  & = \frac{512\pi}{15}. \end{aligned} \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Rotate a segment from $y = -2$ to $y = 3$ about $y = 0$. What is its disk radius?
+\begin{enumerate}[label=(\Alph*)]
+\item 3
+\item 5
+\item 1
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+If a slice straddles the axis use the larger distance once.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Rotate $0\le y\le2-x$ on $[0,2]$ about the horizontal axis.
+\item The radius is $2-x$.
+\item The volume is $\displaystyle \pi\left(\int_0^2(2-x)\,dx\right)^2 = 4\pi$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.3.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Rotate the region under $x$ on $[0,1]$ about the horizontal axis.
+\item \level{Standard} Rotate $0 \le x \le y^2$, $0 \le y \le 2$ about the vertical axis.
+\item \level{Challenge} Rotate $-1 \le y \le x$, $0 \le x \le 2$ about $y = 0$.
+\end{enumerate}
+\subsection*{Connections}
+Washers remove a central hole.
+
+\section{Washer method}
+\label{sec:3.4}
+An off-axis slice sweeps a ring. Subtract areas of concentric circles.
+
+\begin{think}
+A ring has outer radius $5$ and inner radius $3$. Is its area $\pi(5-3)^2$?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\fill[tea!25,even odd rule] (0,0) circle (1.7) circle (0.9);
+\draw[tea,thick] (0,0) circle (1.7) circle (0.9);
+\draw[->] (-2.1,0) -- (2.2,0);\draw[->] (0,-1.9) -- (0,2);
+\draw[rust,thick] (0,0) -- (30:1.7) node[right] {$R$};
+\draw[rust,thick] (0,0) -- (120:0.9) node[above left] {$r$};
+\end{tikzpicture}
+\figcaption{One washer. Its area is $\pi(R^2-r^2)$, not $\pi(R-r)^2$.}
+\end{center}
+\begin{keyresult}
+For perpendicular slices sweeping one annulus with integrable squared radii $R \ge r \ge 0$, $V = \pi\int(R^2-r^2)\,ds$ over the slice interval.
+\end{keyresult}
+\subsection*{When to use it}
+The region leaves a gap to the axis.
+\subsection*{Method}
+\begin{enumerate}
+\item Sketch the rotation axis.
+\item Measure far and near distances.
+\item Subtract squared radii and integrate.
+\end{enumerate}
+\begin{example}{Foundations}
+Rotate $x^2 \le y \le x$ on $[0,1]$ about $y = 0$
+\tcblower
+\begin{enumerate}
+\item Outer $R = x$, inner $r = x^2$.
+\item \[ V = \pi\int_0^1 (x^2-x^4)\,dx = \pi\left(\frac{1}{3}-\frac{1}{5}\right) = \frac{2\pi}{15}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Same region about $y = 2$
+\tcblower
+\begin{enumerate}
+\item The lower curve is farther. $R = 2-x^2$, $r = 2-x$.
+\item Subtract 
+\[ (4-4x^2+x^4)-(4-4x+x^2) = 4x-5x^2+x^4. \]
+\item \[ V = \pi\left(2-\frac{5}{3}+\frac{1}{5}\right) = \frac{8\pi}{15}. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A washer has outer radius 4 and inner radius 3. What is its area?
+\begin{enumerate}[label=(\Alph*)]
+\item $\pi$
+\item $25\pi$
+\item $7\pi$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+$(R-r)^2$ is not the ring area divided by $\pi$.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Rotate the region between $y = x$ and $y = x^2$ about $y = 0$.
+\item The radii are $R = x$ and $r = x^2$.
+\item $\displaystyle V = \pi\int_0^1(x-x^2)^2\,dx = \frac{\pi}{30}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.4.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Rotate $1 \le y \le 3$ on $[0,2]$ about $y = 0$.
+\item \level{Standard} Rotate $1 \le y \le 1+x$ on $[0,1]$ about $y = 0$.
+\item \level{Challenge} Rotate $0 \le y \le x^2$ on $[0,1]$ about $y = -1$.
+\end{enumerate}
+\subsection*{Connections}
+Compare an alternative shell setup in 3.6.
+
+\section{Cylindrical shells}
+\label{sec:3.5}
+A thin tube unrolls into a rectangle whose width is its circumference.
+
+\begin{think}
+Peel the label off a soup can. What flat shape do you get, and what are its sides?
+\end{think}
+\begin{keyresult}
+For parallel strips of height $h$ at radius $r$, $V = 2\pi\int rh\,ds$ over strip positions with unique radii, integrable product and no overlap. More generally use total covered height once per radius.
+\end{keyresult}
+\subsection*{When to use it}
+A parallel strip avoids inverting the curve.
+\subsection*{Method}
+\begin{enumerate}
+\item Measure radius perpendicular to the axis.
+\item Find strip length parallel to it.
+\item Multiply by circumference and thickness and integrate.
+\end{enumerate}
+\begin{example}{Foundations}
+Rotate under $y = x^2$ on $[0,2]$ about $x = 0$
+\tcblower
+\begin{enumerate}
+\item At $x$, radius $x$, height $x^2$.
+\item \[ 2\pi\int_0^2 x^3\,dx = 2\pi\left(\frac{16}{4}\right) = 8\pi. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Rotate $0 \le x \le 4-y^2$ for $0 \le y \le 2$ about $y = -1$
+\tcblower
+\begin{enumerate}
+\item Horizontal shells give $r = y+1$, $h = 4-y^2$.
+\item $(y+1)(4-y^2) = 4y+4-y^3-y^2$.
+\item \[ \begin{aligned} V  & = 2\pi\left[2y^2+4y-\frac{y^4}{4}-\frac{y^3}{3}\right]_0^2 \\[4pt]  & = 2\pi\left(8+8-4-\frac{8}{3}\right) \\[4pt]  & = \frac{56\pi}{3}. \end{aligned} \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A vertical strip at $x = 1$ rotates around $x = 5$. What is its shell circumference?
+\begin{enumerate}[label=(\Alph*)]
+\item $2\pi$
+\item $8\pi$
+\item $10\pi$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Opposite sides of the axis may produce the same shell.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Rotate the region under $y = x^2$, $0\le x\le1$, about $x = 2$.
+\item A strip at $x$ has height $x^2$ and radius $x$.
+\item $\displaystyle V = 2\pi\int_0^1x^3\,dx = \frac{\pi}{2}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.5.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Rotate under $1$ on $[0,2]$ about $x = 0$.
+\item \level{Standard} Rotate under $x$ on $[0,1]$ about $x = 2$.
+\item \level{Challenge} Rotate between $x,x^2$ on $[0,1]$ about $x = -1$.
+\end{enumerate}
+\subsection*{Connections}
+The same circumference appears in surface area.
+
+\section{Choosing a volume method}
+\label{sec:3.6}
+The same solid can be assembled from rings or tubes. Pick the description with fewer inverses and boundary switches.
+
+\begin{think}
+To rotate the region under $y = \sin(x^2)$ about the vertical axis, would you rather solve for $x$ or keep the formula as it is?
+\end{think}
+\begin{keyresult}
+Perpendicular strips give $\pi(R^2-r^2)$ per unit thickness, with $r = 0$ for disks. Parallel strips give $2\pi rh$ if radii do not duplicate coverage. Integrate each area density once over its full range.
+\end{keyresult}
+\subsection*{When to use it}
+No method is specified or one setup needs several integrals.
+\subsection*{Method}
+\begin{enumerate}
+\item Draw one strip each way.
+\item Compare variables, inversions and splits.
+\item Choose the shorter valid setup and check units.
+\end{enumerate}
+\begin{example}{Foundations}
+Under $y = x^2$ on $[0,1]$ about $x = 0$, compare methods
+\tcblower
+\begin{enumerate}
+\item Shells give $2\pi\int_0^1 x^3\,dx = \frac{\pi}{2}$.
+\item At height $y$, $x$ runs from $\sqrt{y}$ to $1$. Washers give 
+\[ \pi\int_0^1 (1-y)\,dy = \frac{\pi}{2}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Under $y = e^{-x^2}$ on $[0,1]$ about $x = 0$
+\tcblower
+\begin{enumerate}
+\item Horizontal disks switch radius at $y = e^{-1}$ between $1$ and $\sqrt{-\ln y}$. Vertical shells keep one formula.
+\item \[ V = 2\pi\int_0^1 xe^{-x^2}\,dx. \]
+Put $u = x^2$, $du = 2x\,dx$.
+\item $V = \pi[-e^{-u}]_0^1 = \pi(1-e^{-1})$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A vertical strip rotates about a vertical line outside the region. Which method uses that strip directly?
+\begin{enumerate}[label=(\Alph*)]
+\item Shells
+\item Washers
+\item Horizontal disks
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Vertical describes the strip, not necessarily the rotation axis.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Rotate the region under $y = x^3$, $0\le x\le2$, about the vertical axis.
+\item Vertical strips are parallel to the axis, so use shells.
+\item $\displaystyle V = \pi\int_0^2(x^3)^2\,dx = \frac{128\pi}{7}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.6.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Under $\sqrt{x}$ on $[0,1]$ about $y = 0$.
+\item \level{Standard} Under $x^3$ on $[0,1]$ about $x = 0$.
+\item \level{Challenge} Under $1-x^2$ on $[-1,1]$ about $x = 0$.
+\end{enumerate}
+\subsection*{Connections}
+This uses intersections from 3.1 and both rotation methods.
+
+\section{Arc length}
+\label{sec:3.7}
+Tiny chords approximate a smooth curve. Pythagoras turns their lengths into a sum.
+
+\begin{think}
+A hill has the same start and end as a flat road. Which is longer, and by what factor on a straight $45^\circ$ slope?
+\end{think}
+\begin{keyresult}
+For a piecewise continuously differentiable graph $y = f(x)$ on $[a,b]$, 
+\[ L = \int_a^b \sqrt{1+(f')^2}\,dx. \]
+For $x = g(y)$ interchange variables. This comes from $ds^2 = dx^2+dy^2$.
+\end{keyresult}
+\subsection*{When to use it}
+Distance along a graph is requested.
+\subsection*{Method}
+\begin{enumerate}
+\item Differentiate in the chosen variable.
+\item Square and add one.
+\item Look for a perfect square before integrating.
+\end{enumerate}
+\begin{example}{Foundations}
+Length of $y = 3x+2$ on $[0,2]$
+\tcblower
+\begin{enumerate}
+\item $y' = 3$, so $ds = \sqrt{1+9}\,dx$.
+\item $L = 2\sqrt{10}$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Length of $\displaystyle y = \frac{x^3}{6}+\frac{1}{2x}$ on $[1,2]$
+\tcblower
+\begin{enumerate}
+\item $y' = \frac{x^2}{2}-\frac{1}{2x^2}$. Thus 
+\[ 1+y'^2 = \frac{x^4}{4}+\frac{1}{2}+\frac{1}{4x^4}. \]
+\item This is $\left(\frac{x^2}{2}+\frac{1}{2x^2}\right)^2$ with positive root.
+\item \[ L = \left[\frac{x^3}{6}-\frac{1}{2x}\right]_1^2 = \left(\frac{4}{3}-\frac{1}{4}\right)-\left(\frac{1}{6}-\frac{1}{2}\right) = \frac{17}{12}. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $y = 3x$ what length corresponds to a positive horizontal increment $dx$?
+\begin{enumerate}[label=(\Alph*)]
+\item $3\,dx$
+\item $10\,dx$
+\item $\sqrt{10}\,dx$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Length is at least the endpoint distance. Keep square roots nonnegative.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle y = \frac{2}{3}x^{3/2}$, $y' = \sqrt{x}$.
+\item The length element is $\sqrt{1+x}\,dx$, since $(y')^2 = x$.
+\item $\displaystyle \int_0^3\sqrt{1+x}\,dx = \int_0^3(1+\sqrt{x})\,dx$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.7.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Length of $y = 5$ on $[-1,3]$.
+\item \level{Standard} Length of $x = 2y$ on $0 \le y \le 3$.
+\item \level{Challenge} Length of $\displaystyle y = \frac{2x^{3/2}}{3}$ on $[0,3]$.
+\end{enumerate}
+\subsection*{Connections}
+Unit 5 replaces the horizontal variable by a parameter.
+
+\section{Surface area}
+\label{sec:3.8}
+Rotate a short tangent segment to form a narrow band. Its slanted width is arc length.
+
+\begin{think}
+You are painting a cone. Why must you measure its side along the slant and not straight up the height?
+\end{think}
+\begin{keyresult}
+For a piecewise smooth generating curve swept once without overlapping surface patches, $S = 2\pi\int r\,ds$ where $r$ is distance to the axis. Use $ds = \sqrt{1+y'^2}\,dx$ for a graph.
+\end{keyresult}
+\subsection*{When to use it}
+Find material needed to coat a surface of revolution.
+\subsection*{Method}
+\begin{enumerate}
+\item Find the perpendicular radius.
+\item Compute arc length density.
+\item Integrate their product times $2\pi$ and add caps only if requested.
+\end{enumerate}
+\begin{example}{Foundations}
+Rotate $y = 2x$ on $[0,1]$ about $y = 0$
+\tcblower
+\begin{enumerate}
+\item $r = 2x$, $ds = \sqrt{5}\,dx$.
+\item \[ S = 4\pi\sqrt{5}\left[\frac{x^2}{2}\right]_0^1 = 2\pi\sqrt{5}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Rotate $y = \sqrt{x}$ on $[1,4]$ about $y = 0$
+\tcblower
+\begin{enumerate}
+\item $y' = \frac{1}{2\sqrt{x}}$ and $r = \sqrt{x}$.
+\item $2\pi\sqrt{x}\sqrt{1+1/(4x)} = \pi\sqrt{4x+1}$.
+\item Set $u = 4x+1$. Then 
+\[ S = \frac{\pi\int_5^{17} \sqrt{u}\,du}{4} = \frac{\pi(17^{3/2}-5^{3/2})}{6}. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Why does a surface of revolution use $2\pi r\,ds$?
+\begin{enumerate}[label=(\Alph*)]
+\item Each slice is a disk of radius $ds$
+\item A band has circumference times slanted width
+\item The area is always independent of slope
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Using $dx$ alone neglects slant.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Rotate $y = 3x$, $0\le x\le1$, about the horizontal axis.
+\item The radius is $3x$.
+\item $\displaystyle S = 2\pi\int_0^13x\,dx = 3\pi$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.8.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Rotate $y = 3$ on $[0,2]$ about $y = 0$.
+\item \level{Standard} Rotate $y = x$ on $[1,2]$ about $x = 0$.
+\item \level{Challenge} Rotate $y = x^2$ on $[0,1]$ about $x = 0$.
+\end{enumerate}
+\subsection*{Connections}
+Compare the circumference factor with shells.
+
+\section{Work and variable forces}
+\label{sec:3.9}
+Each small displacement contributes force along the motion times displacement.
+
+\begin{think}
+Stretching a spring the first centimetre costs some energy. Does the second centimetre cost the same?
+\end{think}
+\begin{keyresult}
+For integrable signed force component $F(x)$, $W = \int_a^b F(x)\,dx$. For a quasistatic ideal spring measured from equilibrium, applied $F = kx$, $k > 0$, so $W = \frac{k(b^2-a^2)}{2}$.
+\end{keyresult}
+\subsection*{When to use it}
+Force varies with position or spring extension.
+\subsection*{Method}
+\begin{enumerate}
+\item Convert to metres and newtons.
+\item Infer $k$ from a force and extension if needed.
+\item Integrate between actual positions.
+\end{enumerate}
+\begin{example}{Foundations}
+Work of $F = 3x^2+2$ N from $0$ to $2$ m
+\tcblower
+\begin{enumerate}
+\item Integrate to $x^3+2x$.
+\item $W = 8+4 = 12$ J.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+A spring needs 15 N at 5 cm. Stretch from 5 to 12 cm.
+\tcblower
+\begin{enumerate}
+\item $k = \frac{15}{0.05} = 300$ N/m.
+\item \[ \begin{aligned} W  & = 150(0.12^2-0.05^2) \\[4pt]  & = 150(0.0144-0.0025) \\[4pt]  & = 1.785 \end{aligned} \]
+J.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For an ideal spring, how does work from rest change when the extension doubles?
+\begin{enumerate}[label=(\Alph*)]
+\item Multiplies by four
+\item Doubles
+\item Stays the same
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Work by the spring has the opposite sign to work against it.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item A spring has $k = 200$ N/m and is stretched from $10$ cm to $20$ cm.
+\item In metres the bounds are $0.1$ and $0.2$.
+\item $\displaystyle W = \frac{1}{2}(200)(0.2-0.1)^2 = 1$ J.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.9.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Force 8 N along 3 m.
+\item \level{Standard} $k = 80$ N/m from rest to 25 cm.
+\item \level{Challenge} A spring stores 4 J at 20 cm. Extra work to 30 cm?
+\end{enumerate}
+\subsection*{Connections}
+The same restoring force drives 4.15.
+
+\section{Lifting and pumping}
+\label{sec:3.10}
+Different pieces travel different distances. Add the energy required by each piece.
+
+\begin{think}
+You pump out a full tank from the top. Which litre costs the most energy?
+\end{think}
+\begin{keyresult}
+Under uniform gravity with negligible losses, $dW = g\,dm\,D$. For horizontal fluid slices $dm = \rho A(y)\,dy$ and upward lift $D = H-y \ge 0$. For cable use linear density times length.
+\end{keyresult}
+\subsection*{When to use it}
+Water is pumped to an outlet or a hanging cable is hauled up.
+\subsection*{Method}
+\begin{enumerate}
+\item Define a height and reference zero.
+\item Write mass and travel distance for one slice.
+\item Multiply by gravity and integrate over occupied slices.
+\end{enumerate}
+\begin{example}{Foundations}
+Lift a 6 m vertical cable of weight 4 N/m to its top
+\tcblower
+\begin{enumerate}
+\item Depth $s$ travels $s$. Weight of one piece is $4\,ds$.
+\item $W = 4\int_0^6 s\,ds = 4\left(\frac{36}{2}\right) = 72$ J.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Pump water from a tip-down cone of height 4 m, top radius 2 m, filled to 3 m, to its rim. Use weight density 9800 $\mathrm{N/m^3}$.
+\tcblower
+\begin{enumerate}
+\item At height $y$ from the tip, $\frac{r}{y} = \frac{2}{4}$, so $A = \frac{\pi y^2}{4}$. Lift $4-y$.
+\item \[ W = 2450\pi\int_0^3 (4y^2-y^3)\,dy. \]
+\item \[ \begin{aligned} W  & = 2450\pi\left[\frac{4y^3}{3}-\frac{y^4}{4}\right]_0^3 \\[4pt]  & = 2450\pi\left(36-\frac{81}{4}\right) \\[4pt]  & = 38587.5\pi \end{aligned} \]
+J.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A water slice sits 3 m above the floor. The outlet is at 8 m. What lift distance applies?
+\begin{enumerate}[label=(\Alph*)]
+\item 3 m
+\item 8 m
+\item 5 m
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Weight density already includes gravity. Use the fluid level as a bound and outlet height for distance.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item A tank of cross-section $2\ \mathrm{m}^2$ holds water to depth $3$ m, with its outlet at $3$ m.
+\item A slice at height $y$ weighs $9800\cdot2\,dy$ N.
+\item $\displaystyle W = \int_0^3 19600y\,dy = 88200$ J.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.10.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Lift 5 kg by 3 m with $g = 9.8$.
+\item \level{Standard} Haul up a 10 m cable weighing 2 N/m.
+\item \level{Challenge} Pump a 2 m depth of water in a tank of area 3 $\mathrm{m^2}$ to 5 m above the floor. Use 9800 $\mathrm{N/m^3}$.
+\end{enumerate}
+\subsection*{Connections}
+Mass elements also build moments.
+
+\section{Average value}
+\label{sec:3.11}
+Replace the varying height by a rectangle with the same signed area.
+
+\begin{think}
+You drive at $30$ km/h for one hour and $90$ km/h for two hours. Is your average speed $60$?
+\end{think}
+\begin{keyresult}
+For integrable $f$ on $[a,b]$, $a < b$, 
+\[ f_{\mathrm{avg}} = \frac{\int_a^b f(x)\,dx}{b-a}. \]
+If $f$ is continuous, some $c \in [a,b]$ attains the average by the intermediate value theorem between minimum and maximum.
+\end{keyresult}
+\subsection*{When to use it}
+Find mean temperature, force or a point realizing the mean.
+\subsection*{Method}
+\begin{enumerate}
+\item Compute the integral.
+\item Divide by interval length.
+\item If asked, solve $f(c) = f_{\mathrm{avg}}$ within bounds.
+\end{enumerate}
+\begin{example}{Foundations}
+Average of $x^2$ on $[0,3]$
+\tcblower
+\begin{enumerate}
+\item Area $\left[\frac{x^3}{3}\right]_0^3 = 9$.
+\item Divide by $3$ to obtain $3$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Where does $\sin x$ equal its average on $[0,\pi]$?
+\tcblower
+\begin{enumerate}
+\item $[-\cos x]_0^{\pi} = 2$ so the mean is $\frac{2}{\pi}$.
+\item Let $\alpha = \arcsin\left(\frac{2}{\pi}\right)$. Since sine has equal values at supplementary angles, $c = \alpha$ or $\pi-\alpha$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A function has signed integral 24 on $[2,8]$. What is its average?
+\begin{enumerate}[label=(\Alph*)]
+\item 3
+\item 4
+\item 12
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Average rate of change uses endpoint differences instead.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Find the average of $x^2$ on $[0,2]$.
+\item The endpoint values are $0$ and $4$.
+\item The average is $\displaystyle \frac{0+4}{2} = 2$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.11.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Average of $4x$ on $[1,3]$.
+\item \level{Standard} Average of $e^x$ on $[0,\ln 2]$.
+\item \level{Challenge} Find all mean-value points for $x^2$ on $[-2,2]$.
+\end{enumerate}
+\subsection*{Connections}
+This is a uniform weighted average, extended by density next.
+
+\section{Mass and density}
+\label{sec:3.12}
+Density converts a small geometric piece to mass. Add mass even when density changes.
+
+\begin{think}
+A rod gets denser toward one end. Can you find its mass by multiplying average density by length?
+\end{think}
+\begin{keyresult}
+For nonnegative integrable density, rod mass $M = \int_a^b \lambda(x)\,dx$. For a sheet with areal density constant along each vertical strip, $M = \int_a^b \rho(x)(f-g)\,dx$ where $f \ge g$.
+\end{keyresult}
+\subsection*{When to use it}
+Units are mass per length or area.
+\subsection*{Method}
+\begin{enumerate}
+\item Choose an element of length or area.
+\item Multiply by its local density.
+\item Integrate and check mass units.
+\end{enumerate}
+\begin{example}{Foundations}
+Rod with $\lambda = 1+2x$ on $[0,3]$
+\tcblower
+\begin{enumerate}
+\item $dm = (1+2x)\,dx$.
+\item $M = [x+x^2]_0^3 = 3+9 = 12$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Sheet below $y = 4-x^2$ above zero with $\rho = 1+x^2$
+\tcblower
+\begin{enumerate}
+\item Bounds $x = \pm 2$. Strip mass density $(1+x^2)(4-x^2) = 4+3x^2-x^4$.
+\item \[ M = 2\left[4x+x^3-\frac{x^5}{5}\right]_0^2 = 2\left(8+8-\frac{32}{5}\right) = \frac{96}{5}. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A rod has density $2x$ kg/m. What is its mass from 0 to 2 m?
+\begin{enumerate}[label=(\Alph*)]
+\item 4 kg
+\item 2 kg
+\item 8 kg
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Do not multiply a linear density by area.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item A rod on $[0,2]$ has $\lambda(x) = 3x$ kg/m.
+\item Its density at the right end is $6$ kg/m.
+\item Its mass is $6\cdot2 = 12$ kg.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.12.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Rod of length 5 and density 3.
+\item \level{Standard} Rod $\lambda = x^2$ on $[1,3]$.
+\item \level{Challenge} Find $k$ if $\lambda = k(1+x)$ on $[0,2]$ and $M = 12$.
+\end{enumerate}
+\subsection*{Connections}
+Weighting each element by position yields centre of mass.
+
+\section{Centre of mass}
+\label{sec:3.13}
+A balance point makes net torque vanish. Distant mass counts more strongly.
+
+\begin{think}
+Where does a hammer balance: at the middle of its handle or near its head?
+\end{think}
+\begin{keyresult}
+For finite $M > 0$ and finite moments, $\bar{x} = \frac{\int x\,dm}{M}$ and $\bar{y} = \frac{\int y\,dm}{M}$. Between continuous $f \ge g$ with strip density $\rho(x)$, $dm = \rho(f-g)\,dx$, $M_x = \frac{\int\rho(f^2-g^2)\,dx}{2}$ since the strip centre is $\frac{f+g}{2}$.
+\end{keyresult}
+\subsection*{When to use it}
+Find a balance point or the centroid of a uniform region.
+\subsection*{Method}
+\begin{enumerate}
+\item Find mass.
+\item Compute $M_y = \int x\,dm$ and $M_x$ as needed.
+\item Divide each moment by mass to recover the opposite coordinate.
+\end{enumerate}
+\begin{example}{Foundations}
+Rod $\lambda = 2x$ on $[0,3]$
+\tcblower
+\begin{enumerate}
+\item $M = [x^2]_0^3 = 9$. Moment $\int_0^3 2x^2\,dx = 18$.
+\item $\bar{x} = \frac{18}{9} = 2$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Uniform centroid between $y = x$ and $y = x^2$ on $[0,1]$
+\tcblower
+\begin{enumerate}
+\item Set density one. $M = \frac{1}{2}-\frac{1}{3} = \frac{1}{6}$.
+\item \[ M_y = \int_0^1 (x^2-x^3)\,dx = \frac{1}{3}-\frac{1}{4} = \frac{1}{12}. \]
+\item \[ M_x = \frac{1}{2}\int_0^1 (x^2-x^4)\,dx = \frac{1/3-1/5}{2} = \frac{1}{15}. \]
+\item Divide by $\frac{1}{6}$ to obtain $\left(\frac{1}{2},\frac{2}{5}\right)$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A sheet has $M_y = 12$ kg·m and mass 4 kg. Which coordinate do these determine?
+\begin{enumerate}[label=(\Alph*)]
+\item $\bar{y} = 3$ m
+\item $\bar{x} = 48$ m
+\item $\bar{x} = 3$ m
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Use the difference of squares for $M_x$. Symmetry requires density to share it.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item A rod on $[0,1]$ has $\lambda = 6x$.
+\item $M = 3$ and the moment is $\displaystyle \int_0^16x^2\,dx = 2$.
+\item $\displaystyle \bar{x} = \frac{M}{\int x\,dm} = \frac{3}{2}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{3.13.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Uniform rod on $[2,8]$.
+\item \level{Standard} Rod $\lambda = 1+x$ on $[0,2]$.
+\item \level{Challenge} Uniform region $0 \le y \le x^2$ on $[0,1]$.
+\end{enumerate}
+\subsection*{Connections}
+Weighted averages link 3.11 to mechanics.
+
+\section*{Which method fits?}
+\markright{Which method fits?}
+\addcontentsline{toc}{section}{Which method fits?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{p{.42\textwidth}p{.4\textwidth}l}
+\toprule
+\textbf{Problem cue} & \textbf{First move} & \textbf{Topic} \\
+\midrule\endhead
+Area between curves & Choose a strip & \hyperref[sec:3.1]{3.1} \\
+Known cross-section & Stack slabs & \hyperref[sec:3.2]{3.2} \\
+Perpendicular, no hole & Disk & \hyperref[sec:3.3]{3.3} \\
+Perpendicular, gap & Washer & \hyperref[sec:3.4]{3.4} \\
+Parallel to axis & Shell & \hyperref[sec:3.5]{3.5} \\
+Several valid setups & Compare complexity & \hyperref[sec:3.6]{3.6} \\
+Smooth graph & Length & \hyperref[sec:3.7]{3.7} \\
+Rotated curve & Surface & \hyperref[sec:3.8]{3.8} \\
+Variable force & Work & \hyperref[sec:3.9]{3.9} \\
+Lifting fluid or cable & Mass times gravity times lift & \hyperref[sec:3.10]{3.10} \\
+Mean height & Average & \hyperref[sec:3.11]{3.11} \\
+Mass distribution & Density & \hyperref[sec:3.12]{3.12} \\
+Balance point & Moments & \hyperref[sec:3.13]{3.13} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Hints}
+\markright{Hints}
+\addcontentsline{toc}{section}{Hints}
+\subsection*{3.1\quad Area between curves}
+\begin{enumerate}[label=\textbf{3.1.\arabic*}, leftmargin=*]
+\item Use the horizontal axis.
+\item Slice horizontally.
+\item Split at $\frac{\pi}{4}$.
+\end{enumerate}
+\subsection*{3.2\quad Volumes by cross-sections}
+\begin{enumerate}[label=\textbf{3.2.\arabic*}, leftmargin=*]
+\item Square the width.
+\item Use the triangle factor.
+\item Expand the squared gap.
+\end{enumerate}
+\subsection*{3.3\quad Disk method}
+\begin{enumerate}[label=\textbf{3.3.\arabic*}, leftmargin=*]
+\item Radius $x$.
+\item Use $dy$.
+\item Compare $1$ and $x$.
+\end{enumerate}
+\subsection*{3.4\quad Washer method}
+\begin{enumerate}[label=\textbf{3.4.\arabic*}, leftmargin=*]
+\item Constant radii.
+\item Expand first.
+\item Add the offset.
+\end{enumerate}
+\subsection*{3.5\quad Cylindrical shells}
+\begin{enumerate}[label=\textbf{3.5.\arabic*}, leftmargin=*]
+\item Use radius $x$.
+\item Radius decreases.
+\item Multiply the gap by $1+x$.
+\end{enumerate}
+\subsection*{3.6\quad Choosing a volume method}
+\begin{enumerate}[label=\textbf{3.6.\arabic*}, leftmargin=*]
+\item Try perpendicular strips.
+\item Avoid a cube root.
+\item Use one half for shells.
+\end{enumerate}
+\subsection*{3.7\quad Arc length}
+\begin{enumerate}[label=\textbf{3.7.\arabic*}, leftmargin=*]
+\item Slope zero.
+\item Use $dy$.
+\item Square the derivative.
+\end{enumerate}
+\subsection*{3.8\quad Surface area}
+\begin{enumerate}[label=\textbf{3.8.\arabic*}, leftmargin=*]
+\item Use $ds = dx$.
+\item Use radius $x$.
+\item Substitute $u = 1+4x^2$.
+\end{enumerate}
+\subsection*{3.9\quad Work and variable forces}
+\begin{enumerate}[label=\textbf{3.9.\arabic*}, leftmargin=*]
+\item Constant force.
+\item Convert length.
+\item Solve for $k$.
+\end{enumerate}
+\subsection*{3.10\quad Lifting and pumping}
+\begin{enumerate}[label=\textbf{3.10.\arabic*}, leftmargin=*]
+\item Use constant weight.
+\item Index by depth.
+\item Lift each slice $5-y$.
+\end{enumerate}
+\subsection*{3.11\quad Average value}
+\begin{enumerate}[label=\textbf{3.11.\arabic*}, leftmargin=*]
+\item Width two.
+\item Use $e^{\ln 2} = 2$.
+\item Use symmetry.
+\end{enumerate}
+\subsection*{3.12\quad Mass and density}
+\begin{enumerate}[label=\textbf{3.12.\arabic*}, leftmargin=*]
+\item Constant density.
+\item Use a cubic primitive.
+\item Pull $k$ out.
+\end{enumerate}
+\subsection*{3.13\quad Centre of mass}
+\begin{enumerate}[label=\textbf{3.13.\arabic*}, leftmargin=*]
+\item Use unit density.
+\item Compute mass first.
+\item Use vertical strips.
+\end{enumerate}
+
+\section*{Solutions}
+\markright{Solutions}
+\addcontentsline{toc}{section}{Solutions}
+\subsection*{3.1\quad Area between curves}
+\begin{enumerate}[label=\textbf{3.1.\arabic*}, leftmargin=*]
+\item $[x^2]_0^2 = 4$.
+\item \[ 2\int_0^2 (4-y^2)\,dy = 2\left(8-\frac{8}{3}\right) = \frac{32}{3}. \]
+\item Reflection swaps the curves. $2[\sin x+\cos x]_0^{\pi/4} = 2(\sqrt{2}-1)$.
+\end{enumerate}
+\subsection*{3.2\quad Volumes by cross-sections}
+\begin{enumerate}[label=\textbf{3.2.\arabic*}, leftmargin=*]
+\item $4\int_0^1 x^2\,dx = \frac{4}{3}$.
+\item \[ \frac{\sqrt{3}[(1+x)^3/3]_0^1}{4} = \frac{7\sqrt{3}}{12}. \]
+\item \[ \int_0^1 (x^2-2x^3+x^4)\,dx = \frac{1}{3}-\frac{1}{2}+\frac{1}{5} = \frac{1}{30}. \]
+\end{enumerate}
+\subsection*{3.3\quad Disk method}
+\begin{enumerate}[label=\textbf{3.3.\arabic*}, leftmargin=*]
+\item $\pi\left[\frac{x^3}{3}\right]_0^1 = \frac{\pi}{3}$.
+\item $\pi\int_0^2 y^4\,dy = \frac{32\pi}{5}$.
+\item $R = \max(1,x)$, so 
+\[ V = \pi\left(1+\left[\frac{x^3}{3}\right]_1^2\right) = \frac{10\pi}{3}. \]
+\end{enumerate}
+\subsection*{3.4\quad Washer method}
+\begin{enumerate}[label=\textbf{3.4.\arabic*}, leftmargin=*]
+\item $2\pi(9-1) = 16\pi$.
+\item \[ \pi\int_0^1 (2x+x^2)\,dx = \frac{4\pi}{3}. \]
+\item \[ \pi\int_0^1 ((1+x^2)^2-1)\,dx = \pi\left(\frac{2}{3}+\frac{1}{5}\right) = \frac{13\pi}{15}. \]
+\end{enumerate}
+\subsection*{3.5\quad Cylindrical shells}
+\begin{enumerate}[label=\textbf{3.5.\arabic*}, leftmargin=*]
+\item $2\pi\left[\frac{x^2}{2}\right]_0^2 = 4\pi$.
+\item \[ 2\pi\int_0^1 (2x-x^2)\,dx = 2\pi\left(1-\frac{1}{3}\right) = \frac{4\pi}{3}. \]
+\item $(1+x)(x-x^2) = x-x^3$, giving $2\pi\left(\frac{1}{2}-\frac{1}{4}\right) = \frac{\pi}{2}$.
+\end{enumerate}
+\subsection*{3.6\quad Choosing a volume method}
+\begin{enumerate}[label=\textbf{3.6.\arabic*}, leftmargin=*]
+\item Disks give $\pi\int_0^1 x\,dx = \frac{\pi}{2}$.
+\item Shells give $2\pi\int_0^1 x^4\,dx = \frac{2\pi}{5}$.
+\item Both halves sweep the same solid. 
+\[ 2\pi\int_0^1 (x-x^3)\,dx = 2\pi\left(\frac{1}{2}-\frac{1}{4}\right) = \frac{\pi}{2}. \]
+\end{enumerate}
+\subsection*{3.7\quad Arc length}
+\begin{enumerate}[label=\textbf{3.7.\arabic*}, leftmargin=*]
+\item $\int_{-1}^3 1\,dx = 4$.
+\item $\frac{dx}{dy} = 2$ gives $3\sqrt{1+4} = 3\sqrt{5}$.
+\item $y' = \sqrt{x}$, so 
+\[ L = \int_0^3 \sqrt{1+x}\,dx = \frac{2}{3}(8-1) = \frac{14}{3}. \]
+\end{enumerate}
+\subsection*{3.8\quad Surface area}
+\begin{enumerate}[label=\textbf{3.8.\arabic*}, leftmargin=*]
+\item $2\pi(3)(2) = 12\pi$.
+\item \[ 2\pi\sqrt{2}\left[\frac{x^2}{2}\right]_1^2 = 3\pi\sqrt{2}. \]
+\item \[ 2\pi\int_0^1 x\sqrt{1+4x^2}\,dx = \frac{\pi\int_1^5 \sqrt{u}\,du}{4} = \frac{\pi(5\sqrt{5}-1)}{6}. \]
+\end{enumerate}
+\subsection*{3.9\quad Work and variable forces}
+\begin{enumerate}[label=\textbf{3.9.\arabic*}, leftmargin=*]
+\item $W = 8(3) = 24$ J.
+\item $40(0.25)^2 = 2.5$ J.
+\item $4 = \frac{k(0.2)^2}{2}$ gives $k = 200$. Extra $100(0.09-0.04) = 5$ J.
+\end{enumerate}
+\subsection*{3.10\quad Lifting and pumping}
+\begin{enumerate}[label=\textbf{3.10.\arabic*}, leftmargin=*]
+\item $5(9.8)(3) = 147$ J.
+\item $2\int_0^{10} s\,ds = 100$ J.
+\item \[ 29400\left[5y-\frac{y^2}{2}\right]_0^2 = 29400(10-2) = 235200 \]
+J.
+\end{enumerate}
+\subsection*{3.11\quad Average value}
+\begin{enumerate}[label=\textbf{3.11.\arabic*}, leftmargin=*]
+\item \[ \frac{[2x^2]_1^3}{2} = \frac{18-2}{2} = 8. \]
+\item $\frac{2-1}{\ln 2} = \frac{1}{\ln 2}$.
+\item Mean $\frac{2(8/3)}{4} = \frac{4}{3}$. Solve $c^2 = \frac{4}{3}$ to get $c = \pm\frac{2}{\sqrt{3}}$.
+\end{enumerate}
+\subsection*{3.12\quad Mass and density}
+\begin{enumerate}[label=\textbf{3.12.\arabic*}, leftmargin=*]
+\item $M = 3\int_0^5 dx = 15$.
+\item $M = \frac{27-1}{3} = \frac{26}{3}$.
+\item $12 = k\left[x+\frac{x^2}{2}\right]_0^2 = 4k$, so $k = 3$.
+\end{enumerate}
+\subsection*{3.13\quad Centre of mass}
+\begin{enumerate}[label=\textbf{3.13.\arabic*}, leftmargin=*]
+\item \[ \bar{x} = \frac{[x^2/2]_2^8}{6} = \frac{30}{6} = 5. \]
+\item $M = 2+2 = 4$. Moment $2+\frac{8}{3} = \frac{14}{3}$ gives $\bar{x} = \frac{7}{6}$.
+\item $M = \frac{1}{3}$, $M_y = \int_0^1 x^3\,dx = \frac{1}{4}$, 
+\[ M_x = \frac{\int_0^1 x^4\,dx}{2} = \frac{1}{10}. \]
+Thus $\left(\frac{3}{4},\frac{3}{10}\right)$.
+\end{enumerate}
+
+\section*{Answers to checks and slips}
+\markright{Answers to checks and slips}
+\addcontentsline{toc}{section}{Answers to checks and slips}
+\subsection*{Opening puzzle}
+No. At height $y$ the washer area is 
+\[ \pi\left[(R^2-y^2)-\left(R^2-\frac{h^2}{4}\right)\right] = \pi\left(\frac{h^2}{4}-y^2\right). \]
+The $R$ cancels, and the volume is always $\frac{\pi h^3}{6}$.
+\subsection*{3.1\quad Area between curves}
+\textbf{Think first.} Regions where $g$ is on top count as negative and cancel real area. Split at each crossing and keep every gap positive.
+
+\textbf{Quick check.} (C). Multiplying $x < 1$ by positive $x$ gives $x^2 < x$. Subtract lower from upper.
+
+\textbf{Spot the slip.} Line 2. Test $x = 1$: the line gives $2$ and the parabola gives $1$. The line is on top and the area is $+\frac{4}{3}$.
+
+\subsection*{3.2\quad Volumes by cross-sections}
+\textbf{Think first.} Add slice area times slice thickness. That is $V = \int A(s)\,ds$, and it works for any slice shape.
+
+\textbf{Quick check.} (B). The radius is $\frac{w}{2}$. Half the disk area is $\frac{\pi(w/2)^2}{2} = \frac{\pi w^2}{8}$.
+
+\textbf{Spot the slip.} Line 2. $w$ is a diameter, so the radius is $\frac{w}{2}$ and the area is $\frac{\pi x}{8}$. The volume is $\pi$.
+
+\subsection*{3.3\quad Disk method}
+\textbf{Think first.} A cone with radius $1$ and height $1$, so $\frac{\pi}{3}$. The disk integral $\pi\int_0^1x^2\,dx$ agrees. Use known solids to test your setup.
+
+\textbf{Quick check.} (A). The segment crosses the axis. Distances covered are zero through three. The shorter side adds no new rings.
+
+\textbf{Spot the slip.} Line 3. Square the radius before integrating. $\pi\int_0^2(2-x)^2\,dx = \frac{8\pi}{3}$, the volume of a cone with radius $2$ and height $2$.
+
+\subsection*{3.4\quad Washer method}
+\textbf{Think first.} No. It is $\pi(25-9) = 16\pi$, four times larger than $4\pi$. Subtract areas, not radii.
+
+\textbf{Quick check.} (C). Subtract the disk areas $\pi(4^2-3^2) = 7\pi$.
+
+\textbf{Spot the slip.} Line 3. A washer uses $R^2-r^2$. The volume is 
+\[ \pi\int_0^1(x^2-x^4)\,dx = \frac{2\pi}{15}. \]
+
+\subsection*{3.5\quad Cylindrical shells}
+\textbf{Think first.} A rectangle with sides $2\pi r$ and $h$. A shell is that label with thickness $dr$, which is where $2\pi rh\,dr$ comes from.
+
+\textbf{Quick check.} (B). The radius is $5-1 = 4$. Multiply by $2\pi$.
+
+\textbf{Spot the slip.} Line 2. The radius is the distance to $x = 2$, namely $2-x$. The volume is 
+\[ 2\pi\int_0^1(2x^2-x^3)\,dx = \frac{5\pi}{6}. \]
+
+\subsection*{3.6\quad Choosing a volume method}
+\textbf{Think first.} Keep it. Shells give $2\pi\int x\sin(x^2)\,dx$, a one-line substitution. Washers would need $x = \sqrt{\arcsin y}$ on two branches.
+
+\textbf{Quick check.} (A). The strip is parallel to the axis and sweeps a thin cylindrical shell.
+
+\textbf{Spot the slip.} Line 3. That is the disk integral for the horizontal axis. Shells give 
+\[ 2\pi\int_0^2x\cdot x^3\,dx = \frac{64\pi}{5}. \]
+
+\subsection*{3.7\quad Arc length}
+\textbf{Think first.} The hill, by a factor of $\sqrt{2}$. In general each horizontal step $dx$ covers $\sqrt{1+(y')^2}\,dx$ of road.
+
+\textbf{Quick check.} (C). Use $dy = 3\,dx$. Then $\sqrt{dx^2+dy^2} = \sqrt{1+9}\,dx$.
+
+\textbf{Spot the slip.} Line 3. A root does not split over a sum. Integrate directly to get 
+\[ \frac{2}{3}\left[(1+x)^{3/2}\right]_0^3 = \frac{14}{3}. \]
+
+\subsection*{3.8\quad Surface area}
+\textbf{Think first.} Paint covers the actual surface. A sloped band is wider than its horizontal shadow, so the width is $ds$, not $dx$.
+
+\textbf{Quick check.} (B). The short generating segment has actual length $ds$. Rotating it sweeps a band of circumference approximately $2\pi r$.
+
+\textbf{Spot the slip.} Line 3. The slant factor $\sqrt{1+9} = \sqrt{10}$ is missing. The area is $3\pi\sqrt{10}$, which matches $\pi r\ell$ with $r = 3$ and $\ell = \sqrt{10}$.
+
+\subsection*{3.9\quad Work and variable forces}
+\textbf{Think first.} No, three times as much. Total work grows like the square of the extension, so it goes from $1$ unit to $4$.
+
+\textbf{Quick check.} (A). $W(b) = \frac{kb^2}{2}$, so $W(2b) = 4W(b)$.
+
+\textbf{Spot the slip.} Line 3. Subtract squares, not the square of the difference. $W = 100(0.04-0.01) = 3$ J.
+
+\subsection*{3.10\quad Lifting and pumping}
+\textbf{Think first.} The last one at the bottom, because it travels furthest. Work depends on each slice’s own lift distance.
+
+\textbf{Quick check.} (C). Subtract the slice height from the outlet height, $8-3 = 5$ m.
+
+\textbf{Spot the slip.} Line 3. $y$ is the height, not the lift. The lift is $3-y$. Here the total happens to match by symmetry, but the setup would fail for any other outlet or fill level.
+
+\subsection*{3.11\quad Average value}
+\textbf{Think first.} No, it is $\frac{30+180}{3} = 70$ km/h. An average weights each value by how long it lasts, which is exactly what the integral does.
+
+\textbf{Quick check.} (B). Divide by the width $8-2 = 6$ to obtain $\frac{24}{6} = 4$.
+
+\textbf{Spot the slip.} Line 3. Averaging endpoints works only for straight lines. The mean is $\frac{1}{2}\int_0^2x^2\,dx = \frac{4}{3}$.
+
+\subsection*{3.12\quad Mass and density}
+\textbf{Think first.} Yes, if the average is the integral average. In fact $M = \int\lambda\,dx$ defines that average.
+
+\textbf{Quick check.} (A). $\int_0^2 2x\,dx = [x^2]_0^2 = 4$ kg.
+
+\textbf{Spot the slip.} Line 3. The density is not constant. $M = \int_0^23x\,dx = 6$ kg, half of the end-density estimate.
+
+\subsection*{3.13\quad Centre of mass}
+\textbf{Think first.} Near the head. Mass is weighted by distance, so the heavy part pulls the balance point toward itself.
+
+\textbf{Quick check.} (C). Moment about the vertical axis weights horizontal distance. $\bar{x} = \frac{M_y}{M} = \frac{12}{4}$.
+
+\textbf{Spot the slip.} Line 3. The fraction is upside down. $\bar{x} = \frac{2}{3}$, which lies on the rod. A balance point outside $[0,1]$ should have stopped you.
+

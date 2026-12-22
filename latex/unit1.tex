@@ -1,0 +1,1103 @@
+\chapter{Techniques of integration}
+\label{ch:1}
+
+\begin{lead}
+Every technique here is a way of turning an unfamiliar integral into one you already know. The skill that exams reward is choosing the technique, so practise deciding before you compute.
+\end{lead}
+\begin{puzzle}
+One integral, three costumes. Can you evaluate $\displaystyle \int\frac{dx}{x^2-1}$, $\displaystyle \int\frac{x\,dx}{x^2-1}$ and $\displaystyle \int\frac{dx}{x^2+1}$ in under two minutes, naming the method for each first?
+
+\hfill\emph{Answer at the end of the unit.}
+\end{puzzle}
+\begin{goals}
+\begin{itemize}
+\item Recognize a hidden chain rule or product rule
+\item Reduce trig powers and quadratic radicals
+\item Split a rational function into simple pieces
+\item Choose a method from the structure alone
+\end{itemize}
+
+\end{goals}
+
+\section{Integration foundations}
+\label{sec:1.1}
+Velocity tells you how fast a particle is moving and in which direction. To find its displacement, add the signed areas under its velocity curve.
+
+\begin{think}
+You drive 60 km north, then 60 km south. Your odometer and your displacement disagree. Which one does $\displaystyle \int v\,dt$ give you?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,xlabel=$t$,ylabel=$v$,xmin=0,xmax=3.2,ymin=-2.4,ymax=4.4]
+\addplot[draw=none,fill=rust!25,domain=0:1] {2*x-2} \closedcycle;
+\addplot[draw=none,fill=tea!25,domain=1:3] {2*x-2} \closedcycle;
+\addplot[tea,domain=0:3] {2*x-2};
+\end{axis}
+\end{tikzpicture}
+\figcaption{The graph of $v(t) = 2t-2$. Area below the axis counts as negative displacement.}
+\end{center}
+\begin{keyresult}
+A definite integral gives a signed total. An indefinite integral collects every antiderivative. If $f$ is continuous on an interval and $F' = f$, then $\int f(x)\,dx = F(x)+C$ there. For $a,b$ in that interval, 
+\[ \int_a^b f(x)\,dx = F(b)-F(a). \]
+If $g$ is differentiable and its values stay in the interval, 
+\[ \frac{d}{dx}\int_a^{g(x)} f(t)\,dt = f(g(x))g'(x). \]
+
+On intervals of definition, $\int x^p\,dx = \frac{x^{p+1}}{p+1}+C$ for real $p \ne -1$ where the power rule applies. For $x \ne 0$, $\int\frac{dx}{x} = \ln\lvert x\rvert+C$. Also $\int e^x\,dx = e^x+C$, $\int\cos x\,dx = \sin x+C$, 
+\[ \int\sin x\,dx = -\cos x+C. \]
+Integrate finite sums term by term and pull constant factors outside.
+\end{keyresult}
+\subsection*{When to use it}
+Look for a sum of familiar derivatives, a net change over fixed bounds, or a derivative of an accumulated quantity.
+\subsection*{Method}
+\begin{enumerate}
+\item Identify whether you need a function, a number or a rate.
+\item Rewrite roots and reciprocals as powers. Separate terms and constants.
+\item Find a primitive and differentiate it to check. For fixed bounds subtract lower from upper. For a moving bound apply the chain rule.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int\left(6x^2-\frac{4}{\sqrt{x}}+3\right)\,dx$ for $x > 0$
+\tcblower
+\begin{enumerate}
+\item Rewrite $\frac{1}{\sqrt{x}} = x^{-1/2}$. The three terms give $6\int x^2\,dx-4\int x^{-1/2}\,dx+3\int 1\,dx$.
+\item Increase each exponent by one and divide by that new exponent. This gives $\frac{6x^3}{3}-\frac{4x^{1/2}}{1/2}+3x+C$.
+\item Since $\frac{6}{3} = 2$ and $-\frac{4}{1/2} = -8$, the answer is $2x^3-8\sqrt{x}+3x+C$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Find $H'(x)$ for $\displaystyle H(x) = \int_x^{x^2} \sqrt{1+t^4}\,dt$.
+\tcblower
+\begin{enumerate}
+\item Split at zero and reverse the first integral. Write 
+\[ A(s) = \int_0^s \sqrt{1+t^4}\,dt. \]
+Then $H = A(x^2)-A(x)$.
+\item Continuity gives $A'(s) = \sqrt{1+s^4}$. The chain rule gives $H' = A'(x^2)(2x)-A'(x)(1)$.
+\item Substitute $(x^2)^4 = x^8$. Thus $H' = 2x\sqrt{1+x^8}-\sqrt{1+x^4}$, even where the limits reverse order.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A particle moves 3 m left and then 5 m right. What does its velocity integral give, taking right as positive?
+\begin{enumerate}[label=(\Alph*)]
+\item 2 m
+\item 8 m
+\item $-2$ m
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The power rule breaks at exponent $-1$. Keep $+C$ for an indefinite integral. Signed area can cancel, so split at sign changes for total area.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \int_{-1}^{2} x\,dx$ asks for the net signed area.
+\item A primitive is $\displaystyle \frac{x^2}{2}$.
+\item The value is $\displaystyle \frac{4}{2}+\frac{1}{2} = \frac{5}{2}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.1.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int(5e^x-2\sin x)\,dx$
+\item \level{Standard} $\displaystyle \int_1^3 \left(2x+\frac{1}{x}\right)\,dx$
+\item \level{Challenge} A particle has $v(t) = 2t-2$ on $[0,3]$. Find displacement and distance.
+\end{enumerate}
+\subsection*{Connections}
+The chain rule leads directly to substitution. Signed versus unsigned accumulation returns in Unit 3.
+
+\section{Substitution}
+\label{sec:1.2}
+A stretched horizontal axis changes widths. If $u = g(x)$, a tiny width $dx$ becomes approximately $g'(x)\,dx$. Recognizing that factor lets you replace a complicated expression with a single variable.
+
+\begin{think}
+You know $\displaystyle \int \cos u\,du$. What extra factor would have to appear beside $\cos(x^2)$ for the same formula to work?
+\end{think}
+\begin{keyresult}
+If $g$ is continuously differentiable on $[a,b]$ and $f$ is continuous on an interval containing its range, 
+\[ \int_a^b f(g(x))g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du. \]
+
+If $F' = f$, the chain rule gives $(F(g(x)))' = f(g(x))g'(x)$. Thus 
+\[ \int f(g(x))g'(x)\,dx = F(g(x))+C. \]
+The forward formula also works when $g$ changes direction.
+\end{keyresult}
+\subsection*{When to use it}
+A power, root, exponential or denominator contains a function whose derivative is present up to a constant.
+\subsection*{Method}
+\begin{enumerate}
+\item Choose the inner expression $u$.
+\item Compute $du$ and isolate the complete factor you have.
+\item Replace every occurrence of $x$, including the bounds if definite.
+\item Integrate. Restore $x$ for an indefinite answer.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int x(1+x^2)^4\,dx$
+\tcblower
+\begin{enumerate}
+\item Let $u = 1+x^2$. Then $du = 2x\,dx$, so $x\,dx = \frac{du}{2}$.
+\item The integral becomes 
+\[ \frac{1}{2}\int u^4\,du = \frac{1}{2}\left(\frac{u^5}{5}\right)+C. \]
+\item Replace $u$ to obtain $\frac{(1+x^2)^5}{10}+C$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int_0^{\ln 4} \frac{e^x}{\sqrt{1+e^x}(1+\sqrt{1+e^x})}\,dx$
+\tcblower
+\begin{enumerate}
+\item Choose $u = \sqrt{1+e^x}$. Square to get $u^2 = 1+e^x$ and differentiate to get $2u\,du = e^x\,dx$.
+\item At $0$, $u = \sqrt{1+1} = \sqrt{2}$. At $\ln 4$, $u = \sqrt{1+4} = \sqrt{5}$.
+\item Cancel the positive $u$ to obtain 
+\[ \int_{\sqrt{2}}^{\sqrt{5}} \frac{2u}{u(1+u)}\,du = 2\int_{\sqrt{2}}^{\sqrt{5}} \frac{du}{1+u}. \]
+\item Evaluate 
+\[ 2[\ln(1+u)]_{\sqrt{2}}^{\sqrt{5}} = 2\ln\frac{1+\sqrt{5}}{1+\sqrt{2}}. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+If $u = 1+x^3$, what replaces $x^2\,dx$?
+\begin{enumerate}[label=(\Alph*)]
+\item $3\,du$
+\item $\displaystyle \frac{du}{x}$
+\item $\displaystyle \frac{du}{3}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Changing the integrand while keeping the old bounds mixes variables. A missing factor of $x$ cannot be supplied like a missing constant.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \int_0^2 xe^{x^2}\,dx$, set $u = x^2$ and $du = 2x\,dx$.
+\item The integral becomes $\displaystyle \frac{1}{2}\int_0^2 e^u\,du$.
+\item The value is $\displaystyle \frac{e^2-1}{2}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.2.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int 3x^2\cos(x^3)\,dx$
+\item \level{Standard} $\displaystyle \int_0^1 \frac{x}{4+x^2}\,dx$
+\item \level{Challenge} $\displaystyle \int x^3\sqrt{1+x^2}\,dx$
+\end{enumerate}
+\subsection*{Connections}
+The same change of variable underlies trig substitution and separation of differential equations.
+
+\section{Integration by parts}
+\label{sec:1.3}
+A product can become easier if you move a derivative onto the factor that shrinks. Differentiating a polynomial lowers its degree. Integrating an exponential preserves its form.
+
+\begin{think}
+In $\displaystyle \int xe^x\,dx$ you may differentiate one factor and integrate the other. Which choice makes the problem shorter, and what happens if you choose the other way?
+\end{think}
+\begin{keyresult}
+For continuously differentiable $u,v$ on the interval, $(uv)' = u'v+uv'$. Integrating and rearranging gives $\int u\,dv = uv-\int v\,du$ with one final constant.
+
+On $[a,b]$, 
+\[ \int_a^b uv'\,dx = [uv]_a^b-\int_a^b vu'\,dx. \]
+A useful preference for $u$ is logarithmic, inverse trig, algebraic, trig, exponential (LIATE). Always check that $dv$ is integrable and the new integral simpler.
+\end{keyresult}
+\subsection*{When to use it}
+Look for polynomial times exponential or trig, a logarithm alone, or an inverse trig function multiplied by a simple power.
+\subsection*{Method}
+\begin{enumerate}
+\item Try substitution first if the chain rule fits.
+\item Choose $u$ to differentiate and $dv$ to integrate.
+\item Write $du$ and one primitive $v$.
+\item Form $uv-\int v\,du$. Apply the original bounds to both terms when definite.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int xe^{2x}\,dx$
+\tcblower
+\begin{enumerate}
+\item Set $u = x$, $dv = e^{2x}\,dx$. Then $du = dx$ and $v = \frac{e^{2x}}{2}$ since $(e^{2x})' = 2e^{2x}$.
+\item Substitute to get $\frac{xe^{2x}}{2}-\frac{1}{2}\int e^{2x}\,dx$.
+\item Integrate again to get 
+\[ \frac{xe^{2x}}{2}-\frac{e^{2x}}{4}+C = \frac{e^{2x}(2x-1)}{4}+C. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int_0^1 x\arctan x\,dx$
+\tcblower
+\begin{enumerate}
+\item Set $u = \arctan x$, $dv = x\,dx$. Then $du = \frac{dx}{1+x^2}$ and $v = \frac{x^2}{2}$.
+\item The boundary term is 
+\[ \left[\frac{x^2\arctan x}{2}\right]_0^1 = \left(\frac{1}{2}\right)\left(\frac{\pi}{4}\right)-0 = \frac{\pi}{8}. \]
+\item The remaining term is $-\frac{1}{2}\int_0^1 \frac{x^2}{1+x^2}\,dx$. Write $x^2 = (1+x^2)-1$ to get 
+\[ \frac{x^2}{1+x^2} = 1-\frac{1}{1+x^2}. \]
+\item Use 
+\[ (\arctan x)' = \frac{1}{1+x^2}. \]
+The result is 
+\[ \frac{\pi}{8}-\frac{1}{2}[x-\arctan x]_0^1 = \frac{\pi}{8}-\frac{1}{2}+\frac{\pi}{8} = \frac{\pi}{4}-\frac{1}{2}. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $\displaystyle \int x\cos x\,dx$, use $u = x$. Which expression follows from parts?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle x\sin x+\int\sin x\,dx$
+\item $\displaystyle x\sin x-\int\sin x\,dx$
+\item $\displaystyle -x\sin x+\int\sin x\,dx$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The minus sign applies to the whole remaining integral. In $\int\ln x\,dx$, take $dv = dx$. Choosing $dv = \ln x\,dx$ assumes the primitive you need.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \int x\cos x\,dx$, take $u = x$ and $dv = \cos x\,dx$.
+\item Then $du = dx$ and $v = \sin x$.
+\item The answer is $x\sin x-\cos x+C$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.3.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int\ln x\,dx$ for $x > 0$
+\item \level{Standard} $\displaystyle \int_0^{\pi} x\sin x\,dx$
+\item \level{Challenge} $\displaystyle \int x^2\ln x\,dx$ for $x > 0$
+\end{enumerate}
+\subsection*{Connections}
+Repeated products lead to tabular integration. Logarithms at zero require the limits in Unit 2.
+
+\section{Advanced integration by parts}
+\label{sec:1.4}
+Repeated integration by parts has two useful endings. A polynomial eventually differentiates to zero. Sines and cosines can instead bring back the original integral, giving an algebraic equation.
+
+\begin{think}
+Suppose two rounds of parts bring you back to the integral you started with. Is that a dead end?
+\end{think}
+\begin{keyresult}
+For $P$ a polynomial of degree $n$ and $V_0 = f$ continuous with $V'_{j+1} = V_j$, 
+\[ \int Pf\,dx = \sum_{j=0}^n (-1)^jP^{(j)}V_{j+1}+C. \]
+
+Each application leaves the next derivative of $P$ with the opposite sign. The remainder vanishes because $P^{(n+1)} = 0$. For a cyclic integral $I = A+kI$ up to constants, divide by $1-k$ only if $k \ne 1$ and add one $C$.
+\end{keyresult}
+\subsection*{When to use it}
+Use a table for polynomial times an easily integrated factor. Expect a cycle for exponential times sine or cosine. For powers of logarithms, differentiating the logarithm lowers the power.
+\subsection*{Method}
+\begin{enumerate}
+\item For a table, list derivatives down to zero beside successive primitives.
+\item Multiply each derivative by the corresponding new primitive, alternating signs from plus.
+\item For a cycle, name the original integral, substitute back and collect like terms.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int x^2e^{2x}\,dx$ by a table
+\tcblower
+\begin{enumerate}
+\item Derivatives down the first column are $x^2,2x,2,0$. Successive primitives down the second are $\frac{e^{2x}}{2},\frac{e^{2x}}{4},\frac{e^{2x}}{8}$.
+\item Pair the entries with signs $+,-,+$ to get $\frac{x^2e^{2x}}{2}-\frac{(2x)e^{2x}}{4}+\frac{2e^{2x}}{8}+C$.
+\item Factor out $e^{2x}$ and cancel $\frac{2}{4}$ and $\frac{2}{8}$ to get $e^{2x}\left(\frac{x^2}{2}-\frac{x}{2}+\frac{1}{4}\right)+C$.
+\end{enumerate}
+
+\end{example}
+\subsection*{Table for Example 1}
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{cll}
+\toprule
+\textbf{Sign} & \textbf{Differentiate} & \textbf{Integrate} \\
+\midrule
+$+$ & $x^2$ & $\displaystyle \frac{e^{2x}}{2}$ \\
+$-$ & $2x$ & $\displaystyle \frac{e^{2x}}{4}$ \\
+$+$ & $2$ & $\displaystyle \frac{e^{2x}}{8}$ \\
+Stop & $0$ & — \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{example}{Exam level}
+$\displaystyle I = \int e^x\cos(2x)\,dx$
+\tcblower
+\begin{enumerate}
+\item Take $u = \cos(2x)$, $du = -2\sin(2x)\,dx$, $v = e^x$. Write 
+\[ J = \int e^x\sin(2x)\,dx. \]
+Then $I = e^x\cos(2x)+2J$ up to a constant.
+\item For $J$, use $u = \sin(2x)$ and $du = 2\cos(2x)\,dx$. Thus $J = e^x\sin(2x)-2I$ up to a constant.
+\item Substitute to get $I = e^x\cos(2x)+2e^x\sin(2x)-4I$. Add $4I$ to both sides.
+\item Divide $5I = e^x(\cos(2x)+2\sin(2x))$ by five. Restore the constant to obtain 
+\[ I = \frac{e^x(\cos(2x)+2\sin(2x))}{5}+C. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+After two integrations by parts, $I = A-4I$ up to constants. Which primitive follows?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{A}{5}+C$
+\item $\displaystyle \frac{A}{4}+C$
+\item $\displaystyle -\frac{A}{3}+C$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Each successive primitive carries all earlier constant factors. In a cycle, use the same primitive convention throughout and restore the arbitrary constant once.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \int x^2e^x\,dx$, the derivatives are $x^2,\ 2x,\ 2$ and every primitive is $e^x$.
+\item The signs run $+,\ -,\ +$.
+\item The answer is $e^x(x^2-2x-2)+C$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.4.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int x^2\cos x\,dx$
+\item \level{Standard} $\displaystyle \int(\ln x)^2\,dx$ for $x > 0$
+\item \level{Challenge} $\displaystyle I = \int e^{2x}\sin x\,dx$
+\end{enumerate}
+\subsection*{Connections}
+The technique combines with substitution in 1.10. Repeated derivatives reappear in Taylor polynomials.
+
+\section{Sine and cosine powers}
+\label{sec:1.5}
+The derivative of sine is cosine and the derivative of cosine is negative sine. One unpaired factor can supply the differential. When both powers are even, reduce the powers by doubling the angle.
+
+\begin{think}
+Which looks harder, $\displaystyle \int\sin^5x\,dx$ or $\displaystyle \int\sin^4x\,dx$? Decide before reading on.
+\end{think}
+\begin{keyresult}
+For real $x$, $\sin^2x+\cos^2x = 1$, $\sin^2x = \frac{1-\cos 2x}{2}$ and 
+\[ \cos^2x = \frac{1+\cos 2x}{2}. \]
+Also $2\sin x\cos x = \sin 2x$.
+
+For $\sin^mx\cos^nx$ with nonnegative integer powers, an odd $m$ lets you save $\sin x\,dx$ and replace the remaining pairs by $1-\cos^2x$. An odd $n$ allows the symmetric choice. If both are odd choose either, preferably minimizing expansion.
+\end{keyresult}
+\subsection*{When to use it}
+Check whether the angles match before checking parity. Different frequencies usually call for product-to-sum in 1.6.
+\subsection*{Method}
+\begin{enumerate}
+\item Save an odd leftover factor if possible.
+\item Convert all remaining pairs to the other function and substitute.
+\item For two even powers apply half-angle identities repeatedly, then integrate each frequency.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int\sin^3x\cos^2x\,dx$
+\tcblower
+\begin{enumerate}
+\item Write $\sin^3x = (1-\cos^2x)\sin x$. Set $u = \cos x$, $du = -\sin x\,dx$.
+\item The integral becomes 
+\[ -\int(1-u^2)u^2\,du = -\int(u^2-u^4)\,du. \]
+\item Integrate to get 
+\[ -\frac{u^3}{3}+\frac{u^5}{5}+C = -\frac{\cos^3x}{3}+\frac{\cos^5x}{5}+C. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int_0^{\pi/2} \sin^4x\cos^2x\,dx$
+\tcblower
+\begin{enumerate}
+\item Group 
+\[ \sin^2x\cos^2x = \frac{\sin^2(2x)}{4} = \frac{1-\cos 4x}{8}. \]
+The remaining $\sin^2x$ is $\frac{1-\cos 2x}{2}$.
+\item Multiply to obtain $\frac{1-\cos 2x-\cos 4x+\cos 2x\cos 4x}{16}$.
+\item Use 
+\[ \cos 2x\cos 4x = \frac{\cos 2x+\cos 6x}{2}. \]
+Collect terms to get $\frac{1-\cos 2x/2-\cos 4x+\cos 6x/2}{16}$.
+\item For $k = 2,4,6$, $\left[\frac{\sin(kx)}{k}\right]_0^{\pi/2} = 0$ since the endpoint angles are integer multiples of $\pi$. Only the constant survives, giving $\frac{\pi/2}{16} = \frac{\pi}{32}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which factor should you reserve in $\sin^4x\cos^3x$ if $u = \sin x$?
+\begin{enumerate}[label=(\Alph*)]
+\item $\sin x\,dx$
+\item $\cos^2x\,dx$
+\item $\cos x\,dx$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+For $u = \cos x$ carry the negative sign. The expression $\sin^2x$ means $(\sin x)^2$, whereas $\sin(x^2)$ has a different argument.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \int\sin^3x\,dx$, write $\sin^3x = (1-\cos^2x)\sin x$.
+\item Set $u = \cos x$, so the integral is $\displaystyle \int(1-u^2)\,du$.
+\item The answer is $\displaystyle \cos x-\frac{\cos^3x}{3}+C$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.5.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int\cos^3x\,dx$
+\item \level{Standard} $\displaystyle \int_0^{\pi} \sin^2x\,dx$
+\item \level{Challenge} $\displaystyle \int\cos^4x\,dx$
+\end{enumerate}
+\subsection*{Connections}
+The same identities remove radicals after trigonometric substitution and simplify polar area integrals.
+
+\section{Tangent, secant and mixed angles}
+\label{sec:1.6}
+Look for a whole derivative before expanding. A pair of secants differentiates tangent. One secant with one tangent differentiates secant. Different frequencies can be separated into sums.
+
+\begin{think}
+The derivative of $\tan x$ is $\sec^2x$ and the derivative of $\sec x$ is $\sec x\tan x$. Which would you reserve in $\displaystyle \int\tan^2x\sec^4x\,dx$?
+\end{think}
+\begin{keyresult}
+Where defined, $1+\tan^2x = \sec^2x$, $1+\cot^2x = \csc^2x$. The derivatives of $\tan x,\sec x,\cot x,\csc x$ are $\sec^2x$, $\sec x\tan x$, $-\csc^2x$, $-\csc x\cot x$, respectively.
+
+For real $A,B$, $2\sin A\cos B = \sin(A+B)+\sin(A-B)$, $2\cos A\cos B = \cos(A-B)+\cos(A+B)$ and $2\sin A\sin B = \cos(A-B)-\cos(A+B)$. These follow by adding or subtracting the angle addition formulas.
+\end{keyresult}
+\subsection*{When to use it}
+For nonnegative integer powers of tangent and secant, save $\sec^2x$ if the secant power is positive even. For odd tangent power with at least one secant, save $\sec x\tan x$. Mirror these choices for cotangent and cosecant.
+\subsection*{Method}
+\begin{enumerate}
+\item Reserve the derivative factor and convert remaining pairs with a Pythagorean identity.
+\item For pure tangent powers replace $\tan^2x$ by $\sec^2x-1$. For odd secant powers try parts.
+\item For mixed angles apply product-to-sum. Integrate a zero-frequency constant directly.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int\tan^3x\sec^3x\,dx$
+\tcblower
+\begin{enumerate}
+\item Keep $\sec x\tan x\,dx$. The rest is $\tan^2x\sec^2x = (\sec^2x-1)\sec^2x$.
+\item Let $u = \sec x$, $du = \sec x\tan x\,dx$. This gives 
+\[ \int(u^4-u^2)\,du = \frac{u^5}{5}-\frac{u^3}{3}+C. \]
+\item Restore $x$ to obtain $\frac{\sec^5x}{5}-\frac{\sec^3x}{3}+C$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle I = \int\sec^3x\,dx$ on an interval with $\cos x \ne 0$
+\tcblower
+\begin{enumerate}
+\item Take $u = \sec x$, $dv = \sec^2x\,dx$. Then $du = \sec x\tan x\,dx$, $v = \tan x$. Thus $I = \sec x\tan x-\int\sec x\tan^2x\,dx$ up to constants.
+\item Replace $\tan^2x = \sec^2x-1$. Then 
+\[ I = \sec x\tan x-I+\int\sec x\,dx. \]
+\item For the last integral take $w = \sec x+\tan x$. Since $dw = (\sec x\tan x+\sec^2x)\,dx = w\sec x\,dx$ and $(\sec x+\tan x)(\sec x-\tan x) = 1$, division by $w$ is valid.
+\item Now $\int\frac{dw}{w} = \ln\lvert w\rvert+C$. Add $I$ and divide by two to get 
+\[ I = \frac{1}{2}(\sec x\tan x+\ln\lvert\sec x+\tan x\rvert)+C. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+What does $\sec^4x\,dx$ become under $u = \tan x$?
+\begin{enumerate}[label=(\Alph*)]
+\item $(1-u^2)\,du$
+\item $(1+u^2)\,du$
+\item $u^2\,du$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The cotangent and cosecant derivatives both carry minus signs. In product-to-sum, keep the order of the angles in a sine difference.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \int\tan^3x\,dx$, write $\tan^3x = \tan x(\sec^2x-1)$.
+\item The first part gives $\displaystyle \int\tan x\sec^2x\,dx = \frac{\tan^2x}{2}+C$.
+\item The second gives $\displaystyle -\int\tan x\,dx = -\sec^2x+C$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.6.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int\tan^2x\,dx$
+\item \level{Standard} $\displaystyle \int\cot^3x\csc^2x\,dx$
+\item \level{Challenge} $\displaystyle \int\sin(5x)\cos(2x)\,dx$
+\end{enumerate}
+\subsection*{Connections}
+The secant primitive handles the tangent substitution in 1.7. The cyclic example uses the same algebra as 1.4.
+
+\section{Trigonometric substitution}
+\label{sec:1.7}
+A square root can disappear when its radicand becomes a perfect trigonometric square. Choose an angle range that makes the square root nonnegative.
+
+\begin{think}
+Picture a right triangle with hypotenuse $3$ and one leg $x$. What is the other leg, and which integrals does that suggest?
+\end{think}
+\begin{keyresult}
+For $a > 0$, $\sqrt{a^2-x^2}$ uses $x = a\sin\theta$ on $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$, giving $a\cos\theta$. For $\sqrt{a^2+x^2}$ use $x = a\tan\theta$ on $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$, giving $a\sec\theta$.
+
+For $\sqrt{x^2-a^2}$ take $x = a\sec\theta$ with $0 \le \theta < \frac{\pi}{2}$ for $x \ge a$, giving $a\tan\theta$. For $x \le -a$, use $x = -a\sec\theta$ on the same range and change the sign of $dx$. Exclude zero denominators throughout.
+\end{keyresult}
+\subsection*{When to use it}
+Look for radicals or powers of a sum or difference of squares. Try an ordinary substitution first if the derivative of the radicand is available.
+\subsection*{Method}
+\begin{enumerate}
+\item Complete the square and scale the variable if needed.
+\item Choose the identity, angle interval and $dx$. Transform all factors.
+\item Integrate in $\theta$. For an indefinite integral recover the sides or ratios from the substitution. For definite integrals transform both bounds.
+\end{enumerate}
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{lll}
+\toprule
+\textbf{Radical} & \textbf{Set $x$ to} & \textbf{Replace $dx$ by} \\
+\midrule
+$\sqrt{a^2-x^2}$ & $a\sin t$ & $a\cos t\,dt$ \\
+$\sqrt{a^2+x^2}$ & $a\tan t$ & $a\sec^2 t\,dt$ \\
+$\sqrt{x^2-a^2}$ & $\pm a\sec t$ & $\pm a\sec t\tan t\,dt$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{example}{Foundations}
+$\displaystyle \int\frac{dx}{\sqrt{x^2+9}}$
+\tcblower
+\begin{enumerate}
+\item Take $x = 3\tan\theta$ with $\cos\theta > 0$. Then $dx = 3\sec^2\theta\,d\theta$ and $\sqrt{x^2+9} = 3\sqrt{1+\tan^2\theta} = 3\sec\theta$.
+\item Cancel to get $\int\sec\theta\,d\theta = \ln\lvert\sec\theta+\tan\theta\rvert+C$ by 1.6.
+\item Since $\tan\theta = \frac{x}{3}$ and $\sec\theta = \frac{\sqrt{x^2+9}}{3}$, the result is $\ln\left(\frac{\sqrt{x^2+9}+x}{3}\right)+C$. The numerator is positive. Absorb $-\ln 3$ into $C$ to obtain $\ln(\sqrt{x^2+9}+x)+C$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int\frac{\sqrt{x^2-4}}{x}\,dx$ for $x > 2$
+\tcblower
+\begin{enumerate}
+\item Set $x = 2\sec\theta$, $0 < \theta < \frac{\pi}{2}$. Then $dx = 2\sec\theta\tan\theta\,d\theta$ and $\sqrt{x^2-4} = 2\sqrt{\sec^2\theta-1} = 2\tan\theta$.
+\item Multiply $\frac{2\tan\theta}{2\sec\theta}$ by $2\sec\theta\tan\theta$ to get $2\tan^2\theta$.
+\item Integrate 
+\[ 2\int(\sec^2\theta-1)\,d\theta = 2\tan\theta-2\theta+C. \]
+\item Recover $2\tan\theta = \sqrt{x^2-4}$ and $\cos\theta = \frac{2}{x}$. Thus the answer is $\sqrt{x^2-4}-2\arccos\left(\frac{2}{x}\right)+C$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $x = 5\sin\theta$ with $\displaystyle -\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$, what is $\sqrt{25-x^2}$?
+\begin{enumerate}[label=(\Alph*)]
+\item $5\cos\theta$
+\item $5\sin\theta$
+\item $25\cos\theta$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Always use $\sqrt{z^2} = \lvert z\rvert$. A triangle gives positive lengths, so use the chosen angle interval to recover signs. Endpoints where the original integrand blows up require limits.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \int\frac{dx}{(9-x^2)^{3/2}}$, set $x = 3\sin\theta$ with $\displaystyle \lvert\theta\rvert < \frac{\pi}{2}$.
+\item The denominator becomes $27\cos^3\theta$.
+\item The integral becomes $\displaystyle \frac{1}{27}\int\sec^3\theta\,d\theta$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.7.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int\frac{dx}{\sqrt{16-x^2}}$ for $-4 < x < 4$
+\item \level{Standard} $\displaystyle \int_0^2 \sqrt{4-x^2}\,dx$
+\item \level{Challenge} $\displaystyle \int\frac{dx}{(x^2+4)^{3/2}}$
+\end{enumerate}
+\subsection*{Connections}
+Completing the square also handles irreducible quadratics in 1.9. The semicircle area connects to Unit 3.
+
+\section{Partial fractions · linear factors}
+\label{sec:1.8}
+A rational expression with several denominator factors can be rebuilt as a sum of simpler fractions. Clearing denominators turns the problem into a polynomial identity, so you can solve for constants by comparing coefficients or choosing convenient values.
+
+\begin{think}
+Adding $\displaystyle \frac{2}{x-1}+\frac{3}{x+2}$ is routine. What would you need to know to run that addition backwards?
+\end{think}
+\begin{keyresult}
+For real polynomials $P,Q$ with $Q$ nonzero, first divide $P = SQ+R$ with $R = 0$ or $\deg R < \deg Q$. In $\frac{R}{Q}$ a factor $(x-r)^m$ of multiplicity $m$ contributes $\sum_{j=1}^m \frac{A_j}{(x-r)^j}$.
+
+On any interval avoiding $r$, 
+\[ \int\frac{dx}{x-r} = \ln\lvert x-r\rvert+C. \]
+For integers $j > 1$, 
+\[ \int\frac{dx}{(x-r)^j} = \frac{(x-r)^{1-j}}{1-j}+C. \]
+For $ax+b$ with $a \ne 0$, include the factor $\frac{1}{a}$ by substitution.
+\end{keyresult}
+\subsection*{When to use it}
+Look for a quotient of polynomials with a factorable denominator. First check whether the numerator is already a multiple of the derivative of the denominator.
+\subsection*{Method}
+\begin{enumerate}
+\item Cancel common factors while retaining domain restrictions. Divide if the numerator degree is at least the denominator degree.
+\item Factor fully. Include every power up to each multiplicity.
+\item Clear denominators. Solve the polynomial identity and check by recombining.
+\item Integrate the polynomial and each fraction on intervals of definition.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int\frac{5x+1}{(x-1)(x+2)}\,dx$
+\tcblower
+\begin{enumerate}
+\item Write $\frac{A}{x-1}+\frac{B}{x+2}$. Clear denominators to get $5x+1 = A(x+2)+B(x-1)$.
+\item The identity holds as polynomials. At $x = 1$, $6 = 3A$, so $A = 2$. At $x = -2$, $-9 = -3B$, so $B = 3$.
+\item Integrate to get $2\ln\lvert x-1\rvert+3\ln\lvert x+2\rvert+C$ on each interval excluding $1,-2$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int\frac{x^3+2x+1}{x(x-1)^2}\,dx$
+\tcblower
+\begin{enumerate}
+\item Expand $x(x-1)^2 = x^3-2x^2+x$. Subtract once from the numerator to leave $2x^2+x+1$. The quotient is $1$.
+\item For the remainder use $\frac{A}{x}+\frac{B}{x-1}+\frac{D}{(x-1)^2}$. Clearing gives $2x^2+x+1 = A(x-1)^2+Bx(x-1)+Dx$.
+\item At $x = 0$, $A = 1$. At $x = 1$, $D = 2+1+1 = 4$. Matching $x^2$ gives $2 = A+B$, so $B = 1$. The linear coefficient is $-2-1+4 = 1$.
+\item Integrate $1+\frac{1}{x}+\frac{1}{x-1}+\frac{4}{(x-1)^2}$ to get $x+\ln\lvert x\rvert+\ln\lvert x-1\rvert-\frac{4}{x-1}+C$ on intervals avoiding $0,1$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+What terms does a repeated factor $(x-2)^2$ require in a proper fraction?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{A}{(x-2)^2}$ alone
+\item $\displaystyle \frac{A}{x-2}+\frac{B}{x+2}$
+\item $\displaystyle \frac{A}{x-2}+\frac{B}{(x-2)^2}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A repeated factor needs all lower powers. Substituting a root is valid in the cleared polynomial identity only. A definite integral crossing a pole requires separate one-sided limits.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \frac{x^2}{x^2-1}$, factor the denominator as $(x-1)(x+1)$.
+\item Write $\displaystyle \frac{x^2}{x^2-1} = \frac{A}{x-1}+\frac{B}{x+1}$.
+\item Setting $x = \pm1$ gives $\displaystyle A = \frac{1}{2}$ and $\displaystyle B = -\frac{1}{2}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.8.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int\frac{dx}{x(x+1)}$
+\item \level{Standard} $\displaystyle \int\frac{x^2+1}{x-1}\,dx$
+\item \level{Challenge} $\displaystyle \int_2^3 \frac{2x-1}{x(x-1)^2}\,dx$
+\end{enumerate}
+\subsection*{Connections}
+Splitting $\frac{1}{x(x+1)}$ into a difference is the same algebra that creates telescoping series in Unit 7.
+
+\section{Partial fractions · quadratics}
+\label{sec:1.9}
+A real quadratic with no real roots cannot split into real linear factors. Allow a linear numerator so part can match the derivative of the quadratic. The leftover constant often produces an inverse tangent.
+
+\begin{think}
+Why can $x^2+1$ not be split into real linear factors, and what function should you expect after integrating $\displaystyle \frac{1}{x^2+1}$?
+\end{think}
+\begin{keyresult}
+For a proper real rational function, each irreducible $Q = ax^2+bx+c$ with $a \ne 0$, $b^2-4ac < 0$ and multiplicity $m$ contributes $\sum_{j=1}^m \frac{A_jx+B_j}{Q^j}$. Write 
+\[ Ax+B = \frac{A}{2a}Q'+\left(B-\frac{Ab}{2a}\right). \]
+
+For $s > 0$, 
+\[ \int\frac{dt}{t^2+s^2} = \frac{\arctan(t/s)}{s}+C. \]
+For integer $j > 1$, $\int\frac{Q'}{Q^j}\,dx = \frac{Q^{1-j}}{1-j}+C$ where $Q \ne 0$. For $j = 1$ the result is $\ln\lvert Q\rvert+C$. A leftover constant over a higher power can use trig substitution after completing the square.
+\end{keyresult}
+\subsection*{When to use it}
+Check the discriminant before factoring. If the quadratic stands alone, try the derivative split immediately.
+\subsection*{Method}
+\begin{enumerate}
+\item Divide first if needed. Write a separate linear numerator for every quadratic power.
+\item Clear denominators, expand and match coefficients.
+\item Split each numerator into a derivative multiple plus a constant.
+\item Complete the square using $Q = a\left[\left(x+\frac{b}{2a}\right)^2+\frac{4ac-b^2}{4a^2}\right]$ and integrate.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int\frac{3x+5}{x^2+2x+5}\,dx$
+\tcblower
+\begin{enumerate}
+\item Write $Q = x^2+2x+5$, $Q' = 2x+2$. Then 
+\[ 3x+5 = \frac{3}{2}(2x+2)+2. \]
+\item Complete the square $Q = x^2+2x+1+4 = (x+1)^2+4$. This gives $\frac{3}{2}\int\frac{Q'}{Q}\,dx+2\int\frac{dx}{(x+1)^2+2^2}$.
+\item Since $Q > 0$, the first part gives $\frac{3}{2}\ln Q$. The second gives $2\cdot\frac{1}{2}\arctan\left(\frac{x+1}{2}\right)$. Combine to get $\frac{3}{2}\ln(x^2+2x+5)+\arctan\left(\frac{x+1}{2}\right)+C$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int\frac{x+1}{x(x^2+1)^2}\,dx$ for $x \ne 0$
+\tcblower
+\begin{enumerate}
+\item Set $Q = x^2+1$. Use $\frac{A}{x}+\frac{Bx+D}{Q}+\frac{Ex+F}{Q^2}$. Clearing gives $x+1 = AQ^2+(Bx+D)xQ+(Ex+F)x$.
+\item Expand the right side to 
+\[ (A+B)x^4+Dx^3+(2A+B+E)x^2+(D+F)x+A. \]
+The constant gives $A = 1$. Then $B = -1$, $D = 0$, $E = -2+1 = -1$, $F = 1$.
+\item Integrate $\frac{1}{x}-\frac{x}{Q}-\frac{x}{Q^2}+\frac{1}{Q^2}$. Since $dQ = 2x\,dx$, the first three give $\ln\lvert x\rvert-\frac{1}{2}\ln Q+\frac{1}{2Q}$.
+\item For the last term use $x = \tan\theta$ on $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$. Then 
+\[ \frac{dx}{Q^2} = \frac{\sec^2\theta\,d\theta}{\sec^4\theta} = \cos^2\theta\,d\theta. \]
+Its integral is $\frac{\theta}{2}+\frac{\sin(2\theta)}{4}$.
+\item Since $\sin(2\theta) = \frac{2\tan\theta}{1+\tan^2\theta} = \frac{2x}{Q}$, the total is 
+\[ \ln\lvert x\rvert-\frac{1}{2}\ln(x^2+1)+\frac{1+x}{2(x^2+1)}+\frac{1}{2}\arctan x+C. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+How should the numerator $3x+7$ be split over $Q = x^2+4x+9$?
+\begin{enumerate}[label=(\Alph*)]
+\item $3Q'+7$
+\item $\displaystyle \frac{3}{2}Q'+1$
+\item $\displaystyle \frac{3}{2}Q'+4$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A constant numerator is too restrictive for a general quadratic factor. The inverse tangent formula applies to a first power. Check both the outside scale and the argument.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \int\frac{dx}{x^2+4x+13}$, complete the square.
+\item The denominator is $(x+2)^2+9$.
+\item The answer is $\displaystyle \frac{1}{9}\arctan\left(\frac{x+2}{3}\right)+C$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.9.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int\frac{dx}{x^2+9}$
+\item \level{Standard} $\displaystyle \int\frac{2x+3}{x^2+4x+8}\,dx$
+\item \level{Challenge} $\displaystyle \int\frac{x+2}{x(x^2+1)}\,dx$
+\end{enumerate}
+\subsection*{Connections}
+This combines the derivative matching of 1.2 with the identities of 1.5 and the substitutions of 1.7.
+
+\section{Choosing a method}
+\label{sec:1.10}
+The most useful first move exposes a familiar derivative or reduces the number of different expressions. A single integral can need two techniques. Reassess its form after every change.
+
+\begin{think}
+Compare $\displaystyle \int\frac{x}{1+x^2}\,dx$, $\displaystyle \int\frac{1}{1+x^2}\,dx$ and $\displaystyle \int\frac{x^2}{1+x^2}\,dx$. Only the numerators differ. Do the methods?
+\end{think}
+\begin{keyresult}
+For continuous $f$ on $[-a,a]$, $a > 0$, odd symmetry $f(-x) = -f(x)$ gives $\int_{-a}^a f(x)\,dx = 0$. Even symmetry $f(-x) = f(x)$ gives $2\int_0^a f(x)\,dx$. Splitting at zero and replacing $x$ by $-x$ on the left explains both rules.
+
+For differentiable $g$ with continuous derivative and no zeros on the interval, 
+\[ \int\frac{g'(x)}{g(x)}\,dx = \ln\lvert g(x)\rvert+C. \]
+Check this shortcut before factoring. A proposed primitive is correct on an interval if differentiating it returns the integrand throughout that interval.
+\end{keyresult}
+\subsection*{When to use it}
+Check the domain first. Then look for symmetry, algebraic cancellation or a complete inner derivative. Let the remaining structure determine the next technique.
+\subsection*{Method}
+\begin{enumerate}
+\item Mark singularities and inspect the bounds. Expand, divide or factor only when it reduces complexity.
+\item Try a direct primitive or substitution. If a product remains, ask whether differentiating one factor helps.
+\item Classify rational functions, trig powers and square roots. Apply the corresponding procedure.
+\item Reassess after each step. Differentiate an indefinite result or check the sign and scale of a definite one.
+\end{enumerate}
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{p{.5\textwidth}p{.42\textwidth}}
+\toprule
+\textbf{First matching cue} & \textbf{First move} \\
+\midrule
+Singularity or infinite bound & Split and take limits \\
+Symmetric bounds & Check odd and even parts \\
+Simple powers or sums & Use direct primitives \\
+Inner derivative present & Substitute \\
+Polynomial times exponential or trig & Use parts or a table \\
+Logarithm or inverse trig & Try parts \\
+Sine and cosine powers & Inspect parity \\
+Secant, tangent or mixed angles & Reserve a derivative or split frequencies \\
+Quadratic radical & Complete the square \\
+Rational with linear factors & Divide, then decompose \\
+Irreducible quadratic & Match its derivative \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{example}{Foundations}
+$\displaystyle \int\frac{x^2}{1+x^2}\,dx$
+\tcblower
+\begin{enumerate}
+\item The denominator derivative $2x$ is missing. Degrees are equal, so divide before considering partial fractions.
+\item Write $x^2 = (1+x^2)-1$. Then 
+\[ \frac{x^2}{1+x^2} = 1-\frac{1}{1+x^2}. \]
+\item The result is $x-\arctan x+C$. Check 
+\[ 1-\frac{1}{1+x^2} = \frac{1+x^2-1}{1+x^2} = \frac{x^2}{1+x^2}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int_0^1 x^3\ln(1+x^2)\,dx$
+\tcblower
+\begin{enumerate}
+\item Set $u = 1+x^2$. Then $x^2 = u-1$, $x\,dx = \frac{du}{2}$, and $x = 0,1$ maps to $u = 1,2$. The integral is $\frac{1}{2}\int_1^2 (u-1)\ln u\,du$.
+\item Now use parts with $w = \ln u$, $dw = \frac{du}{u}$, $dv = (u-1)\,du$, $v = \frac{u^2}{2}-u$.
+\item The boundary term $\left[\left(\frac{u^2}{2}-u\right)\ln u\right]_1^2$ is zero since $\frac{2^2}{2}-2 = 0$ and $\ln 1 = 0$.
+\item The remainder is 
+\[ -\frac{1}{2}\int_1^2 \left(\frac{u}{2}-1\right)\,du = -\frac{1}{2}\left[\frac{u^2}{4}-u\right]_1^2. \]
+\item Compute 
+\[ -\frac{1}{2}\left[(1-2)-\left(\frac{1}{4}-1\right)\right] = -\frac{1}{2}\left(-1+\frac{3}{4}\right) = \frac{1}{8}. \]
+The integrand is nonnegative, consistent with this sign.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+What first move shortens $\displaystyle \int\frac{x^2}{1+x^2}\,dx$?
+\begin{enumerate}[label=(\Alph*)]
+\item Divide the polynomials
+\item Set $u = 1+x^2$ and cancel $x^2\,dx$ against $du$
+\item Discard the denominator
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Symmetry cannot rescue a divergent integral such as $\int_{-1}^1 \frac{dx}{x}$. A method that leaves a harder integral may be a cue to undo the step.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \int_{-1}^{1}\frac{x^2+x}{1+x^2}\,dx$ has symmetric bounds.
+\item The $\displaystyle \frac{x}{1+x^2}$ part is odd, so it contributes $0$.
+\item The $\displaystyle \frac{x^2}{1+x^2}$ part is odd as well, so the integral is $0$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{1.10.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int_{-2}^2 (x^3\cos x+4)\,dx$
+\item \level{Standard} $\displaystyle \int\frac{e^x}{1+e^{2x}}\,dx$
+\item \level{Challenge} $\displaystyle \int x^3e^{x^2}\,dx$
+\end{enumerate}
+\subsection*{Connections}
+Unit 2 adds the question of whether an integral exists. Unit 3 asks you to build the integral before choosing a method.
+
+\section*{Which method fits?}
+\markright{Which method fits?}
+\addcontentsline{toc}{section}{Which method fits?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{p{.42\textwidth}p{.4\textwidth}l}
+\toprule
+\textbf{Problem cue} & \textbf{First move} & \textbf{Topic} \\
+\midrule\endhead
+Singularity or infinite bound & Split and take limits & \hyperref[sec:1.10]{1.10} \\
+Symmetric bounds & Check odd and even parts & \hyperref[sec:1.10]{1.10} \\
+Simple powers or sums & Use direct primitives & \hyperref[sec:1.1]{1.1} \\
+Inner derivative present & Substitute & \hyperref[sec:1.2]{1.2} \\
+Polynomial times exponential or trig & Use parts or a table & \hyperref[sec:1.4]{1.4} \\
+Logarithm or inverse trig & Try parts & \hyperref[sec:1.3]{1.3} \\
+Sine and cosine powers & Inspect parity & \hyperref[sec:1.5]{1.5} \\
+Secant, tangent or mixed angles & Reserve a derivative or split frequencies & \hyperref[sec:1.6]{1.6} \\
+Quadratic radical & Complete the square & \hyperref[sec:1.7]{1.7} \\
+Rational with linear factors & Divide, then decompose & \hyperref[sec:1.8]{1.8} \\
+Irreducible quadratic & Match its derivative & \hyperref[sec:1.9]{1.9} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Hints}
+\markright{Hints}
+\addcontentsline{toc}{section}{Hints}
+\subsection*{1.1\quad Integration foundations}
+\begin{enumerate}[label=\textbf{1.1.\arabic*}, leftmargin=*]
+\item Check the sign of the derivative of cosine.
+\item Use the logarithm for the reciprocal.
+\item Where does velocity reverse sign?
+\end{enumerate}
+\subsection*{1.2\quad Substitution}
+\begin{enumerate}[label=\textbf{1.2.\arabic*}, leftmargin=*]
+\item Differentiate the argument of cosine.
+\item Choose the denominator.
+\item Save $x\,dx$ and rewrite $x^2$.
+\end{enumerate}
+\subsection*{1.3\quad Integration by parts}
+\begin{enumerate}[label=\textbf{1.3.\arabic*}, leftmargin=*]
+\item Use $u = \ln x$ and $v = x$.
+\item A primitive of sine is negative cosine.
+\item Differentiate the logarithm.
+\end{enumerate}
+\subsection*{1.4\quad Advanced integration by parts}
+\begin{enumerate}[label=\textbf{1.4.\arabic*}, leftmargin=*]
+\item List three primitives of cosine.
+\item Differentiate the square and integrate $1$.
+\item Integrate the exponential twice.
+\end{enumerate}
+\subsection*{1.5\quad Sine and cosine powers}
+\begin{enumerate}[label=\textbf{1.5.\arabic*}, leftmargin=*]
+\item Save one cosine.
+\item Use the minus half-angle identity.
+\item Apply power reduction twice.
+\end{enumerate}
+\subsection*{1.6\quad Tangent, secant and mixed angles}
+\begin{enumerate}[label=\textbf{1.6.\arabic*}, leftmargin=*]
+\item Remove a square.
+\item Differentiate cotangent.
+\item Use the sum and difference of the angles.
+\end{enumerate}
+\subsection*{1.7\quad Trigonometric substitution}
+\begin{enumerate}[label=\textbf{1.7.\arabic*}, leftmargin=*]
+\item Choose sine with positive cosine.
+\item Convert the endpoint $2$ to an angle.
+\item Use $x = 2\tan\theta$.
+\end{enumerate}
+\subsection*{1.8\quad Partial fractions · linear factors}
+\begin{enumerate}[label=\textbf{1.8.\arabic*}, leftmargin=*]
+\item Clear the denominator.
+\item Divide first.
+\item The factor $x-1$ occurs twice.
+\end{enumerate}
+\subsection*{1.9\quad Partial fractions · quadratics}
+\begin{enumerate}[label=\textbf{1.9.\arabic*}, leftmargin=*]
+\item Set $t = \frac{x}{3}$.
+\item Subtract the derivative of the denominator.
+\item Use $\frac{A}{x}+\frac{Bx+D}{x^2+1}$.
+\end{enumerate}
+\subsection*{1.10\quad Choosing a method}
+\begin{enumerate}[label=\textbf{1.10.\arabic*}, leftmargin=*]
+\item Separate the odd and even terms.
+\item Treat $e^x$ as the variable.
+\item First substitute, then use parts.
+\end{enumerate}
+
+\section*{Solutions}
+\markright{Solutions}
+\addcontentsline{toc}{section}{Solutions}
+\subsection*{1.1\quad Integration foundations}
+\begin{enumerate}[label=\textbf{1.1.\arabic*}, leftmargin=*]
+\item $\int e^x\,dx = e^x+C$ and $(2\cos x)' = -2\sin x$. Combine to get $5e^x+2\cos x+C$.
+\item \[ \begin{aligned} {}[x^2+\ln x]_1^3  & = 9+\ln 3-(1+\ln 1) \\[4pt]  & = 8+\ln 3. \end{aligned} \]
+\item $F(t) = t^2-2t$ gives $F(0) = 0,F(1) = -1,F(3) = 3$. Displacement is $3-0 = 3$. Velocity changes sign at $1$, so distance is $\lvert-1-0\rvert+\lvert 3-(-1)\rvert = 5$.
+\end{enumerate}
+\subsection*{1.2\quad Substitution}
+\begin{enumerate}[label=\textbf{1.2.\arabic*}, leftmargin=*]
+\item $u = x^3$ gives $du = 3x^2\,dx$, so 
+\[ \int\cos u\,du = \sin(x^3)+C. \]
+\item $u = 4+x^2$, $du = 2x\,dx$. The result is 
+\[ \frac{1}{2}\int_4^5 \frac{du}{u} = \frac{1}{2}(\ln 5-\ln 4) = \frac{1}{2}\ln\left(\frac{5}{4}\right). \]
+\item $u = 1+x^2$, $x^2 = u-1$, $x\,dx = \frac{du}{2}$. Compute 
+\[ \frac{1}{2}\int(u^{3/2}-u^{1/2})\,du = \frac{u^{5/2}}{5}-\frac{u^{3/2}}{3}+C. \]
+Replace $u$ to get $\frac{(1+x^2)^{5/2}}{5}-\frac{(1+x^2)^{3/2}}{3}+C$.
+\end{enumerate}
+\subsection*{1.3\quad Integration by parts}
+\begin{enumerate}[label=\textbf{1.3.\arabic*}, leftmargin=*]
+\item $du = \frac{dx}{x}$, so 
+\[ x\ln x-\int\frac{x\,dx}{x} = x\ln x-x+C. \]
+\item $u = x,v = -\cos x$ gives 
+\[ [-x\cos x]_0^{\pi}+\int_0^{\pi} \cos x\,dx = \pi+[\sin x]_0^{\pi} = \pi. \]
+\item $u = \ln x$, $du = \frac{dx}{x}$, $v = \frac{x^3}{3}$. Thus 
+\[ \frac{x^3\ln x}{3}-\frac{1}{3}\int x^2\,dx = \frac{x^3\ln x}{3}-\frac{x^3}{9}+C. \]
+\end{enumerate}
+\subsection*{1.4\quad Advanced integration by parts}
+\begin{enumerate}[label=\textbf{1.4.\arabic*}, leftmargin=*]
+\item The derivatives $x^2,2x,2$ pair with $\sin x,-\cos x,-\sin x$. Apply alternating signs to get $x^2\sin x+2x\cos x-2\sin x+C$.
+\item $du = \frac{2\ln x\,dx}{x}$, $v = x$. The result is 
+\[ x(\ln x)^2-2\int\ln x\,dx = x(\ln x)^2-2x\ln x+2x+C. \]
+\item Write $J = \int e^{2x}\cos x\,dx$. Then $I = \frac{e^{2x}\sin x}{2}-\frac{J}{2}$ and $J = \frac{e^{2x}\cos x}{2}+\frac{I}{2}$ up to constants. Thus $\frac{5I}{4} = \frac{e^{2x}(2\sin x-\cos x)}{4}$, giving 
+\[ I = \frac{e^{2x}(2\sin x-\cos x)}{5}+C. \]
+\end{enumerate}
+\subsection*{1.5\quad Sine and cosine powers}
+\begin{enumerate}[label=\textbf{1.5.\arabic*}, leftmargin=*]
+\item $u = \sin x$, $du = \cos x\,dx$. Integrate 
+\[ \int(1-u^2)\,du = u-\frac{u^3}{3}+C = \sin x-\frac{\sin^3x}{3}+C. \]
+\item \[ \frac{1}{2}\int_0^{\pi} (1-\cos 2x)\,dx = \left[\frac{x}{2}-\frac{\sin(2x)}{4}\right]_0^{\pi} = \frac{\pi}{2}. \]
+\item \[ \begin{aligned} \cos^4x  & = \frac{1+2\cos 2x+\cos^22x}{4} \\[4pt]  & = \frac{3+4\cos 2x+\cos 4x}{8}. \end{aligned} \]
+Integrating gives $\frac{3x}{8}+\frac{\sin 2x}{4}+\frac{\sin 4x}{32}+C$.
+\end{enumerate}
+\subsection*{1.6\quad Tangent, secant and mixed angles}
+\begin{enumerate}[label=\textbf{1.6.\arabic*}, leftmargin=*]
+\item \[ \int(\sec^2x-1)\,dx = \tan x-x+C. \]
+\item $u = \cot x$, $du = -\csc^2x\,dx$. Hence 
+\[ -\int u^3\,du = -\frac{\cot^4x}{4}+C. \]
+\item \[ \frac{1}{2}\int(\sin 7x+\sin 3x)\,dx = -\frac{\cos 7x}{14}-\frac{\cos 3x}{6}+C. \]
+\end{enumerate}
+\subsection*{1.7\quad Trigonometric substitution}
+\begin{enumerate}[label=\textbf{1.7.\arabic*}, leftmargin=*]
+\item $x = 4\sin\theta$ gives $dx = 4\cos\theta\,d\theta$. The denominator is $4\cos\theta$, so the result is 
+\[ \int d\theta = \arcsin\left(\frac{x}{4}\right)+C. \]
+\item $x = 2\sin\theta$ gives 
+\[ \begin{aligned} 4\int_0^{\pi/2} \cos^2\theta\,d\theta  & = 2\int_0^{\pi/2} (1+\cos 2\theta)\,d\theta \\[4pt]  & = [2\theta+\sin 2\theta]_0^{\pi/2} \\[4pt]  & = \pi. \end{aligned} \]
+\item $dx = 2\sec^2\theta\,d\theta$. Divide by $8\sec^3\theta$ to get 
+\[ \frac{1}{4}\int\cos\theta\,d\theta = \frac{\sin\theta}{4}+C. \]
+Since $\tan\theta = \frac{x}{2}$, $\sin\theta = \frac{x}{\sqrt{x^2+4}}$. The answer is $\frac{x}{4\sqrt{x^2+4}}+C$.
+\end{enumerate}
+\subsection*{1.8\quad Partial fractions · linear factors}
+\begin{enumerate}[label=\textbf{1.8.\arabic*}, leftmargin=*]
+\item $1 = A(x+1)+Bx$. At $0,-1$ obtain $A = 1,B = -1$. Integrate to get $\ln\lvert x\rvert-\ln\lvert x+1\rvert+C$.
+\item $x^2+1 = (x-1)(x+1)+2$. Thus 
+\[ \int\left(x+1+\frac{2}{x-1}\right)\,dx = \frac{x^2}{2}+x+2\ln\lvert x-1\rvert+C. \]
+\item $2x-1 = A(x-1)^2+Bx(x-1)+Dx$ gives $A = -1,D = 1,B = 1$ by $x = 0,1$ and the quadratic coefficient. Evaluate 
+\[ \begin{aligned} \left[-\ln x+\ln(x-1)-\frac{1}{x-1}\right]_2^3  & = -\ln 3+2\ln 2+\frac{1}{2} \\[4pt]  & = \ln\left(\frac{4}{3}\right)+\frac{1}{2}. \end{aligned} \]
+\end{enumerate}
+\subsection*{1.9\quad Partial fractions · quadratics}
+\begin{enumerate}[label=\textbf{1.9.\arabic*}, leftmargin=*]
+\item $dx = 3\,dt$ gives 
+\[ \frac{1}{3}\int\frac{dt}{1+t^2} = \frac{1}{3}\arctan\left(\frac{x}{3}\right)+C. \]
+\item $2x+3 = (2x+4)-1$ and $x^2+4x+8 = (x+2)^2+4$. Integrate to get $\ln(x^2+4x+8)-\frac{1}{2}\arctan\left(\frac{x+2}{2}\right)+C$.
+\item $x+2 = A(x^2+1)+(Bx+D)x$ gives $A = 2$, $A+B = 0$, $D = 1$. Integrate $\frac{2}{x}-\frac{2x}{x^2+1}+\frac{1}{x^2+1}$ to get $2\ln\lvert x\rvert-\ln(x^2+1)+\arctan x+C$.
+\end{enumerate}
+\subsection*{1.10\quad Choosing a method}
+\begin{enumerate}[label=\textbf{1.10.\arabic*}, leftmargin=*]
+\item $x^3$ is odd and $\cos x$ even. Their product integrates to zero on these symmetric bounds. The constant adds $4(2-(-2)) = 16$.
+\item $u = e^x$, $du = e^x\,dx$ leaves 
+\[ \int\frac{du}{1+u^2} = \arctan(e^x)+C. \]
+\item $u = x^2$, $x\,dx = \frac{du}{2}$ gives $\frac{1}{2}\int ue^u\,du$. Parts gives 
+\[ \begin{aligned} \frac{1}{2}(ue^u-\int e^u\,du)  & = \frac{1}{2}(u-1)e^u+C \\[4pt]  & = \frac{1}{2}(x^2-1)e^{x^2}+C. \end{aligned} \]
+\end{enumerate}
+
+\section*{Answers to checks and slips}
+\markright{Answers to checks and slips}
+\addcontentsline{toc}{section}{Answers to checks and slips}
+\subsection*{Opening puzzle}
+Partial fractions give $\frac{1}{2}\ln\left\lvert\frac{x-1}{x+1}\right\rvert+C$. Substitution gives $\frac{1}{2}\ln\lvert x^2-1\rvert+C$. The last is a standard form, $\arctan x+C$.
+\subsection*{1.1\quad Integration foundations}
+\textbf{Think first.} The integral gives displacement, which is $0$. The odometer reads $\int\lvert v\rvert\,dt = 120$ km. The absolute value is the whole difference between the two.
+
+\textbf{Quick check.} (A). Displacement keeps signs. $-3+5 = 2$. The distance travelled is $3+5 = 8$.
+
+\textbf{Spot the slip.} Line 3. Subtract the lower endpoint value. Squaring removes the sign of $-1$, so the value is $\frac{4}{2}-\frac{1}{2} = \frac{3}{2}$.
+
+\subsection*{1.2\quad Substitution}
+\textbf{Think first.} You need $2x$, the derivative of $x^2$. Without a factor of $x$, $\int\cos(x^2)\,dx$ has no elementary primitive at all.
+
+\textbf{Quick check.} (C). Differentiate to get $du = 3x^2\,dx$. Divide both sides by three.
+
+\textbf{Spot the slip.} Line 2. The bounds still belong to $x$. When $x = 2$, $u = 4$, so the integral is 
+\[ \frac{1}{2}\int_0^4 e^u\,du = \frac{e^4-1}{2}. \]
+
+\subsection*{1.3\quad Integration by parts}
+\textbf{Think first.} Differentiate $x$, because it becomes $1$. Choosing $u = e^x$ instead leaves $\int\frac{x^2}{2}e^x\,dx$, which is harder than the original.
+
+\textbf{Quick check.} (B). $du = dx$ and $v = \sin x$, so $uv-\int v\,du$ gives the first product minus the remaining integral.
+
+\textbf{Spot the slip.} Line 3. The remaining integral is 
+\[ -\int\sin x\,dx = +\cos x. \]
+The answer is $x\sin x+\cos x+C$.
+
+\subsection*{1.4\quad Advanced integration by parts}
+\textbf{Think first.} Usually not. If $I = A-4I$, algebra gives $I = \frac{A}{5}$. You solve for the integral the way you would solve for $x$. It fails only if you undo your own first step and reach $I = I$.
+
+\textbf{Quick check.} (A). Add $4I$ to both sides. Since $5I = A$, divide by five and restore one constant.
+
+\textbf{Spot the slip.} Line 3. The third sign is $+$, so the answer is $e^x(x^2-2x+2)+C$. Differentiate it to confirm.
+
+\subsection*{1.5\quad Sine and cosine powers}
+\textbf{Think first.} The fifth power is easier. Save one $\sin x$ and the rest becomes a polynomial in $\cos x$. The fourth power has nothing to spare, so you must halve angles twice.
+
+\textbf{Quick check.} (C). $du = \cos x\,dx$. Convert the remaining pair using $\cos^2x = 1-u^2$.
+
+\textbf{Spot the slip.} Line 2. $du = -\sin x\,dx$, so a minus sign is missing. The answer is $-\cos x+\frac{\cos^3x}{3}+C$.
+
+\subsection*{1.6\quad Tangent, secant and mixed angles}
+\textbf{Think first.} Reserve $\sec^2x$. The remaining $\sec^2x$ converts to $1+\tan^2x$, leaving $\int u^2(1+u^2)\,du$. Reserving $\sec x\tan x$ would leave a lone $\tan x$ that does not convert to secants cleanly.
+
+\textbf{Quick check.} (B). One pair of secants gives $du$. The other is $1+\tan^2x = 1+u^2$.
+
+\textbf{Spot the slip.} Line 3. $\sec^2x$ is the derivative of tangent. The primitive is $\int\tan x\,dx = -\ln\lvert\cos x\rvert+C$, so the total is $\frac{\tan^2x}{2}+\ln\lvert\cos x\rvert+C$.
+
+\subsection*{1.7\quad Trigonometric substitution}
+\textbf{Think first.} The other leg is $\sqrt{9-x^2}$. Whenever that radical appears, $x = 3\sin\theta$ turns it into $3\cos\theta$, which has no square root.
+
+\textbf{Quick check.} (A). The radicand becomes $25\cos^2\theta$. The chosen interval ensures nonnegative cosine.
+
+\textbf{Spot the slip.} Line 3. $dx = 3\cos\theta\,d\theta$ was dropped. The correct integral is 
+\[ \frac{1}{9}\int\sec^2\theta\,d\theta = \frac{\tan\theta}{9}+C = \frac{x}{9\sqrt{9-x^2}}+C. \]
+
+\subsection*{1.8\quad Partial fractions · linear factors}
+\textbf{Think first.} Only the two numerators. Clearing denominators gives a polynomial identity, and each root of the denominator isolates one unknown.
+
+\textbf{Quick check.} (C). A factor of multiplicity two contributes the first and second reciprocal powers with independent coefficients.
+
+\textbf{Spot the slip.} Line 2. The degrees are equal, so divide first. The correct form is $1+\frac{A}{x-1}+\frac{B}{x+1}$. Test $x = 0$: the left side is $0$, but the proposed right side is $-1$.
+
+\subsection*{1.9\quad Partial fractions · quadratics}
+\textbf{Think first.} It has no real roots because its discriminant is $-4$. Expect $\arctan x$, not a logarithm.
+
+\textbf{Quick check.} (B). $Q' = 2x+4$. Multiplying by $\frac{3}{2}$ gives $3x+6$, leaving one.
+
+\textbf{Spot the slip.} Line 3. The outside scale is $\frac{1}{s}$ with $s = 3$, not $\frac{1}{s^2}$. The answer is $\frac{1}{3}\arctan\left(\frac{x+2}{3}\right)+C$.
+
+\subsection*{1.10\quad Choosing a method}
+\textbf{Think first.} Yes. The first is a substitution, giving a logarithm. The second is an inverse tangent. The third needs division first. Reading the numerator carefully saves more time than fast algebra.
+
+\textbf{Quick check.} (A). Write $x^2 = (1+x^2)-1$. The integrand becomes $1-\frac{1}{1+x^2}$.
+
+\textbf{Spot the slip.} Line 3. $\frac{x^2}{1+x^2}$ is even and positive. It contributes 
+\[ 2\int_0^1\left(1-\frac{1}{1+x^2}\right)\,dx = 2-\frac{\pi}{2}. \]
+

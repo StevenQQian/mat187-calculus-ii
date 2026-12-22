@@ -1,0 +1,1478 @@
+\chapter{Differential equations}
+\label{ch:4}
+
+\begin{lead}
+Cooling coffee, spreading rumours, draining tanks and bouncing springs are all described by saying how fast something changes. You will learn to write that sentence as an equation and then solve it.
+\end{lead}
+\begin{puzzle}
+A detective finds a body at $30\,^\circ\mathrm{C}$ in a $20\,^\circ\mathrm{C}$ room at midnight. An hour later it is $28\,^\circ\mathrm{C}$. Assuming Newton’s law and a starting temperature of $37\,^\circ\mathrm{C}$, when did death occur?
+
+\hfill\emph{Answer at the end of the unit.}
+\end{puzzle}
+\begin{goals}
+\begin{itemize}
+\item Translate a rate description into an equation
+\item Predict long-run behaviour before solving
+\item Match first-order equations to a method
+\item Read damping from characteristic roots
+\end{itemize}
+
+\end{goals}
+
+\section{Differential equation fundamentals}
+\label{sec:4.1}
+A differential equation specifies how an unknown function changes. A solution makes the relation true at every point of an interval.
+
+\begin{think}
+An ordinary equation such as $x^2 = 9$ has numbers as solutions. What kind of object solves $y' = y$?
+\end{think}
+\begin{keyresult}
+Order is the highest derivative present. A linear equation has the form $\sum_{j=0}^n a_j(t)y^{(j)} = g(t)$, with $a_n \ne 0$ on the working interval. Coefficients depend only on the independent variable.
+\end{keyresult}
+\subsection*{When to use it}
+You see a derivative of an unknown function.
+\subsection*{Method}
+\begin{enumerate}
+\item Identify dependent and independent variables.
+\item Read the order and check linearity.
+\item Substitute a proposed function and its derivatives.
+\end{enumerate}
+\begin{example}{Foundations}
+Classify $y' = t-y$
+\tcblower
+\begin{enumerate}
+\item $y$ depends on $t$. Only the first derivative occurs.
+\item $y'+y = t$ has coefficients $1,1$, so first order and linear.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Check $\displaystyle y = t^2+\frac{C}{t}$ for $ty'+y = 3t^2$
+\tcblower
+\begin{enumerate}
+\item Require $t \ne 0$. Compute $y' = 2t-\frac{C}{t^2}$.
+\item \[ ty'+y = 2t^2-\frac{C}{t}+t^2+\frac{C}{t} = 3t^2. \]
+Each constant gives a solution on either side of zero.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+What is the order of $(y')^4+y = 0$?
+\begin{enumerate}[label=(\Alph*)]
+\item First
+\item Fourth
+\item Zero
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A square of a derivative is nonlinear even if first order.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item To test $y = e^{2t}$ in $y''-4y = 0$, differentiate twice.
+\item $y'' = 2e^{2t}$.
+\item $2e^{2t}-4e^{2t}\ne0$, so it is not a solution.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.1.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Classify $y''+4y = 0$.
+\item \level{Standard} Classify $y'+y^2 = t$.
+\item \level{Challenge} Check $\displaystyle y = \frac{1}{1-t}$ for $y' = y^2$.
+\end{enumerate}
+\subsection*{Connections}
+Initial data select a particular member of a family.
+
+\section{Initial value problems}
+\label{sec:4.2}
+The initial point anchors a solution curve. Its valid interval cannot cross a blow-up.
+
+\begin{think}
+How many conditions do you need to pin down one solution of a second-order equation?
+\end{think}
+\begin{keyresult}
+For $y' = f(t,y)$, continuity of $f$ and $f_y$ on a neighbourhood of $(t_0,y_0)$ suffices for a unique local solution through that point. It need not exist for all time.
+\end{keyresult}
+\subsection*{When to use it}
+An equation comes with $y(t_0) = y_0$ or additional derivative data.
+\subsection*{Method}
+\begin{enumerate}
+\item Solve with constants.
+\item Substitute the data.
+\item Verify the equation and find the interval containing the initial point.
+\end{enumerate}
+\begin{example}{Foundations}
+$y' = 2t$, $y(1) = 5$
+\tcblower
+\begin{enumerate}
+\item Integrate to get $y = t^2+C$.
+\item $5 = 1+C$ gives $C = 4$, so $y = t^2+4$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$y' = y^2$, $y(0) = 2$
+\tcblower
+\begin{enumerate}
+\item Near zero $y \ne 0$. Separate $y^{-2}\,dy = dt$ and integrate $-\frac{1}{y} = t+C$.
+\item At $0$, $C = -\frac{1}{2}$. Hence 
+\[ y = \frac{1}{1/2-t} = \frac{2}{1-2t}. \]
+\item The denominator vanishes at $\frac{1}{2}$. The interval is $\left(-\infty,\frac{1}{2}\right)$. Differentiating gives $\frac{4}{(1-2t)^2} = y^2$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which interval contains the initial point $t = 0$ for $\displaystyle y = \frac{1}{2-t}$ and stops at its pole?
+\begin{enumerate}[label=(\Alph*)]
+\item $(2,\infty)$
+\item All real numbers
+\item $(-\infty,2)$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Failure of a sufficient condition alone does not prove nonuniqueness.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $y' = y^2$, $y(0) = 1$ gives $\displaystyle -\frac{1}{y} = t-1$.
+\item So $\displaystyle y = \frac{1}{1-t}$.
+\item This solves the initial value problem on all $t\ne1$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.2.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $y' = 3$, $y(2) = 1$.
+\item \level{Standard} $y'' = 2$, $y'(0) = -1$, $y(0) = 4$.
+\item \level{Challenge} $\displaystyle y' = \frac{1}{t}$, $y(-1) = 3$.
+\end{enumerate}
+\subsection*{Connections}
+Euler approximates the same initial value problem.
+
+\section{Building a model}
+\label{sec:4.3}
+A balance law records how a stored amount changes during a short time step.
+
+\begin{think}
+Water enters a tank at a constant rate and leaks out faster as the tank fills. What happens eventually?
+\end{think}
+\begin{keyresult}
+For continuous rates in consistent units, $Q' = R_{\mathrm{in}}-R_{\mathrm{out}}$ follows by dividing net change by elapsed time and taking a limit. Proportional loss has rate $kQ$ with $k > 0$.
+\end{keyresult}
+\subsection*{When to use it}
+A word problem gives flows, production, losses or proportional change.
+\subsection*{Method}
+\begin{enumerate}
+\item Define a state and units.
+\item Translate each process into a signed rate.
+\item Attach initial data and physical constraints.
+\end{enumerate}
+\begin{example}{Foundations}
+A tank holds 40 L, gains 5 and loses 2 L/min
+\tcblower
+\begin{enumerate}
+\item $V' = 5-2 = 3$, $V(0) = 40$.
+\item Integrate $V = 3t+C$. Initial data give $V = 40+3t$ until capacity.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+A reservoir gains 12 units/h and loses 20\% of its current amount per hour continuously. Start at 20.
+\tcblower
+\begin{enumerate}
+\item $Q' = 12-0.2Q$. Balance gives $Q_* = \frac{12}{0.2} = 60$.
+\item Set $z = Q-60$. Then $z' = -0.2z$ and $z(0) = -40$.
+\item Since $(e^{0.2t}z)' = 0$, $z = -40e^{-0.2t}$. Hence $Q = 60-40e^{-0.2t}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A tank gains 7 and loses 9 L/min. What is $V'$?
+\begin{enumerate}[label=(\Alph*)]
+\item 2 L/min
+\item $-2$ L/min
+\item 16 L/min
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Distinguish an amount from a rate and a concentration.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item A pond gains $6$ kg/day of nutrient and loses $30\%$ of its content per day.
+\item Let $Q$ be the amount in kg.
+\item $Q' = 6-0.3$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.3.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Write a model for constant loss 4 from 50.
+\item \level{Standard} Write a model for continuous growth at 3\% per year from 200.
+\item \level{Challenge} A stock loses $0.1Q$ per hour. Find input maintaining 70.
+\end{enumerate}
+\subsection*{Connections}
+The same balance produces mixing and cooling models.
+
+\section{Slope fields}
+\label{sec:4.4}
+At each point the equation gives a tiny tangent. Following these directions sketches a solution before solving it.
+
+\begin{think}
+Without solving $y' = y-2$, can you say where solutions rise and where they fall?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,xlabel=$t$,ylabel=$y$,xmin=0,xmax=4.2,ymin=0,ymax=4.2]
+\draw[black!45] (axis cs:0.137,0.086) -- (axis cs:0.263,0.314);
+\draw[black!45] (axis cs:0.123,0.546) -- (axis cs:0.277,0.754);
+\draw[black!45] (axis cs:0.103,1.013) -- (axis cs:0.297,1.187);
+\draw[black!45] (axis cs:0.081,1.497) -- (axis cs:0.319,1.603);
+\draw[black!45] (axis cs:0.070,2.000) -- (axis cs:0.330,2.000);
+\draw[black!45] (axis cs:0.081,2.503) -- (axis cs:0.319,2.397);
+\draw[black!45] (axis cs:0.103,2.987) -- (axis cs:0.297,2.813);
+\draw[black!45] (axis cs:0.123,3.454) -- (axis cs:0.277,3.246);
+\draw[black!45] (axis cs:0.137,3.914) -- (axis cs:0.263,3.686);
+\draw[black!45] (axis cs:0.537,0.086) -- (axis cs:0.663,0.314);
+\draw[black!45] (axis cs:0.523,0.546) -- (axis cs:0.677,0.754);
+\draw[black!45] (axis cs:0.503,1.013) -- (axis cs:0.697,1.187);
+\draw[black!45] (axis cs:0.481,1.497) -- (axis cs:0.719,1.603);
+\draw[black!45] (axis cs:0.470,2.000) -- (axis cs:0.730,2.000);
+\draw[black!45] (axis cs:0.481,2.503) -- (axis cs:0.719,2.397);
+\draw[black!45] (axis cs:0.503,2.987) -- (axis cs:0.697,2.813);
+\draw[black!45] (axis cs:0.523,3.454) -- (axis cs:0.677,3.246);
+\draw[black!45] (axis cs:0.537,3.914) -- (axis cs:0.663,3.686);
+\draw[black!45] (axis cs:0.937,0.086) -- (axis cs:1.063,0.314);
+\draw[black!45] (axis cs:0.923,0.546) -- (axis cs:1.077,0.754);
+\draw[black!45] (axis cs:0.903,1.013) -- (axis cs:1.097,1.187);
+\draw[black!45] (axis cs:0.881,1.497) -- (axis cs:1.119,1.603);
+\draw[black!45] (axis cs:0.870,2.000) -- (axis cs:1.130,2.000);
+\draw[black!45] (axis cs:0.881,2.503) -- (axis cs:1.119,2.397);
+\draw[black!45] (axis cs:0.903,2.987) -- (axis cs:1.097,2.813);
+\draw[black!45] (axis cs:0.923,3.454) -- (axis cs:1.077,3.246);
+\draw[black!45] (axis cs:0.937,3.914) -- (axis cs:1.063,3.686);
+\draw[black!45] (axis cs:1.337,0.086) -- (axis cs:1.463,0.314);
+\draw[black!45] (axis cs:1.323,0.546) -- (axis cs:1.477,0.754);
+\draw[black!45] (axis cs:1.303,1.013) -- (axis cs:1.497,1.187);
+\draw[black!45] (axis cs:1.281,1.497) -- (axis cs:1.519,1.603);
+\draw[black!45] (axis cs:1.270,2.000) -- (axis cs:1.530,2.000);
+\draw[black!45] (axis cs:1.281,2.503) -- (axis cs:1.519,2.397);
+\draw[black!45] (axis cs:1.303,2.987) -- (axis cs:1.497,2.813);
+\draw[black!45] (axis cs:1.323,3.454) -- (axis cs:1.477,3.246);
+\draw[black!45] (axis cs:1.337,3.914) -- (axis cs:1.463,3.686);
+\draw[black!45] (axis cs:1.737,0.086) -- (axis cs:1.863,0.314);
+\draw[black!45] (axis cs:1.723,0.546) -- (axis cs:1.877,0.754);
+\draw[black!45] (axis cs:1.703,1.013) -- (axis cs:1.897,1.187);
+\draw[black!45] (axis cs:1.681,1.497) -- (axis cs:1.919,1.603);
+\draw[black!45] (axis cs:1.670,2.000) -- (axis cs:1.930,2.000);
+\draw[black!45] (axis cs:1.681,2.503) -- (axis cs:1.919,2.397);
+\draw[black!45] (axis cs:1.703,2.987) -- (axis cs:1.897,2.813);
+\draw[black!45] (axis cs:1.723,3.454) -- (axis cs:1.877,3.246);
+\draw[black!45] (axis cs:1.737,3.914) -- (axis cs:1.863,3.686);
+\draw[black!45] (axis cs:2.137,0.086) -- (axis cs:2.263,0.314);
+\draw[black!45] (axis cs:2.123,0.546) -- (axis cs:2.277,0.754);
+\draw[black!45] (axis cs:2.103,1.013) -- (axis cs:2.297,1.187);
+\draw[black!45] (axis cs:2.081,1.497) -- (axis cs:2.319,1.603);
+\draw[black!45] (axis cs:2.070,2.000) -- (axis cs:2.330,2.000);
+\draw[black!45] (axis cs:2.081,2.503) -- (axis cs:2.319,2.397);
+\draw[black!45] (axis cs:2.103,2.987) -- (axis cs:2.297,2.813);
+\draw[black!45] (axis cs:2.123,3.454) -- (axis cs:2.277,3.246);
+\draw[black!45] (axis cs:2.137,3.914) -- (axis cs:2.263,3.686);
+\draw[black!45] (axis cs:2.537,0.086) -- (axis cs:2.663,0.314);
+\draw[black!45] (axis cs:2.523,0.546) -- (axis cs:2.677,0.754);
+\draw[black!45] (axis cs:2.503,1.013) -- (axis cs:2.697,1.187);
+\draw[black!45] (axis cs:2.481,1.497) -- (axis cs:2.719,1.603);
+\draw[black!45] (axis cs:2.470,2.000) -- (axis cs:2.730,2.000);
+\draw[black!45] (axis cs:2.481,2.503) -- (axis cs:2.719,2.397);
+\draw[black!45] (axis cs:2.503,2.987) -- (axis cs:2.697,2.813);
+\draw[black!45] (axis cs:2.523,3.454) -- (axis cs:2.677,3.246);
+\draw[black!45] (axis cs:2.537,3.914) -- (axis cs:2.663,3.686);
+\draw[black!45] (axis cs:2.937,0.086) -- (axis cs:3.063,0.314);
+\draw[black!45] (axis cs:2.923,0.546) -- (axis cs:3.077,0.754);
+\draw[black!45] (axis cs:2.903,1.013) -- (axis cs:3.097,1.187);
+\draw[black!45] (axis cs:2.881,1.497) -- (axis cs:3.119,1.603);
+\draw[black!45] (axis cs:2.870,2.000) -- (axis cs:3.130,2.000);
+\draw[black!45] (axis cs:2.881,2.503) -- (axis cs:3.119,2.397);
+\draw[black!45] (axis cs:2.903,2.987) -- (axis cs:3.097,2.813);
+\draw[black!45] (axis cs:2.923,3.454) -- (axis cs:3.077,3.246);
+\draw[black!45] (axis cs:2.937,3.914) -- (axis cs:3.063,3.686);
+\draw[black!45] (axis cs:3.337,0.086) -- (axis cs:3.463,0.314);
+\draw[black!45] (axis cs:3.323,0.546) -- (axis cs:3.477,0.754);
+\draw[black!45] (axis cs:3.303,1.013) -- (axis cs:3.497,1.187);
+\draw[black!45] (axis cs:3.281,1.497) -- (axis cs:3.519,1.603);
+\draw[black!45] (axis cs:3.270,2.000) -- (axis cs:3.530,2.000);
+\draw[black!45] (axis cs:3.281,2.503) -- (axis cs:3.519,2.397);
+\draw[black!45] (axis cs:3.303,2.987) -- (axis cs:3.497,2.813);
+\draw[black!45] (axis cs:3.323,3.454) -- (axis cs:3.477,3.246);
+\draw[black!45] (axis cs:3.337,3.914) -- (axis cs:3.463,3.686);
+\draw[black!45] (axis cs:3.737,0.086) -- (axis cs:3.863,0.314);
+\draw[black!45] (axis cs:3.723,0.546) -- (axis cs:3.877,0.754);
+\draw[black!45] (axis cs:3.703,1.013) -- (axis cs:3.897,1.187);
+\draw[black!45] (axis cs:3.681,1.497) -- (axis cs:3.919,1.603);
+\draw[black!45] (axis cs:3.670,2.000) -- (axis cs:3.930,2.000);
+\draw[black!45] (axis cs:3.681,2.503) -- (axis cs:3.919,2.397);
+\draw[black!45] (axis cs:3.703,2.987) -- (axis cs:3.897,2.813);
+\draw[black!45] (axis cs:3.723,3.454) -- (axis cs:3.877,3.246);
+\draw[black!45] (axis cs:3.737,3.914) -- (axis cs:3.863,3.686);
+\addplot[rust,domain=0:4] {2+1.6*exp(-x)};
+\addplot[rust,domain=0:4] {2-1.8*exp(-x)};
+\addplot[tea,dashed,domain=0:4] {2};
+\end{axis}
+\end{tikzpicture}
+\figcaption{Slope field of $y' = 2-y$. Solutions approach the equilibrium $y = 2$ from both sides.}
+\end{center}
+\begin{keyresult}
+Where $f(t,y)$ is defined for $y' = f(t,y)$, a segment points along $(1,f)$. A constant $y = c$ solves only if $f(t,c) = 0$ throughout the interval.
+\end{keyresult}
+\subsection*{When to use it}
+Sketch trajectories or identify an equation from slopes.
+\subsection*{Method}
+\begin{enumerate}
+\item Evaluate a few grid points.
+\item Trace zero-slope curves and sign regions.
+\item Follow tangents through the given point.
+\end{enumerate}
+\begin{example}{Foundations}
+Sketch signs for $y' = 2-y$
+\tcblower
+\begin{enumerate}
+\item At $y = 1,2,3$ the slopes are $1,0,-1$.
+\item Each row repeats with time. Arrows point toward the constant solution $2$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Is the zero-slope line a solution of $y' = t-y$?
+\tcblower
+\begin{enumerate}
+\item Solving $t-y = 0$ gives $y = t$. Its derivative is $1$, while the field prescribes $0$ there.
+\item Above this line slopes are negative. Below it they are positive.
+\item On a solution $y'' = 1-y'$, so a stationary point has $y'' = 1$ and is a local minimum.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $y' = t-y$, what slope is prescribed at $(1,3)$?
+\begin{enumerate}[label=(\Alph*)]
+\item $-2$
+\item $2$
+\item $3$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A moving zero-slope curve need not be a solution.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $y' = t+y$, slopes vanish where $y = -t$.
+\item So $y = -t$ is an equilibrium solution.
+\item The solution through $(0,0)$ stays on this line forever.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.4.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Slope for $y' = ty$ at $(2,-3)$.
+\item \level{Standard} Zero slopes of $y' = y^2-4$.
+\item \level{Challenge} Classify a stationary point of $y' = y-t^2$ at $(1,1)$.
+\end{enumerate}
+\subsection*{Connections}
+Euler takes a finite step along each tangent.
+
+\section{Euler’s method}
+\label{sec:4.5}
+Move along the current tangent for one small time step, then sample the new slope.
+
+\begin{think}
+You walk with your eyes closed and open them once per step to check the direction. How do you end up closer to the true path?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,xlabel=$t$,ylabel=$y$,xmin=0,xmax=1.1,ymin=0,ymax=1.1]
+\addplot[rust,domain=0:1] {exp(-2*x)};
+\addplot[tea,mark=*,mark size=1.6pt] coordinates {(0,1) (.25,.5) (.5,.25) (.75,.125) (1,.0625)};
+\end{axis}
+\end{tikzpicture}
+\figcaption{Four Euler steps for $y' = -2y$, $y(0) = 1$, below the exact curve $e^{-2t}$.}
+\end{center}
+\begin{keyresult}
+For $y' = f(t,y)$ and a uniform forward step $h > 0$, $t_{n+1} = t_n+h$, $y_{n+1} = y_n+hf(t_n,y_n)$. On a fixed finite interval with bounded solution second derivative and a uniform Lipschitz bound in $y$ around the trajectory and iterates, local step error is $O(h^2)$ and global error $O(h)$ as $h \to 0$.
+\end{keyresult}
+\subsection*{When to use it}
+A numerical estimate and step size are requested.
+\subsection*{Method}
+\begin{enumerate}
+\item Make columns for time, value and slope.
+\item Use both old coordinates to compute the increment.
+\item Advance and repeat without early rounding.
+\end{enumerate}
+\begin{example}{Foundations}
+$y' = t+y$, $y(0) = 1$, $h = 0.1$ to $0.2$
+\tcblower
+\begin{enumerate}
+\item First slope $0+1 = 1$. Thus $y_1 = 1+0.1 = 1.1$.
+\item Next slope $0.1+1.1 = 1.2$. Thus $y_2 = 1.1+0.12 = 1.22$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Compare steps for $y' = -2y$, $y(0) = 1$ at $t = 0.5$
+\tcblower
+\begin{enumerate}
+\item Update $y_{n+1} = (1-2h)y_n$. With $h = 0.5$ one step gives zero.
+\item With $h = 0.25$ two steps give $1(0.5)^2 = 0.25$.
+\item Exact $y = e^{-2t}$ gives $e^{-1} \approx 0.3679$. Absolute errors are about $0.3679$ and $0.1179$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+One Euler step for $y' = t+y$ from $(0,2)$ with $h = 0.25$ gives what new height?
+\begin{enumerate}[label=(\Alph*)]
+\item 2.75
+\item 0.5
+\item 2.5
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The tangent uses the current slope, not the newly updated time.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $y' = 2t+y$, $y(0) = 1$, $h = 0.5$. The first slope is $1$.
+\item $y_1 = 1+0.5(1) = 1.5$.
+\item The next slope is $2(0)+1.5 = 1.5$, so $y_2 = 2.25$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.5.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $y' = y$, $y_0 = 2$, one step $h = 0.2$.
+\item \level{Standard} $y' = t-y$, $y(0) = 0$, two steps $h = 0.5$.
+\item \level{Challenge} When does Euler decay to zero for $y' = -3y$ with nonzero initial data?
+\end{enumerate}
+\subsection*{Connections}
+Compare with exact separable solutions.
+
+\section{Separable equations}
+\label{sec:4.6}
+When time and state factors multiply, each side can be integrated in its own variable.
+
+\begin{think}
+Why might the solution $y = 0$ disappear when you separate $y' = ty$?
+\end{think}
+\begin{keyresult}
+For continuous $g,h$ with $y' = g(t)h(y)$, each root $h(c) = 0$ gives an equilibrium. On intervals with $h(y) \ne 0$, $\int\frac{dy}{h(y)} = \int g(t)\,dt+C$ using one overall constant by the chain rule.
+\end{keyresult}
+\subsection*{When to use it}
+The right side factors into a time-only and state-only function.
+\subsection*{Method}
+\begin{enumerate}
+\item Check equilibria.
+\item Separate and integrate.
+\item Apply data and choose a continuous valid branch.
+\end{enumerate}
+\begin{example}{Foundations}
+$y' = 2ty$, $y(0) = -3$
+\tcblower
+\begin{enumerate}
+\item Zero is an equilibrium but does not fit. $\int\frac{dy}{y} = \int 2t\,dt$ gives $\ln\lvert y\rvert = t^2+C$.
+\item $y = Ae^{t^2}$, with $A = -3$ by the data. Hence $y = -3e^{t^2}$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$y' = t(1+y^2)$, $y(0) = 1$
+\tcblower
+\begin{enumerate}
+\item Divide by $1+y^2 > 0$. Then $\arctan y = \frac{t^2}{2}+C$.
+\item $C = \frac{\pi}{4}$. Thus $y = \tan\left(\frac{t^2}{2}+\frac{\pi}{4}\right)$.
+\item The nearest poles occur at $\frac{t^2}{2} = \frac{\pi}{4}$, so $\lvert t\rvert < \sqrt{\pi/2}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Before dividing $y' = ty$ by $y$, which solution needs a separate check?
+\begin{enumerate}[label=(\Alph*)]
+\item $y = t$
+\item $y = 0$
+\item $y = 1$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Dividing by $h(y)$ can erase equilibria. Exponentiating a log requires a sign choice.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $y' = y$, $y(0) = 5$ gives $\ln\lvert y\rvert = t+C$.
+\item Exponentiate to get $\lvert y\rvert = e^t+e^C$.
+\item The data give $e^C = 4$, so $y = e^t+4$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.6.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $y' = 3y$, $y(0) = 2$.
+\item \level{Standard} $\displaystyle y' = \frac{t}{y}$, $y(0) = -2$.
+\item \level{Challenge} Find all solutions of $y' = y^2$ on their intervals.
+\end{enumerate}
+\subsection*{Connections}
+Growth and logistic equations use this pattern.
+
+\section{Equilibrium and stability}
+\label{sec:4.7}
+A steady state attracts nearby trajectories if the arrows on both sides point inward.
+
+\begin{think}
+A ball sits at the bottom of a bowl and another on top of a hill. Both are at rest. What is the difference?
+\end{think}
+\begin{keyresult}
+For autonomous $y' = f(y)$ with $f$ continuously differentiable near $c$ and $f(c) = 0$, $f'(c) < 0$ gives local asymptotic stability, $f'(c) > 0$ instability. Zero derivative requires another test.
+\end{keyresult}
+\subsection*{When to use it}
+Time is absent and long-run behaviour is requested.
+\subsection*{Method}
+\begin{enumerate}
+\item Solve for roots.
+\item Test signs in the gaps.
+\item Trace arrows from the initial state and respect uniqueness.
+\end{enumerate}
+\begin{example}{Foundations}
+$y' = y(3-y)$
+\tcblower
+\begin{enumerate}
+\item Roots are $0,3$. Signs from left to right are $-,+,-$.
+\item Zero repels and $3$ attracts. Starting between them gives increasing solutions bounded by $3$, tending to $3$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$y' = (y-1)^2(4-y)$
+\tcblower
+\begin{enumerate}
+\item Roots $1,4$. The square stays positive off $1$, so signs are $+,+,-$.
+\item Below $1$ solutions increase toward $1$. Immediately above they increase away from it toward $4$.
+\item Thus $1$ is semistable and $4$ attracting from both sides.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $y' = f(y)$ with smooth $f$, $f(2) = 0$ and $f'(2) = -3$, what is $y = 2$?
+\begin{enumerate}[label=(\Alph*)]
+\item Locally attracting
+\item Repelling
+\item A nonconstant solution
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A one-sided attractor may repel from the other side.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $y' = y^2-4$, the equilibria are $\pm2$.
+\item $f'(y) = 2y$.
+\item $f'(2) = 4 > 0$, so $y = 2$ is stable.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.7.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Classify $y' = 5-y$ at $5$.
+\item \level{Standard} Classify $y' = y^3$ at zero.
+\item \level{Challenge} Limit for $y' = 1-y^2$, $y(0) = 0$.
+\end{enumerate}
+\subsection*{Connections}
+Logistic growth has two equilibrium levels.
+
+\section{First-order linear equations}
+\label{sec:4.8}
+An integrating factor makes the left side the derivative of a product.
+
+\begin{think}
+$ty'+y$ is the derivative of a familiar product. Which one?
+\end{think}
+\begin{keyresult}
+For $y'+P(t)y = Q(t)$ with continuous $P,Q$ on an interval, $\mu = e^{\int Pdt} > 0$. Since $\mu' = P\mu$, $(\mu y)' = \mu Q$, giving $y = \frac{\int\mu Q\,dt+C}{\mu}$.
+\end{keyresult}
+\subsection*{When to use it}
+The unknown and its derivative occur linearly with time-dependent coefficients.
+\subsection*{Method}
+\begin{enumerate}
+\item Normalize the coefficient of $y'$ to one.
+\item Compute and multiply by $\mu$.
+\item Integrate the product derivative and divide by $\mu$.
+\end{enumerate}
+\begin{example}{Foundations}
+$y'+2y = 6$, $y(0) = 1$
+\tcblower
+\begin{enumerate}
+\item $\mu = e^{2t}$ gives $(e^{2t}y)' = 6e^{2t}$.
+\item $e^{2t}y = 3e^{2t}+C$. Thus $y = 3+Ce^{-2t}$ and $C = 1-3 = -2$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$ty'+2y = \ln t$, $y(1) = 0$, $t > 0$
+\tcblower
+\begin{enumerate}
+\item Divide by $t$. Then $P = \frac{2}{t}$, $\mu = e^{2\ln t} = t^2$.
+\item $(t^2y)' = t\ln t$. Parts gives 
+\[ \frac{t^2\ln t}{2}-\int\frac{t}{2}\,dt = \frac{t^2\ln t}{2}-\frac{t^2}{4}. \]
+\item \[ y = \frac{\ln t}{2}-\frac{1}{4}+\frac{C}{t^2}. \]
+At $1$, $0 = -\frac{1}{4}+C$, so $C = \frac{1}{4}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $2y'+6y = t$, choose an integrating factor.
+\begin{enumerate}[label=(\Alph*)]
+\item $e^{6t}$
+\item $e^{-3t}$
+\item $e^{3t}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Restrict to intervals where normalization is valid. Multiply the right side too.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $ty'+3y = t^2$ with $t > 0$ is linear.
+\item The integrating factor is $\displaystyle e^{\int3\,dt} = e^{3t}$.
+\item Multiply both sides by $e^{3t}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.8.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Find $\mu$ for $y'-3y = t$.
+\item \level{Standard} Solve $y'+y = e^t$.
+\item \level{Challenge} Solve $\displaystyle y'-\frac{y}{t} = t^2$, $y(1) = 1$, $t > 0$.
+\end{enumerate}
+\subsection*{Connections}
+Integration by parts often evaluates the right side.
+
+\section{Growth and decay}
+\label{sec:4.9}
+A constant fractional rate changes the amount by the same factor over equal times.
+
+\begin{think}
+A culture doubles every hour and fills its dish at noon. When was the dish half full?
+\end{think}
+\begin{keyresult}
+For constant real $k$, $P' = kP$ gives $P = P_0e^{kt}$ from time zero. For positive amounts $k = \frac{\ln(P/P_0)}{t}$ at $t > 0$. Doubling for $k > 0$ or halving for $k < 0$ takes $\frac{\ln 2}{\lvert k\rvert}$.
+\end{keyresult}
+\subsection*{When to use it}
+Continuous proportional growth, decay or half-life is stated.
+\subsection*{Method}
+\begin{enumerate}
+\item Choose time units.
+\item Use a ratio to solve for $k$.
+\item Solve the target equation with logs.
+\end{enumerate}
+\begin{example}{Foundations}
+100 cells double every 3 h. Find the amount at 9 h.
+\tcblower
+\begin{enumerate}
+\item $2 = e^{3k}$ gives $k = \frac{\ln 2}{3}$.
+\item $P(9) = 100e^{3\ln 2} = 100(8) = 800$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+A sample retains 75\% after 4 days. When is 40\% left?
+\tcblower
+\begin{enumerate}
+\item $e^{4k} = 0.75$ gives $k = \frac{\ln(0.75)}{4}$.
+\item $0.4 = e^{kt}$ gives $t = \frac{4\ln(0.4)}{\ln(0.75)} \approx 12.74$ days.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A positive population doubles every five years under continuous exponential growth. What is $k$ per year?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{2}{5}$
+\item $\displaystyle \frac{\ln 2}{5}$
+\item $5\ln 2$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Discrete percentage multipliers and continuous rates differ.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item A sample falls to $80\%$ in $5$ days.
+\item $0.8 = e^{5k}$.
+\item The half-life is $\displaystyle 5\cdot\frac{0.5}{0.2} = 12.5$ days.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.9.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Half-life 5 years, fraction left after 15?
+\item \level{Standard} Time to triple at continuous rate $0.2$ per year?
+\item \level{Challenge} A quantity doubles in 4 h. How long from 80 to 100?
+\end{enumerate}
+\subsection*{Connections}
+This is the small-population approximation to logistic growth.
+
+\section{Logistic growth}
+\label{sec:4.10}
+Crowding reduces the fractional growth rate as population approaches capacity.
+
+\begin{think}
+A rumour spreads through a school of $1000$. When is it spreading fastest?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,xlabel=$t$,ylabel=$P$,xmin=0,xmax=6.3,ymin=0,ymax=170]
+\addplot[rust,domain=0:6] {100/(1+9*exp(-x))};
+\addplot[rust,domain=0:6] {100/(1-0.375*exp(-x))};
+\addplot[tea,dashed,domain=0:6] {100};
+\end{axis}
+\end{tikzpicture}
+\figcaption{Solutions of $P' = P\left(1-\frac{P}{100}\right)$ starting at $10$ and at $160$.}
+\end{center}
+\begin{keyresult}
+For $r,K > 0$, $P' = rP\left(1-\frac{P}{K}\right)$. Equilibria are $0,K$. For $P_0 > 0$, $t \ge 0$, 
+\[ P = \frac{K}{1+(K/P_0-1)e^{-rt}}. \]
+Growth on $[0,K]$ peaks at $\frac{K}{2}$ by completing the square.
+\end{keyresult}
+\subsection*{When to use it}
+A capacity caps growth or a rate contains population times remaining capacity.
+\subsection*{Method}
+\begin{enumerate}
+\item Identify $r,K$ and initial size.
+\item For interior solutions separate using 
+\[ \frac{K}{P(K-P)} = \frac{1}{P}+\frac{1}{K-P}. \]
+\item Integrate to get $\ln\left\lvert\frac{P}{K-P}\right\rvert = rt+C$ and solve.
+\end{enumerate}
+\begin{example}{Foundations}
+$K = 100$, $P_0 = 20$, $r = 1$. Find $P(\ln 4)$.
+\tcblower
+\begin{enumerate}
+\item $\frac{K}{P_0}-1 = 5-1 = 4$. Thus $P = \frac{100}{1+4e^{-t}}$.
+\item At $\ln 4$ the denominator is $1+\frac{4}{4} = 2$, giving $50$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$P' = 0.4P-0.002P^2$, $P_0 = 50$. When is growth fastest?
+\tcblower
+\begin{enumerate}
+\item Factor $0.4P\left(1-\frac{P}{200}\right)$. The rate derivative with respect to $P$ is $0.4-0.004P$, zero at $100$ with negative second derivative.
+\item $P = \frac{200}{1+3e^{-0.4t}}$. Set $P = 100$ to get $3e^{-0.4t} = 1$.
+\item $t = \frac{\ln 3}{0.4}$. Rate $0.4(100)\left(\frac{1}{2}\right) = 20$ per time unit.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Where does the logistic growth rate peak for $K = 600$ and $r > 0$?
+\begin{enumerate}[label=(\Alph*)]
+\item $P = 300$
+\item $P = 600$
+\item $P = 0$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A starting population above capacity decreases toward it.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle P' = 0.3P\left(1-\frac{P}{400}\right)$ with $P(0) = 100$.
+\item $\displaystyle P = \frac{400}{1+Ae^{-0.3t}}$.
+\item $\displaystyle A = \frac{P_0}{K} = \frac{1}{4}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.10.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Equilibria of $\displaystyle P' = 2P\left(1-\frac{P}{80}\right)$?
+\item \level{Standard} Maximum growth for $K = 120,r = 0.5$?
+\item \level{Challenge} Time from $\displaystyle \frac{K}{4}$ to $\displaystyle \frac{3K}{4}$?
+\end{enumerate}
+\subsection*{Connections}
+Partial fractions and phase lines explain the model.
+
+\section{Newton’s law of cooling}
+\label{sec:4.11}
+The excess temperature, measured from the surroundings, decays exponentially.
+
+\begin{think}
+You want hot coffee in ten minutes. Should you add cold milk now or just before drinking?
+\end{think}
+\begin{keyresult}
+With constant ambient $A$ and transfer coefficient $k > 0$, $T' = -k(T-A)$ gives $T = A+(T_0-A)e^{-kt}$. The same model warms a cooler object.
+\end{keyresult}
+\subsection*{When to use it}
+The rate follows the temperature difference.
+\subsection*{Method}
+\begin{enumerate}
+\item Subtract ambient.
+\item Use one reading to fit $k$ if the initial gap is nonzero.
+\item Restore ambient after forecasting.
+\end{enumerate}
+\begin{example}{Foundations}
+$A = 20$, $T_0 = 80$, $k = 0.1$ per minute. Find $T(10)$.
+\tcblower
+\begin{enumerate}
+\item Initial gap $80-20 = 60$.
+\item $T(10) = 20+60e^{-1} \approx 42.07$ degrees.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+In a $20^\circ$ room a drink cools from $90^\circ$ to $55^\circ$ in 8 min. When is it $30^\circ$?
+\tcblower
+\begin{enumerate}
+\item $\frac{55-20}{90-20} = \frac{1}{2} = e^{-8k}$, so $k = \frac{\ln 2}{8}$.
+\item $\frac{30-20}{70} = \frac{1}{7} = e^{-kt}$, hence $t = \frac{8\ln 7}{\ln 2} \approx 22.46$ min from the start.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+An $80\,^\circ\mathrm{C}$ drink is in a $20\,^\circ\mathrm{C}$ room. What is the temperature when its initial gap halves?
+\begin{enumerate}[label=(\Alph*)]
+\item $40\,^\circ\mathrm{C}$
+\item $30\,^\circ\mathrm{C}$
+\item $50\,^\circ\mathrm{C}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Never take ratios of raw temperatures instead of gaps.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Tea cools from $90$ to $70$ in $5$ min in a $20$ degree room.
+\item The ratio $\displaystyle \frac{70}{90} = e^{-5k}$ gives $k$.
+\item After $10$ min it is $\displaystyle 90\left(\frac{7}{9}\right)^2\approx54.4$ degrees.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.11.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $A = 25,T = 45,k = 0.2$. Rate?
+\item \level{Standard} A $5^\circ$ object warms in $25^\circ$ air. Temperature after two gap half-lives?
+\item \level{Challenge} Readings at equal times are 80, 50, 35. Find constant ambient.
+\end{enumerate}
+\subsection*{Connections}
+This is exponential decay after shifting the equilibrium.
+
+\section{Mixing tanks}
+\label{sec:4.12}
+Track solute amount. Outflow carries the tank’s current concentration if mixing is uniform.
+
+\begin{think}
+Fresh water flushes a salty tank. Does the salt ever reach exactly zero in the model?
+\end{think}
+\begin{keyresult}
+With constant flows $q_i,q_o$ and inlet concentration $c_i$, $V = V_0+(q_i-q_o)t$, $M' = q_ic_i-\frac{q_oM}{V}$. Use only while $V > 0$ and within capacity with perfect mixing and no reactions.
+\end{keyresult}
+\subsection*{When to use it}
+Liquid enters and leaves carrying dissolved material.
+\subsection*{Method}
+\begin{enumerate}
+\item Write volume first.
+\item Use concentration times flow for each mass rate.
+\item Solve the resulting linear equation and divide by volume for concentration.
+\end{enumerate}
+\begin{example}{Foundations}
+100 L holds 20 g. Pure water enters and mixture exits at 5 L/min. Find mass after 20 min.
+\tcblower
+\begin{enumerate}
+\item \[ M' = 0-\frac{5M}{100} = -\frac{M}{20}. \]
+Thus $M = 20e^{-t/20}$.
+\item $M(20) = \frac{20}{e}$ g.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Start with 10 L pure water. Add 2 L/min at 3 g/L, remove 1 L/min.
+\tcblower
+\begin{enumerate}
+\item $V = 10+t$, $M'+\frac{M}{10+t} = 6$. Thus $\mu = 10+t$.
+\item $((10+t)M)' = 60+6t$. Integrating gives $(10+t)M = 60t+3t^2+C$.
+\item $M(0) = 0$ gives $C = 0$. At 10 min, $M = \frac{900}{20} = 45$ g, concentration $\frac{45}{20} = 2.25$ g/L.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A well-mixed 40 L tank holds 12 g. Outflow is 5 L/min. How much solute leaves per minute?
+\begin{enumerate}[label=(\Alph*)]
+\item 2.4 g
+\item 1.5 g
+\item 60 g
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Outflow concentration usually changes over time.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item A tank holds $50$ L. Brine at $2$ g/L enters at $5$ L/min and the mixture leaves at $5$ L/min.
+\item Salt enters at $10$ g/min.
+\item $M' = 10-5M$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.12.\arabic*}, leftmargin=*]
+\item \level{Warm-up} A 50 L tank contains 10 g and drains at 2 L/min. Initial mass loss rate?
+\item \level{Standard} Initial 30 L, inflow 3 and outflow 5 L/min. Empty time?
+\item \level{Challenge} 100 L initially pure. Equal streams 10 L/min, inlet 2 g/L. Find $M$.
+\end{enumerate}
+\subsection*{Connections}
+Variable volume requires the integrating factor in 4.8.
+
+\section{Motion with resistance}
+\label{sec:4.13}
+Velocity changes under net force. Linear drag subtracts a force proportional to signed velocity.
+
+\begin{think}
+Why does a skydiver stop accelerating even though gravity never switches off?
+\end{think}
+\begin{keyresult}
+For constant $m,b > 0$, constant driving force $F$ and linear drag, $mv' = F-bv$. Shift by terminal $v_* = \frac{F}{b}$ to obtain $v = v_*+(v_0-v_*)e^{-bt/m}$. Position satisfies $s' = v$.
+\end{keyresult}
+\subsection*{When to use it}
+A moving mass experiences velocity-dependent resistance.
+\subsection*{Method}
+\begin{enumerate}
+\item Pick a positive direction.
+\item Write Newton’s second law.
+\item Solve for velocity, then integrate for position.
+\end{enumerate}
+\begin{example}{Foundations}
+$m = 2,b = 4,F = 12,v_0 = 0$. Find velocity.
+\tcblower
+\begin{enumerate}
+\item $v_* = \frac{12}{4} = 3$, $\frac{b}{m} = 2$.
+\item $v(t) = 3+(0-3)e^{-2t} = 3(1-e^{-2t})$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+With $v' = 10-2v$, $v(0) = 0$, find distance by $t = 1$.
+\tcblower
+\begin{enumerate}
+\item $v_* = 5$ gives $v = 5(1-e^{-2t}) \ge 0$.
+\item Integrate 
+\[ 5\left[t+\frac{e^{-2t}}{2}\right]_0^1 = 5\left(1+\frac{e^{-2}}{2}-\frac{1}{2}\right). \]
+\item Distance $=\frac{5(1+e^{-2})}{2}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+In $3v' = 12-4v$, which speed persists at equilibrium?
+\begin{enumerate}[label=(\Alph*)]
+\item 3
+\item 4
+\item 12
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Quadratic drag does not follow this formula.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $2v' = 20-4v$, $v(0) = 0$.
+\item Terminal velocity satisfies $20 = 4v$, so $v_* = 5$.
+\item $v = 5(1-e^{-4t})$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.13.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Terminal speed for $v' = 9-3v$?
+\item \level{Standard} For $v' = -0.5v$, when is speed halved from positive initial speed?
+\item \level{Challenge} Coast from $v_0 = 12$ with $v' = -3v$. Total distance?
+\end{enumerate}
+\subsection*{Connections}
+A position-dependent restoring force leads to a second-order equation.
+
+\section{Second-order linear equations}
+\label{sec:4.14}
+Exponential trial functions keep the same shape under differentiation. This turns the differential equation into a quadratic.
+
+\begin{think}
+Which functions look like themselves after two derivatives?
+\end{think}
+\begin{keyresult}
+For real constants $a \ne 0,b,c$ in $ay''+by'+cy = 0$, solve $ar^2+br+c = 0$. Distinct real roots give $Ae^{r_1t}+Be^{r_2t}$. A double root gives $(A+Bt)e^{rt}$. Roots $\alpha\pm i\beta$ with $\beta > 0$ give $e^{\alpha t}(A\cos\beta t+B\sin\beta t)$.
+\end{keyresult}
+\subsection*{When to use it}
+Only constant multiples of $y'',y',y$ appear and the right side is zero.
+\subsection*{Method}
+\begin{enumerate}
+\item Substitute $e^{rt}$ and cancel it.
+\item Find both roots and select two independent solutions.
+\item Differentiate before applying the two initial conditions.
+\end{enumerate}
+\begin{example}{Foundations}
+$y''-3y'+2y = 0$, $y(0) = 3$, $y'(0) = 4$
+\tcblower
+\begin{enumerate}
+\item $(r-1)(r-2) = 0$ gives $y = Ae^t+Be^{2t}$.
+\item $A+B = 3$ and $A+2B = 4$. Subtract to get $B = 1$, $A = 2$. Thus $y = 2e^t+e^{2t}$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$y''+4y'+13y = 0$, $y(0) = 2$, $y'(0) = -1$
+\tcblower
+\begin{enumerate}
+\item $(r+2)^2 = -9$ gives $r = -2\pm 3i$. Set $y = e^{-2t}(A\cos 3t+B\sin 3t)$.
+\item At zero $A = 2$. Product rule gives $y'(0) = -2A+3B = -1$.
+\item $3B = -1+4 = 3$, so $y = e^{-2t}(2\cos 3t+\sin 3t)$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A characteristic polynomial has a double root $-2$. Which independent pair works?
+\begin{enumerate}[label=(\Alph*)]
+\item $e^{-2t},2e^{-2t}$
+\item $e^{-2t},e^{2t}$
+\item $e^{-2t},te^{-2t}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+For repeated roots a duplicate exponential gives no second degree of freedom.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $y''-6y'+9y = 0$ has $r^2-6r+9 = 0$.
+\item The root is $r = 3$, twice.
+\item $y = Ae^{3t}+Be^{3t}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.14.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Solve $y''-9y = 0$.
+\item \level{Standard} Solve $y''+6y'+9y = 0$, $y(0) = 1,y'(0) = 0$.
+\item \level{Challenge} Solve $y''+4y = 0$, $\displaystyle y\left(\frac{\pi}{4}\right) = 1,y'\left(\frac{\pi}{4}\right) = 4$.
+\end{enumerate}
+\subsection*{Connections}
+The roots determine damping in 4.15.
+
+\section{Springs, damping and forcing}
+\label{sec:4.15}
+A spring pulls toward equilibrium and damping opposes motion. A periodic drive can inject energy each cycle.
+
+\begin{think}
+A child on a swing gets a small push at just the right moment each time. Why does the motion grow so large?
+\end{think}
+\begin{keyresult}
+For displacement from equilibrium with $m,k > 0$, $c \ge 0$, $mx''+cx'+kx = F(t)$. Free motion has two real, repeated or complex roots as $c^2-4mk$ is positive, zero or negative. For continuous forcing add any particular solution to the homogeneous family. Undamped natural frequency is $\sqrt{k/m}$.
+\end{keyresult}
+\subsection*{When to use it}
+A restoring force depends on displacement and inertia on acceleration.
+\subsection*{Method}
+\begin{enumerate}
+\item Write signed forces.
+\item Solve the homogeneous equation.
+\item For sinusoidal forcing try sine and cosine, multiplying by $t$ for simple resonance. Apply data to the total.
+\end{enumerate}
+\begin{example}{Foundations}
+Classify $x''+4x'+4x = 0$ with $x(0) = 1,x'(0) = 0$
+\tcblower
+\begin{enumerate}
+\item $(r+2)^2 = 0$ gives critical damping. $x = (A+Bt)e^{-2t}$.
+\item $A = 1,B-2A = 0$ gives $x = (1+2t)e^{-2t}$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Solve $x''+4x = \cos 2t$ from rest at zero displacement
+\tcblower
+\begin{enumerate}
+\item Homogeneous roots $\pm 2i$ already give $\cos 2t,\sin 2t$. Try $x_p = At\sin 2t$.
+\item $x'_p = A\sin 2t+2At\cos 2t$, $x''_p = 4A\cos 2t-4At\sin 2t$.
+\item Adding $4x_p$ leaves $4A\cos 2t$, so $A = \frac{1}{4}$. Both particular initial values are zero. Thus homogeneous coefficients vanish and $x = \frac{t\sin 2t}{4}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $x''+cx'+9x = 0$ with $c \ge 0$, what gives critical damping?
+\begin{enumerate}[label=(\Alph*)]
+\item $c = 3$
+\item $c = 6$
+\item $c = 9$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Complex roots with $c = 0$ oscillate without decay. Resonance invalidates the ordinary sinusoidal trial.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $x''+9x = \sin 3t$ has homogeneous solutions $\cos 3t$ and $\sin 3t$.
+\item The drive has the natural frequency.
+\item Try $x_p = A\sin 3t+B\cos 3t$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{4.15.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $m = 2,k = 18,c = 0$. Natural frequency?
+\item \level{Standard} Classify $m = 1,c = 5,k = 4$.
+\item \level{Challenge} Solve $x''+4x = \cos t$, $x(0) = x'(0) = 0$.
+\end{enumerate}
+\subsection*{Connections}
+Energy in 3.9 explains why larger amplitudes cost more work.
+
+\section*{Which method fits?}
+\markright{Which method fits?}
+\addcontentsline{toc}{section}{Which method fits?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{p{.42\textwidth}p{.4\textwidth}l}
+\toprule
+\textbf{Problem cue} & \textbf{First move} & \textbf{Topic} \\
+\midrule\endhead
+Derivative data & Initial value problem & \hyperref[sec:4.2]{4.2} \\
+Word model & Balance law & \hyperref[sec:4.3]{4.3} \\
+Slope sketch & Direction field & \hyperref[sec:4.4]{4.4} \\
+Numerical steps & Euler & \hyperref[sec:4.5]{4.5} \\
+Product of time and state & Separate & \hyperref[sec:4.6]{4.6} \\
+Autonomous & Phase line & \hyperref[sec:4.7]{4.7} \\
+First-order linear & Integrating factor & \hyperref[sec:4.8]{4.8} \\
+Constant fractional rate & Exponential & \hyperref[sec:4.9]{4.9} \\
+Capacity & Logistic & \hyperref[sec:4.10]{4.10} \\
+Constant ambient & Cooling & \hyperref[sec:4.11]{4.11} \\
+Perfect mixing & Mass balance & \hyperref[sec:4.12]{4.12} \\
+Linear resistance & Terminal velocity & \hyperref[sec:4.13]{4.13} \\
+Second-order homogeneous & Characteristic roots & \hyperref[sec:4.14]{4.14} \\
+Spring or forcing & Add a particular solution & \hyperref[sec:4.15]{4.15} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Hints}
+\markright{Hints}
+\addcontentsline{toc}{section}{Hints}
+\subsection*{4.1\quad Differential equation fundamentals}
+\begin{enumerate}[label=\textbf{4.1.\arabic*}, leftmargin=*]
+\item Highest derivative?
+\item Inspect the power.
+\item Differentiate a reciprocal.
+\end{enumerate}
+\subsection*{4.2\quad Initial value problems}
+\begin{enumerate}[label=\textbf{4.2.\arabic*}, leftmargin=*]
+\item Integrate once.
+\item Integrate twice.
+\item Keep the correct side of zero.
+\end{enumerate}
+\subsection*{4.3\quad Building a model}
+\begin{enumerate}[label=\textbf{4.3.\arabic*}, leftmargin=*]
+\item Loss is negative.
+\item Rate is proportional.
+\item At equilibrium set derivative zero.
+\end{enumerate}
+\subsection*{4.4\quad Slope fields}
+\begin{enumerate}[label=\textbf{4.4.\arabic*}, leftmargin=*]
+\item Substitute coordinates.
+\item Factor.
+\item Differentiate again.
+\end{enumerate}
+\subsection*{4.5\quad Euler’s method}
+\begin{enumerate}[label=\textbf{4.5.\arabic*}, leftmargin=*]
+\item Use the old value.
+\item First slope zero.
+\item Bound the multiplier magnitude.
+\end{enumerate}
+\subsection*{4.6\quad Separable equations}
+\begin{enumerate}[label=\textbf{4.6.\arabic*}, leftmargin=*]
+\item Separate.
+\item Use the initial sign.
+\item Check zero first.
+\end{enumerate}
+\subsection*{4.7\quad Equilibrium and stability}
+\begin{enumerate}[label=\textbf{4.7.\arabic*}, leftmargin=*]
+\item Differentiate.
+\item Use signs.
+\item Find the nearest upper root.
+\end{enumerate}
+\subsection*{4.8\quad First-order linear equations}
+\begin{enumerate}[label=\textbf{4.8.\arabic*}, leftmargin=*]
+\item Read off $P$.
+\item Multiply by $e^t$.
+\item Use $\mu = \frac{1}{t}$.
+\end{enumerate}
+\subsection*{4.9\quad Growth and decay}
+\begin{enumerate}[label=\textbf{4.9.\arabic*}, leftmargin=*]
+\item Count halves.
+\item Take a logarithm.
+\item Use a ratio.
+\end{enumerate}
+\subsection*{4.10\quad Logistic growth}
+\begin{enumerate}[label=\textbf{4.10.\arabic*}, leftmargin=*]
+\item Zero each factor.
+\item Use $\frac{K}{2}$.
+\item Initial coefficient $3$.
+\end{enumerate}
+\subsection*{4.11\quad Newton’s law of cooling}
+\begin{enumerate}[label=\textbf{4.11.\arabic*}, leftmargin=*]
+\item Use the gap.
+\item Initial gap is negative.
+\item Successive gaps have equal ratios.
+\end{enumerate}
+\subsection*{4.12\quad Mixing tanks}
+\begin{enumerate}[label=\textbf{4.12.\arabic*}, leftmargin=*]
+\item Compute concentration.
+\item Track volume.
+\item Balance gives $M'+0.1M = 20$.
+\end{enumerate}
+\subsection*{4.13\quad Motion with resistance}
+\begin{enumerate}[label=\textbf{4.13.\arabic*}, leftmargin=*]
+\item Set acceleration zero.
+\item Use decay.
+\item Use an improper integral.
+\end{enumerate}
+\subsection*{4.14\quad Second-order linear equations}
+\begin{enumerate}[label=\textbf{4.14.\arabic*}, leftmargin=*]
+\item Factor.
+\item Double root.
+\item Use sine and cosine.
+\end{enumerate}
+\subsection*{4.15\quad Springs, damping and forcing}
+\begin{enumerate}[label=\textbf{4.15.\arabic*}, leftmargin=*]
+\item Use the mass ratio.
+\item Compute discriminant.
+\item Try $A\cos t$.
+\end{enumerate}
+
+\section*{Solutions}
+\markright{Solutions}
+\addcontentsline{toc}{section}{Solutions}
+\subsection*{4.1\quad Differential equation fundamentals}
+\begin{enumerate}[label=\textbf{4.1.\arabic*}, leftmargin=*]
+\item $y''$ gives order two. Both terms are linear.
+\item First derivative gives order one. $y^2$ is nonlinear.
+\item $y' = (1-t)^{-2} = y^2$ on intervals avoiding $1$.
+\end{enumerate}
+\subsection*{4.2\quad Initial value problems}
+\begin{enumerate}[label=\textbf{4.2.\arabic*}, leftmargin=*]
+\item $1 = 6+C$ gives $y = 3t-5$.
+\item $y' = 2t-1$ then $y = t^2-t+4$.
+\item $y = \ln\lvert t\rvert+C$, so $C = 3$ and $t < 0$.
+\end{enumerate}
+\subsection*{4.3\quad Building a model}
+\begin{enumerate}[label=\textbf{4.3.\arabic*}, leftmargin=*]
+\item $Q' = -4$, $Q(0) = 50$, giving $Q = 50-4t$ until $t = 12.5$.
+\item $P' = 0.03P$, $P(0) = 200$. Check $200e^{0.03t}$ by differentiation.
+\item $0 = I-0.1(70)$ gives $I = 7$ units/h.
+\end{enumerate}
+\subsection*{4.4\quad Slope fields}
+\begin{enumerate}[label=\textbf{4.4.\arabic*}, leftmargin=*]
+\item $2(-3) = -6$.
+\item $(y-2)(y+2) = 0$ gives equilibrium rows $y = \pm 2$.
+\item $y' = 0$ there. $y'' = y'-2t = -2$ so a local maximum.
+\end{enumerate}
+\subsection*{4.5\quad Euler’s method}
+\begin{enumerate}[label=\textbf{4.5.\arabic*}, leftmargin=*]
+\item $2+0.2(2) = 2.4$.
+\item $y_1 = 0$, $y_2 = 0+0.5(0.5-0) = 0.25$.
+\item $\lvert 1-3h\rvert < 1$ yields $-1 < 1-3h < 1$, hence $0 < h < \frac{2}{3}$.
+\end{enumerate}
+\subsection*{4.6\quad Separable equations}
+\begin{enumerate}[label=\textbf{4.6.\arabic*}, leftmargin=*]
+\item $\ln\lvert y\rvert = 3t+C$ gives $y = 2e^{3t}$.
+\item $\frac{y^2}{2} = \frac{t^2}{2}+C$ gives $y^2 = t^2+4$, hence $y = -\sqrt{t^2+4}$.
+\item $y = 0$ works. Otherwise $-\frac{1}{y} = t+C$ yields $y = \frac{1}{B-t}$ away from $t = B$.
+\end{enumerate}
+\subsection*{4.7\quad Equilibrium and stability}
+\begin{enumerate}[label=\textbf{4.7.\arabic*}, leftmargin=*]
+\item $f' = -1 < 0$ gives attraction.
+\item Negative left and positive right both point away. Unstable.
+\item $f > 0$ on $(-1,1)$ and uniqueness prevents crossing $1$. The increasing bounded solution tends to the only possible upper equilibrium $1$.
+\end{enumerate}
+\subsection*{4.8\quad First-order linear equations}
+\begin{enumerate}[label=\textbf{4.8.\arabic*}, leftmargin=*]
+\item $\int P\,dt = -3t$ gives $e^{-3t}$.
+\item $(e^ty)' = e^{2t}$ gives $y = \frac{e^t}{2}+Ce^{-t}$.
+\item $\left(\frac{y}{t}\right)' = t$, so $y = \frac{t^3}{2}+Ct$. At $1$, $C = \frac{1}{2}$.
+\end{enumerate}
+\subsection*{4.9\quad Growth and decay}
+\begin{enumerate}[label=\textbf{4.9.\arabic*}, leftmargin=*]
+\item $\frac{15}{5} = 3$ gives $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$.
+\item $3 = e^{0.2t}$ gives $t = 5\ln 3$ years.
+\item $k = \frac{\ln 2}{4}$, so $t = \frac{\ln(100/80)}{k} = \frac{4\ln(5/4)}{\ln 2}$ h.
+\end{enumerate}
+\subsection*{4.10\quad Logistic growth}
+\begin{enumerate}[label=\textbf{4.10.\arabic*}, leftmargin=*]
+\item $P = 0$ or $1-\frac{P}{80} = 0$, giving $80$.
+\item $0.5(60)\left(\frac{1}{2}\right) = 15$.
+\item $\frac{3}{4} = \frac{1}{1+3e^{-rt}}$ gives $3e^{-rt} = \frac{1}{3}$, hence $t = \frac{\ln 9}{r}$.
+\end{enumerate}
+\subsection*{4.11\quad Newton’s law of cooling}
+\begin{enumerate}[label=\textbf{4.11.\arabic*}, leftmargin=*]
+\item $-0.2(45-25) = -4$ degrees per unit time.
+\item $25+\frac{5-25}{4} = 20$ degrees.
+\item $(50-A)^2 = (80-A)(35-A)$ gives $2500-100A = 2800-115A$, so $A = 20$.
+\end{enumerate}
+\subsection*{4.12\quad Mixing tanks}
+\begin{enumerate}[label=\textbf{4.12.\arabic*}, leftmargin=*]
+\item $2\left(\frac{10}{50}\right) = 0.4$ g/min leaves.
+\item $V = 30-2t = 0$ at $15$ min. Stop the mixing equation there.
+\item Equilibrium $200$ g. Difference decays as $Ce^{-0.1t}$ with $C = -200$, so $M = 200(1-e^{-0.1t})$ g.
+\end{enumerate}
+\subsection*{4.13\quad Motion with resistance}
+\begin{enumerate}[label=\textbf{4.13.\arabic*}, leftmargin=*]
+\item $9 = 3v$ gives $3$.
+\item $e^{-0.5t} = \frac{1}{2}$ gives $t = 2\ln 2$.
+\item $v = 12e^{-3t}$ gives 
+\[ \lim_{R\to\infty} [-4e^{-3t}]_0^R = 4. \]
+\end{enumerate}
+\subsection*{4.14\quad Second-order linear equations}
+\begin{enumerate}[label=\textbf{4.14.\arabic*}, leftmargin=*]
+\item $(r-3)(r+3) = 0$ gives $Ae^{3t}+Be^{-3t}$.
+\item $(r+3)^2 = 0$ gives $(A+Bt)e^{-3t}$. $A = 1,B-3A = 0$, hence $(1+3t)e^{-3t}$.
+\item $r = \pm 2i$ gives $A\cos 2t+B\sin 2t$. At $\frac{\pi}{4}$, $B = 1,-2A = 4$. Thus $-2\cos 2t+\sin 2t$.
+\end{enumerate}
+\subsection*{4.15\quad Springs, damping and forcing}
+\begin{enumerate}[label=\textbf{4.15.\arabic*}, leftmargin=*]
+\item $\sqrt{18/2} = 3$ rad/s.
+\item $25-16 = 9 > 0$. Roots $\frac{-5\pm 3}{2} = -1,-4$ give overdamping.
+\item $(-1+4)A = 1$ gives $A = \frac{1}{3}$. Add $B\cos 2t+D\sin 2t$. $B = -\frac{1}{3},2D = 0$, so $x = \frac{\cos t-\cos 2t}{3}$.
+\end{enumerate}
+
+\section*{Answers to checks and slips}
+\markright{Answers to checks and slips}
+\addcontentsline{toc}{section}{Answers to checks and slips}
+\subsection*{Opening puzzle}
+The gap falls from $10$ to $8$ in one hour, so $k = \ln\frac{5}{4}$. Solve $17e^{-kt} = 10$ to get $t = \frac{\ln 1.7}{\ln 1.25}\approx2.38$ hours before midnight, about 9:37 p.m.
+\subsection*{4.1\quad Differential equation fundamentals}
+\textbf{Think first.} A function, valid on an interval. Here every $y = Ce^t$ works, so there is a whole family.
+
+\textbf{Quick check.} (A). The highest derivative is the first derivative. Its fourth power makes the equation nonlinear.
+
+\textbf{Spot the slip.} Line 2. Each derivative brings down a factor of $2$, so $y'' = 4e^{2t}$. The difference is zero and $y$ is a solution.
+
+\subsection*{4.2\quad Initial value problems}
+\textbf{Think first.} Two, usually position and velocity at the same time. Each integration introduces one constant.
+
+\textbf{Quick check.} (C). The denominator vanishes at two. Choose the connected side containing zero.
+
+\textbf{Spot the slip.} Line 3. A solution lives on one interval containing $t = 0$. It ends at the pole, so the interval is $(-\infty,1)$.
+
+\subsection*{4.3\quad Building a model}
+\textbf{Think first.} The level approaches a balance where leak equals inflow. You can find it by setting $Q' = 0$ without solving anything.
+
+\textbf{Quick check.} (B). Net change is inflow minus outflow, $7-9 = -2$ L/min.
+
+\textbf{Spot the slip.} Line 3. The loss is proportional to what is there, so it is $0.3Q$. The model is $Q' = 6-0.3Q$, with equilibrium $20$ kg.
+
+\subsection*{4.4\quad Slope fields}
+\textbf{Think first.} They rise above $y = 2$, fall below it, and stay flat on it. Solutions move away from $2$.
+
+\textbf{Quick check.} (A). Substitution gives $1-3 = -2$. The tangent points downward as time increases.
+
+\textbf{Spot the slip.} Line 2. Along $y = -t$ the derivative is $-1$, but the field asks for $0$. The line marks zero slope and is not a solution.
+
+\subsection*{4.5\quad Euler’s method}
+\textbf{Think first.} Take shorter steps. Halving the step in Euler’s method roughly halves the final error, at twice the work.
+
+\textbf{Quick check.} (C). The old slope is $0+2 = 2$. Add $0.25(2) = 0.5$ to the old height two.
+
+\textbf{Spot the slip.} Line 3. The time has moved to $0.5$. The slope is $2(0.5)+1.5 = 2.5$, so $y_2 = 1.5+0.5(2.5) = 2.75$.
+
+\subsection*{4.6\quad Separable equations}
+\textbf{Think first.} Separation divides by $y$, which assumes $y\ne0$. Always list the constant solutions before dividing.
+
+\textbf{Quick check.} (B). Division excludes zero. Substituting the constant zero function makes both sides zero.
+
+\textbf{Spot the slip.} Line 2. $e^{t+C} = e^te^C$, a product. So $y = Ae^t$ with $A = 5$.
+
+\subsection*{4.7\quad Equilibrium and stability}
+\textbf{Think first.} A small push tells them apart. The bowl returns the ball (stable). The hill sends it away (unstable).
+
+\textbf{Quick check.} (A). The negative derivative makes the rate positive just below two and negative just above it.
+
+\textbf{Spot the slip.} Line 3. A positive derivative means nearby solutions move away. $y = 2$ is unstable, while $f'(-2) = -4$ makes $-2$ stable.
+
+\subsection*{4.8\quad First-order linear equations}
+\textbf{Think first.} $(ty)'$. An integrating factor creates this pattern on purpose when it is not already there.
+
+\textbf{Quick check.} (C). Divide by two first. Then $P = 3$, so $\mu = e^{\int 3dt} = e^{3t}$.
+
+\textbf{Spot the slip.} Line 2. Divide by $t$ first. Then $P = \frac{3}{t}$ and $\mu = t^3$, giving $(t^3y)' = t^4$.
+
+\subsection*{4.9\quad Growth and decay}
+\textbf{Think first.} At 11 a.m. The last doubling adds as much as all the earlier ones combined.
+
+\textbf{Quick check.} (B). $e^{5k} = 2$ gives $5k = \ln 2$.
+
+\textbf{Spot the slip.} Line 3. Decay is not linear. $k = \frac{\ln 0.8}{5}$, so the half-life is $\frac{5\ln 2}{\ln 1.25}\approx15.5$ days.
+
+\subsection*{4.10\quad Logistic growth}
+\textbf{Think first.} At about $500$ people. Early on few can tell it, and later few are left to hear it.
+
+\textbf{Quick check.} (A). The rate is a downward parabola with zeros zero and 600. Its vertex lies halfway between them.
+
+\textbf{Spot the slip.} Line 3. $A = \frac{K}{P_0}-1 = 3$. Check $t = 0$: $\frac{400}{1+3} = 100$.
+
+\subsection*{4.11\quad Newton’s law of cooling}
+\textbf{Think first.} Now. Adding milk early lowers the gap to room temperature, so the cup loses heat more slowly while you wait.
+
+\textbf{Quick check.} (C). Half of $80-20 = 60$ is 30. Add back the room temperature to obtain $50\,^\circ\mathrm{C}$.
+
+\textbf{Spot the slip.} Line 2. Use gaps, not raw temperatures: $\frac{70-20}{90-20} = \frac{5}{7}$. After $10$ min it is $20+70\left(\frac{5}{7}\right)^2\approx55.7$ degrees.
+
+\subsection*{4.12\quad Mixing tanks}
+\textbf{Think first.} No. Each minute removes the same fraction of what is left, so it decays without reaching zero.
+
+\textbf{Quick check.} (B). The concentration is $\frac{12}{40} = 0.3$ g/L. Multiply by the flow of 5 L/min.
+
+\textbf{Spot the slip.} Line 3. Outflow carries concentration $\frac{M}{50}$, not $M$. So 
+\[ M' = 10-5\cdot\frac{M}{50} = 10-\frac{M}{10}. \]
+
+\subsection*{4.13\quad Motion with resistance}
+\textbf{Think first.} Drag grows with speed until it balances gravity. The net force is zero at terminal velocity.
+
+\textbf{Quick check.} (A). Set $v' = 0$ to get $4v = 12$. Divide by four.
+
+\textbf{Spot the slip.} Line 3. The rate is $\frac{b}{m} = \frac{4}{2} = 2$. The solution is $v = 5(1-e^{-2t})$.
+
+\subsection*{4.14\quad Second-order linear equations}
+\textbf{Think first.} Exponentials, and sines and cosines up to sign. That is why every constant-coefficient equation is solved with them.
+
+\textbf{Quick check.} (C). For a repeated root multiply the first solution by $t$ to obtain a linearly independent second solution.
+
+\textbf{Spot the slip.} Line 3. Those two terms are the same function. The second solution needs a factor of $t$: $y = (A+Bt)e^{3t}$.
+
+\subsection*{4.15\quad Springs, damping and forcing}
+\textbf{Think first.} The pushes match the natural frequency, so each one adds energy. The equation shows it as a term with amplitude proportional to $t$.
+
+\textbf{Quick check.} (B). The discriminant must vanish. Solve $c^2-36 = 0$ and take the nonnegative root.
+
+\textbf{Spot the slip.} Line 3. That trial solves the homogeneous equation, so it produces $0$ on the left. Multiply it by $t$.
+

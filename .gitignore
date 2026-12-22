@@ -2,3 +2,5 @@ node_modules/
 src/complete.html
 *.png
 .DS_Store
+latex/*
+!latex/*.tex
