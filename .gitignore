@@ -4,3 +4,5 @@ src/complete.html
 .DS_Store
 latex/*
 !latex/*.tex
+.wrangler/
+.dev.vars*

@@ -2,7 +2,7 @@
 const studioKey='mat187-studio-v1',studioTabs={daily:'Daily five',drill:'Endless drills',sprint:'Method sprint',mock:'Mock test'};
 let studioTab='daily',studioArg='',studioData={};
 try{studioData=JSON.parse(localStorage.getItem(studioKey))||{}}catch{}
-function saveStudio(){try{localStorage.setItem(studioKey,JSON.stringify(studioData))}catch{}}
+function saveStudio(){try{localStorage.setItem(studioKey,JSON.stringify(studioData));syncSoon()}catch{}}
 function openStudio(tab='daily',arg=''){studioTab=tab;studioArg=arg||'';show('studio')}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=drillInt(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const dayOf=(shift=0)=>{let d=new Date();d.setDate(d.getDate()+shift);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};

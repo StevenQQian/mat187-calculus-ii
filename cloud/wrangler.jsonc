@@ -1,0 +1,19 @@
+{
+  "name": "mat187-login",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-01",
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE": "https://stevenqqian.github.io/mat187-calculus-ii/",
+    "DISCORD_CLIENT_ID": "PASTE_DISCORD_CLIENT_ID"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "PASTE_DATABASE_NAME",
+      "database_id": "PASTE_DATABASE_ID",
+      // A separate history table, so an existing database keeps its own migrations.
+      "migrations_table": "mat187_migrations"
+    }
+  ]
+}

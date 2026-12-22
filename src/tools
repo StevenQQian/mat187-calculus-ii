@@ -102,14 +102,14 @@ function enhance(s,t,m,u){
 let saved=new Set(),notes={},fontSize=18,legacy=false;
 const noteKey='mat187-notebook';
 try{const x=JSON.parse(localStorage.getItem(noteKey));if(x){saved=new Set(x.saved);notes=x.notes; fontSize=x.fontSize;reduce=x.reduce||reduce}}catch{}
-function keep(){try{localStorage.setItem(noteKey,JSON.stringify({saved:[...saved],notes,fontSize,reduce}));return true}catch{return false}}
+function keep(){try{localStorage.setItem(noteKey,JSON.stringify({saved:[...saved],notes,fontSize,reduce}));syncSoon();return true}catch{return false}}
 function prefs(){document.documentElement.style.setProperty('--font',fontSize+'px');document.body.classList.toggle('quiet',reduce)}
 function pageName(id){let [s,t,m]=id.split('.');return !+s?general[id]:(t==='start'?'Unit '+s+' · Overview':t==='sheet'?'Unit '+s+' · Formula sheet':t==='guide'?'Unit '+s+' · Method guide':s+'.'+t+'　'+toc[s-1].items[t-1]+(m?' · Practice':''))}
 const directory=Object.keys(content).filter(k=>!k.endsWith('.p')).map(id=>[id,pageName(id)]);
 let lookup={};
 function openPanel(view){
  const dialog=$('#panel'),box=$('#body');box.replaceChildren();
- $('#modalTitle').textContent={find:'Search the course',journal:'My notebook',reader:'Reading preferences'}[view];
+ $('#modalTitle').textContent={find:'Search the course',journal:'My notebook',reader:'Reading preferences',account:'Your account'}[view];
  function links(items,container){
   container.replaceChildren();items.forEach(([d,title])=>{let a=node('button','linkresult','');a.dataset.go=d;a.textContent=title;a.insertAdjacentHTML('beforeend',icon('arrow-up-right'));container.append(a)})
  }
@@ -127,6 +127,8 @@ function openPanel(view){
   box.firstChild.textContent=pageName(current);let field=$('textarea');field.value=notes[current]||'';
   const refresh=()=>{let ids=[...new Set([...saved,...Object.keys(notes)])].filter(id=>Object.hasOwn(content,id));links(ids.map(id=>[id,(saved.has(id)?'★  ':'')+pageName(id)]),$('#matches'));if(!ids.length)$('#matches').textContent='Bookmark a page or write a note to keep it here.'};
   refresh();field.oninput=()=>{if(field.value.trim())notes[current]=field.value;else delete notes[current];$('.status').textContent=keep()?'Saved locally':'Storage unavailable. Keep a copy of your notes.';refresh();$('#journal').classList.toggle('hasnotes',!!notes[current])}
+ }else if(view==='account'){
+  box.innerHTML='<div class="account"></div>';accountPanel(box.firstChild)
  }else{
   box.innerHTML='<div class="row"><span>Lesson text size</span><div class="sizes"></div></div><label class="mark"><input type="checkbox"> Reduce motion</label><button data-print>'+icon('printer')+' Print current page</button>';
   [16,18,20,22].forEach(n=>{let b=node('button','',n+'');b.setAttribute('aria-pressed',n===fontSize);b.onclick=()=>{fontSize=n;prefs();keep();all('.sizes button').forEach(c=>c.setAttribute('aria-pressed',c===b))};$('.sizes').append(b)});

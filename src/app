@@ -11,7 +11,7 @@ function update(){
  const n=Number(current.split('.')[0]),u=toc[n-1];let total=0;
  all('nav em').forEach((em,j)=>{let a=[0,1,2].filter(z=>done.has(u.offset+3*j+z)).length;total+=a;em.textContent=a===3?'✓':a?a+'/3':''});
  $('progress').value=done.size;$('#score').innerHTML='<span>Course progress</span><strong>'+done.size+' / '+(count+20)+'</strong>';
- try{localStorage.setItem(key,JSON.stringify({current,done:[...done],last}))}catch{$('#score').textContent+=' · session only'}
+ if(!mirroring)try{localStorage.setItem(key,JSON.stringify({current,done:[...done],last}));syncSoon()}catch{$('#score').textContent+=' · session only'}
 }
 function show(id){
  if(!Object.hasOwn(content,id))id='index';
@@ -59,4 +59,4 @@ $('#veil').onclick=$('#shut').onclick=()=>document.body.classList.remove('opened
 window.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('opened');if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPanel('find')}});
 function readLine(){let height=document.documentElement.scrollHeight-innerHeight;$('#line').style.width=(height>0?Math.min(100,100*window.scrollY/height):0)+'%'}
 window.addEventListener('scroll',readLine,{passive:true});
-prefs();show(current);
+prefs();show(current);startSync();
