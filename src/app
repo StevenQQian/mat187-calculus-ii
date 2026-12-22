@@ -6,7 +6,7 @@ if(stored&&Object.hasOwn(content,stored.current)){current=stored.current;done=ne
 else if(old){current='1.'+(old.page===11?'sheet':old.page===10?'guide':(old.page+1)+(old.mode?'.p':''));done=new Set(old.done)}
 }catch{}
 
-$('#units').innerHTML='<option value="progress">Practice insights</option><option value="index">Course overview</option>'+toc.map((t,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+t.title+'</option>').join('')+'<option value="explore">Interactive examples</option><option value="formulas">Full formula sheets</option><option value="review">Mixed review · 20</option><option value="plans">Study plans</option>';
+$('#units').innerHTML='<option value="studio">Practice studio</option><option value="progress">Practice insights</option><option value="index">Course overview</option>'+toc.map((t,i)=>'<option value="'+(i+1)+'">'+(i+1)+' · '+t.title+'</option>').join('')+'<option value="explore">Interactive examples</option><option value="formulas">Full formula sheets</option><option value="review">Mixed review · 20</option><option value="plans">Study plans</option>';
 function update(){
  const n=Number(current.split('.')[0]),u=toc[n-1];let total=0;
  all('nav em').forEach((em,j)=>{let a=[0,1,2].filter(z=>done.has(u.offset+3*j+z)).length;total+=a;em.textContent=a===3?'✓':a?a+'/3':''});
@@ -23,9 +23,9 @@ function show(id){
  $('#units').value=s;
  $('#unitlabel').textContent=u?'Unit '+s+' of 9':'MAT187';
  $('.unitname').textContent=u?u.title:general[id];$('#menu summary').textContent=u?'Unit '+s+' · '+u.items.length+' topics':'Course resources';
- let glyph={progress:'chart-no-axes-combined',index:'library',explore:'chart-spline',formulas:'sigma',review:'clipboard-list',plans:'calendar-days',[s+'.guide']:'route',[s+'.sheet']:'file-text'};
+ let glyph={studio:'wand-sparkles',[s+'.start']:'layers',progress:'chart-no-axes-combined',index:'library',explore:'chart-spline',formulas:'sigma',review:'clipboard-list',plans:'calendar-days',[s+'.guide']:'route',[s+'.sheet']:'file-text'};
  let navbutton=(dest,text)=>'<button data-go="'+dest+'" aria-current="'+(base===dest||current===dest)+'">'+(glyph[dest]?icon(glyph[dest]):'')+text+'</button>';
- $('nav').innerHTML=(u?u.items.map((name,i)=>navbutton(s+'.'+(i+1),'<small>'+s+'.'+(i+1)+'</small>'+name+'<em></em>')).join('')+'<hr>'+navbutton(s+'.guide','Method selector')+navbutton(s+'.sheet','Unit cheat sheet')+'<hr>':'')+Object.entries(general).filter(([dest])=>dest!=="progress").map(([a,b])=>navbutton(a,b)).join('')+'<button id="old">'+icon('external-link')+'Original preview</button>';
+ $('nav').innerHTML=(u?navbutton(s+'.start','Unit overview')+u.items.map((name,i)=>navbutton(s+'.'+(i+1),'<small>'+s+'.'+(i+1)+'</small>'+name+'<em></em>')).join('')+'<hr>'+navbutton(s+'.guide','Method selector')+navbutton(s+'.sheet','Unit cheat sheet')+'<hr>':'')+Object.entries(general).filter(([dest])=>dest!=="progress").map(([a,b])=>navbutton(a,b)).join('')+'<button id="old">'+icon('external-link')+'Original preview</button>';
  $('#tabs').hidden=!u||!Number(t);$('#learn').classList.toggle('active',!m);$('#practice').classList.toggle('active',!!m);
  $('#learn').onclick=()=>show(base);$('#practice').onclick=()=>show(base+'.p');
  $('article').innerHTML=content[id];
@@ -33,16 +33,17 @@ function show(id){
  if($('#time')){$('#time').oninput=draw;draw()}
  if($('#live'))mountLab($('#live'));
  if($('[data-rule]'))choose($('[data-rule]'));
- update();window.scrollTo(0,0);enhance(s,t,m,u);setupPractice();readLine();
+ update();window.scrollTo(0,0);enhance(s,t,m,u);setupPractice();if(id==='studio')studio();typeset();readLine();
 }
 function choose(b){all('[data-rule]').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.closest('tr').nextElementSibling.hidden=x!==b})}
-$('#units').onchange=e=>{let s=e.target.value;show(+s?last[s]||s+'.1':s)};
+$('#units').onchange=e=>{let s=e.target.value;show(+s?last[s]||s+'.start':s)};
 document.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-go')){let d=b.dataset.go;if(Object.hasOwn(content,d))show(d);else document.getElementById(d)?.scrollIntoView({block:'start'});}
+ else if(b.hasAttribute('data-studio')){const [tab,arg]=b.dataset.studio.split(':');openStudio(tab,arg)}
  else if(b.hasAttribute('data-rule')){choose(b);b.scrollIntoView({block:'nearest'})}
  else if(b.hasAttribute('data-print')){if($('#panel').open)$('#panel').close();window.print()}
- else if(b.id==='old'){let f=$('iframe');if(!f.hasAttribute('srcdoc'))f.srcdoc=f.dataset.src;$('#guide').hidden=true;$('#preview').hidden=false;window.scrollTo(0,0)}
+ else if(b.id==='old'){let f=$('iframe');if(!f.hasAttribute('srcdoc'))f.srcdoc=f.dataset.src.replace('<style>',()=>'<style>'+$('#katexcss').textContent+'</style><style>');$('#guide').hidden=true;$('#preview').hidden=false;window.scrollTo(0,0)}
  else if(b.id==='back'){$('#guide').hidden=false;$('#preview').hidden=true}
 });
 

@@ -1,0 +1,679 @@
+\chapter{Improper integrals}
+\label{ch:2}
+
+\begin{lead}
+Rotate $y = \frac{1}{x}$, $x\ge1$, about the horizontal axis. The horn you get holds a finite volume of paint, yet its surface is infinite. This unit gives you the tools to prove both claims.
+\end{lead}
+\begin{puzzle}
+Gabriel’s horn: show that the volume $\displaystyle \pi\int_1^{\infty}\frac{dx}{x^2}$ is finite and that the surface integral $\displaystyle 2\pi\int_1^{\infty}\frac{1}{x}\sqrt{1+\frac{1}{x^4}}\,dx$ is not.
+
+\hfill\emph{Answer at the end of the unit.}
+\end{puzzle}
+\begin{goals}
+\begin{itemize}
+\item Replace infinity by a cutoff and take a limit
+\item Find singularities hiding between the bounds
+\item Compare with a power without integrating
+\item Treat every bad endpoint separately
+\end{itemize}
+
+\end{goals}
+
+\section{Infinite intervals}
+\label{sec:2.1}
+A finite cutoff replaces an unreachable endpoint. The accumulated area must settle as the cutoff moves away.
+
+\begin{think}
+A region stretches forever to the right. Can its area still be finite?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,xlabel=$x$,xmin=0.6,xmax=8,ymin=0,ymax=1.1]
+\addplot[draw=none,fill=tea!20,domain=1:4] {1/x^2} \closedcycle;
+\addplot[rust,domain=1:8] {1/x^2};
+\draw[dashed,rust] (axis cs:4,0) -- (axis cs:4,0.55) node[above,font=\small] {$R$};
+\end{axis}
+\end{tikzpicture}
+\figcaption{The shaded area under $\frac{1}{x^2}$ from $1$ to $R$ is $1-\frac{1}{R}$. It approaches $1$.}
+\end{center}
+\begin{keyresult}
+For continuous $f$ on $[a,\infty)$, $\int_a^{\infty} f = \lim_{R\to\infty} \int_a^R f$ if finite. At $-\infty$ use a lower cutoff tending left. On the whole line split at any finite regular point and require both limits.
+\end{keyresult}
+\subsection*{When to use it}
+One or both bounds are infinite.
+\subsection*{Method}
+\begin{enumerate}
+\item Choose a finite split if necessary.
+\item Evaluate with a variable endpoint.
+\item Take each limit separately.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int_1^{\infty} x^{-2}\,dx$
+\tcblower
+\begin{enumerate}
+\item Cut at $R > 1$. A primitive is $-\frac{1}{x}$.
+\item \[ \left[-\frac{1}{x}\right]_1^R = 1-\frac{1}{R} \to 1. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int_{-\infty}^{\infty} \frac{dx}{1+x^2}$
+\tcblower
+\begin{enumerate}
+\item Split at zero. The primitive is $\arctan x$.
+\item Left: 
+\[ 0-\arctan(-R) \to \frac{\pi}{2}. \]
+Right: $\arctan R-0 \to \frac{\pi}{2}$.
+\item Both exist independently. Add to obtain $\pi$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+What defines the ordinary integral over the whole real line?
+\begin{enumerate}[label=(\Alph*)]
+\item One symmetric cutoff limit
+\item Two independent finite one-sided limits
+\item A zero limit of the integrand
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Infinity is never a number to substitute.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \int_{-\infty}^{\infty}\frac{x}{1+x^2}\,dx$ has an odd integrand.
+\item Therefore $\displaystyle \int_{-R}^{R}\frac{x}{1+x^2}\,dx = 0$ for every $R$.
+\item Letting $R\to\infty$, the improper integral converges to $0$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{2.1.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int_0^{\infty} e^{-x}\,dx$
+\item \level{Standard} $\displaystyle \int_{-\infty}^0 e^{2x}\,dx$
+\item \level{Challenge} $\displaystyle \int_{-\infty}^{\infty} e^{-\lvert x\rvert}\,dx$
+\end{enumerate}
+\subsection*{Connections}
+Unit 1 supplies primitives. Unit 7 uses the same tail idea.
+
+\section{Infinite discontinuities}
+\label{sec:2.2}
+An unbounded height can still give finite area if the horizontal widths shrink fast enough.
+
+\begin{think}
+$\displaystyle \frac{1}{\sqrt{x}}$ is unbounded near $0$. Guess whether the area under it on $(0,1]$ is finite.
+\end{think}
+\begin{keyresult}
+For continuous $f$ on $(a,b]$, use $\lim_{t\downarrow a} \int_t^b f$. At a singular right endpoint approach from below. Split at each interior singularity and require finite one-sided limits.
+\end{keyresult}
+\subsection*{When to use it}
+Denominator zeros, logarithms or inverse powers appear at or between bounds.
+\subsection*{Method}
+\begin{enumerate}
+\item Locate singularities.
+\item Give each side a cutoff inside its interval.
+\item Take limits before adding.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int_0^4 \frac{dx}{\sqrt{x}}$
+\tcblower
+\begin{enumerate}
+\item Start at $\epsilon > 0$. Integrate $x^{-1/2}$ to $2\sqrt{x}$.
+\item $[2\sqrt{x}]_{\epsilon}^4 = 4-2\sqrt{\epsilon} \to 4$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int_0^3 \frac{dx}{\sqrt{\lvert x-1\rvert}}$
+\tcblower
+\begin{enumerate}
+\item For $x < 1$, substitute $u = 1-x$. The left integral becomes $\int_0^1 u^{-1/2}\,du$ as a limit.
+\item It equals 
+\[ \lim_{\epsilon\downarrow 0} 2(1-\sqrt{\epsilon}) = 2. \]
+\item Right of $1$, $u = x-1$ gives 
+\[ \lim_{\delta\downarrow 0} 2(\sqrt{2}-\sqrt{\delta}) = 2\sqrt{2}. \]
+Total $2+2\sqrt{2}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Where must $\displaystyle \int_0^4 \lvert x-3\rvert^{-1/2}\,dx$ be split?
+\begin{enumerate}[label=(\Alph*)]
+\item $x = 3$
+\item $x = 2$ only
+\item No split is needed
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A single primitive evaluated across a pole can give a fictitious answer.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \int_{-1}^{2}\frac{dx}{x^2}$, a primitive is $\displaystyle -\frac{1}{x}$ away from $0$.
+\item Evaluate $\displaystyle \left[-\frac{1}{x}\right]_{-1}^{2}$.
+\item The value is $\displaystyle -\frac{1}{2}-1 = -\frac{3}{2}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{2.2.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int_0^1 x^{-1/3}\,dx$
+\item \level{Standard} $\displaystyle \int_0^2 \frac{dx}{2-x}$
+\item \level{Challenge} $\displaystyle \int_0^1 \ln x\,dx$
+\end{enumerate}
+\subsection*{Connections}
+The local power determines the threshold in 2.4.
+
+\section{Convergence and divergence}
+\label{sec:2.3}
+A bounded running area can oscillate forever. Convergence needs one finite destination.
+
+\begin{think}
+A running total stays between $-1$ and $1$ forever. Must it settle down?
+\end{think}
+\begin{keyresult}
+For a locally continuous integrand away from finitely many bad endpoints, all component limits must exist in $\mathbb{R}$. Absolute convergence $\int\lvert f\rvert < \infty$ implies convergence by bounding each signed tail by its absolute area.
+\end{keyresult}
+\subsection*{When to use it}
+Symmetry, oscillations or cancellation seem to produce a shortcut.
+\subsection*{Method}
+\begin{enumerate}
+\item Write each truncated answer.
+\item Check for infinity or persistent oscillation.
+\item Reject the whole integral if one piece fails.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int_0^{\infty} \cos x\,dx$
+\tcblower
+\begin{enumerate}
+\item The running integral is $\sin R$.
+\item At $R = 2\pi n$ it is $0$. At $R = 2\pi n+\frac{\pi}{2}$ it is $1$. No limit exists.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$\displaystyle \int_{-1}^1 \frac{dx}{x}$
+\tcblower
+\begin{enumerate}
+\item Left integral $[\ln\lvert x\rvert]_{-1}^{-\epsilon} = \ln\epsilon \to -\infty$.
+\item Right integral $[\ln x]_{\delta}^1 = -\ln\delta \to +\infty$.
+\item The ordinary integral diverges. Setting $\delta = \epsilon$ would cancel the two logs before testing the sides.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+The running integral is $\sin R$. What happens as $R \to \infty$?
+\begin{enumerate}[label=(\Alph*)]
+\item It converges to zero
+\item It converges to one
+\item It diverges by oscillation
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A symmetric principal value uses linked cutoffs and can differ from ordinary convergence.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \int_0^R\sin x\,dx = 1-\cos R$.
+\item This lies between $0$ and $2$ for all $R$.
+\item A bounded running integral has a limit, so the integral converges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{2.3.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int_1^{\infty} \frac{dx}{x}$
+\item \level{Standard} $\displaystyle \int_0^{\infty} \sin x\,dx$
+\item \level{Challenge} Classify $\displaystyle \int_1^{\infty} \frac{\cos x}{x^2}\,dx$.
+\end{enumerate}
+\subsection*{Connections}
+The same distinction appears for series in 7.12.
+
+\section{Power benchmarks}
+\label{sec:2.4}
+At infinity a larger exponent accelerates decay. Near zero that same exponent makes the spike worse.
+
+\begin{think}
+$\displaystyle \int_1^{\infty}\frac{dx}{x^2}$ converges. What about $\displaystyle \int_0^1\frac{dx}{x^2}$ with the same integrand?
+\end{think}
+\begin{keyresult}
+For real $p$, $\int_1^{\infty} x^{-p}\,dx$ converges exactly for $p > 1$, with value $\frac{1}{p-1}$. $\int_0^1 x^{-p}\,dx$ converges exactly for $p < 1$, with value $\frac{1}{1-p}$.
+\end{keyresult}
+\subsection*{When to use it}
+A single distance to a singular point is raised to a power.
+\subsection*{Method}
+\begin{enumerate}
+\item Identify the endpoint.
+\item For $p \ne 1$ use $\frac{x^{1-p}}{1-p}$ and check the sign of $1-p$.
+\item At $p = 1$ the logarithm diverges at either end.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int_1^{\infty} x^{-3/2}\,dx$
+\tcblower
+\begin{enumerate}
+\item $1-p = -\frac{1}{2}$. The primitive is $-2x^{-1/2}$.
+\item $2-\frac{2}{\sqrt{R}} \to 2$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+For which real $p$ does $\displaystyle \int_0^{\infty} x^{-p}\,dx$ converge?
+\tcblower
+\begin{enumerate}
+\item Split at $1$. At zero the cutoff term $\epsilon^{1-p}$ vanishes only for $p < 1$ when $p \ne 1$.
+\item At infinity $R^{1-p}$ vanishes only for $p > 1$. At equality both logarithms diverge.
+\item The conditions have empty intersection. No real $p$ works.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which integral of $x^{-3/4}$ is finite?
+\begin{enumerate}[label=(\Alph*)]
+\item From one to infinity only
+\item From zero to one only
+\item Both ranges
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Read $x^{3/2}$ as $p = -\frac{3}{2}$ when matching $x^{-p}$.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle \int_0^1 x^{-1/3}\,dx$, the exponent is $\displaystyle p = \frac{1}{3}$.
+\item Power integrals converge only when $p > 1$.
+\item Since $\displaystyle \frac{1}{3} < 1$, the integral diverges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{2.4.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle \int_0^1 x^{-3/4}\,dx$
+\item \level{Standard} $\displaystyle \int_4^{\infty} x^{-1/2}\,dx$
+\item \level{Challenge} Find $q$ for convergence of $\displaystyle \int_0^1 x^{2q-3}\,dx$.
+\end{enumerate}
+\subsection*{Connections}
+Only the infinity rule transfers to infinite sums.
+
+\section{Direct comparison}
+\label{sec:2.5}
+A smaller nonnegative area fits under a finite roof. A larger one inherits an infinite lower bound.
+
+\begin{think}
+You learn that $f$ is smaller than something with infinite area. What do you know about the area under $f$?
+\end{think}
+\begin{keyresult}
+For locally integrable $0 \le f \le g$ near the bad endpoint, finite $\int g$ implies finite $\int f$, and divergent $\int f$ forces divergent $\int g$. For signed $f$ bound $\lvert f\rvert$ for absolute convergence.
+\end{keyresult}
+\subsection*{When to use it}
+A numerator is bounded or dropping a positive term simplifies a denominator.
+\subsection*{Method}
+\begin{enumerate}
+\item Choose a benchmark at the same endpoint.
+\item Prove the inequality on a suitable neighbourhood.
+\item State the direction of the implication.
+\end{enumerate}
+\begin{example}{Foundations}
+Classify $\displaystyle \int_1^{\infty} \frac{dx}{x^2+3}$
+\tcblower
+\begin{enumerate}
+\item $x^2+3 \ge x^2 > 0$, hence $0 < \frac{1}{x^2+3} \le \frac{1}{x^2}$.
+\item The upper integral is $1$ by 2.1. Converges.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Classify $\displaystyle \int_0^1 \frac{dx}{x+\sqrt{x^3}}$
+\tcblower
+\begin{enumerate}
+\item For $0 < x \le 1$, $\sqrt{x} \le 1$ so $x^{3/2} = x\sqrt{x} \le x$.
+\item Thus $x+x^{3/2} \le 2x$ and the reciprocal is at least $\frac{1}{2x}$.
+\item \[ \int_{\epsilon}^1 \frac{dx}{2x} = -\frac{\ln\epsilon}{2} \to \infty. \]
+Diverges.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+If $\displaystyle 0 \le f(x) \le \frac{1}{x}$ for $x \ge 1$, what follows about the tail integral of $f$?
+\begin{enumerate}[label=(\Alph*)]
+\item More information is needed
+\item It must diverge
+\item It must converge
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Being smaller than a divergent quantity proves nothing.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $x\ge1$, $\displaystyle 0\le\frac{1}{x^2+x}\le\frac{1}{x}$.
+\item $\displaystyle \int_1^{\infty}\frac{dx}{x}$ diverges.
+\item Therefore $\displaystyle \int_1^{\infty}\frac{dx}{x^2+x}$ diverges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{2.5.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Classify $\displaystyle \int_1^{\infty} \frac{e^{-x}}{x}\,dx$.
+\item \level{Standard} Classify $\displaystyle \int_1^{\infty} \frac{dx}{x+1}$.
+\item \level{Challenge} Classify $\displaystyle \int_0^1 \frac{\sin^2(1/x)}{\sqrt{x}}\,dx$.
+\end{enumerate}
+\subsection*{Connections}
+This is the continuous version of 7.8.
+
+\section{Limit comparison}
+\label{sec:2.6}
+If a ratio settles to a positive constant, the two areas are eventually trapped between constant multiples of one another.
+
+\begin{think}
+For huge $x$, what simple power does $\displaystyle \frac{5x^2+x}{x^4-3}$ look like?
+\end{think}
+\begin{keyresult}
+For locally integrable $f \ge 0,g > 0$ near the endpoint, if $\frac{f}{g} \to L$ with $0 < L < \infty$, then both converge or both diverge. Eventually $\left(\frac{L}{2}\right)g \le f \le \left(\frac{3L}{2}\right)g$.
+\end{keyresult}
+\subsection*{When to use it}
+A rational expression or radical has a clear leading power.
+\subsection*{Method}
+\begin{enumerate}
+\item Keep dominant terms near the endpoint.
+\item Form the exact ratio to a power benchmark.
+\item Check the limit and apply the correct endpoint rule.
+\end{enumerate}
+\begin{example}{Foundations}
+Classify $\displaystyle \int_1^{\infty} \frac{3x+2}{x^3+4}\,dx$
+\tcblower
+\begin{enumerate}
+\item Choose $g = x^{-2}$. Then $\frac{f}{g} = \frac{3x^3+2x^2}{x^3+4}$.
+\item Divide by $x^3$ to get $\frac{3+2/x}{1+4/x^3} \to 3$. Since $2 > 1$, converges.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Classify $\displaystyle \int_0^1 \frac{dx}{\sqrt{x^2+x^3}}$
+\tcblower
+\begin{enumerate}
+\item For $x > 0$, $\sqrt{x^2+x^3} = x\sqrt{1+x}$.
+\item Choose $g = \frac{1}{x}$. Ratio $\frac{1}{\sqrt{1+x}} \to 1$ at zero.
+\item The logarithmic benchmark diverges. So does the original.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For positive tails with $\displaystyle \frac{f}{g} \to 7$ and divergent integral of $g$, what follows?
+\begin{enumerate}[label=(\Alph*)]
+\item The integral of $f$ equals 7
+\item The integral of $f$ converges
+\item The integral of $f$ diverges
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Zero and infinity do not give the two-way conclusion. Use a one-sided bound instead.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item For $\displaystyle f(x) = \frac{1}{\sqrt{x}+x}$ on $[1,\infty)$, choose a benchmark.
+\item The larger term in the denominator is $x$, so take $\displaystyle g(x) = \frac{1}{x}$.
+\item $\displaystyle \frac{f}{g} = \frac{x}{\sqrt{x}+x}\to1$, and $\displaystyle \int_1^{\infty} g$ converges, so $\displaystyle \int_1^{\infty} f$ converges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{2.6.\arabic*}, leftmargin=*]
+\item \level{Warm-up} At infinity compare $\displaystyle \frac{1}{2x^2+1}$ to $x^{-2}$.
+\item \level{Standard} At zero classify $\displaystyle \frac{1+x}{\sqrt{x}}$ on $(0,1]$.
+\item \level{Challenge} At infinity classify $\displaystyle \frac{x+1}{\sqrt{x^4+1}}$ on $[1,\infty)$.
+\end{enumerate}
+\subsection*{Connections}
+Dominant powers also control sequence limits.
+
+\section{Multiple improper endpoints}
+\label{sec:2.7}
+Each bad point imposes its own condition. A parameter must pass them all simultaneously.
+
+\begin{think}
+An integral has trouble at $0$ and at $\infty$. If one end diverges, can the other end rescue it?
+\end{think}
+\begin{keyresult}
+For finitely many improper ends, split into pieces with exactly one bad end each. The integral exists precisely when every one-sided integral is finite.
+\end{keyresult}
+\subsection*{When to use it}
+Look for both an infinite bound and a pole, or multiple roots in a denominator.
+\subsection*{Method}
+\begin{enumerate}
+\item Mark every bad point.
+\item Insert ordinary interior split points.
+\item Test each end locally and intersect parameter ranges.
+\end{enumerate}
+\begin{example}{Foundations}
+$\displaystyle \int_0^{\infty} \frac{dx}{\sqrt{x}(1+x)}$
+\tcblower
+\begin{enumerate}
+\item Split at $1$. Put $u = \sqrt{x}$, $dx = 2u\,du$. Each piece becomes $2\int\frac{du}{1+u^2}$.
+\item Left gives $2(\arctan 1-0) = \frac{\pi}{2}$ by limit. Right gives 
+\[ 2\left(\frac{\pi}{2}-\arctan 1\right) = \frac{\pi}{2}. \]
+Total $\pi$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+For which $a$ does $\displaystyle \int_0^{\infty} \frac{x^a}{1+x^3}\,dx$ converge?
+\tcblower
+\begin{enumerate}
+\item At zero compare to $x^a$. Ratio $\frac{1}{1+x^3} \to 1$, requiring $a > -1$.
+\item At infinity compare to $x^{a-3}$. Ratio $\frac{x^3}{1+x^3} \to 1$, requiring $a-3 < -1$.
+\item Intersect to get $-1 < a < 2$. Both endpoints give logarithmic divergence.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+If convergence at zero needs $a > -1$ and at infinity needs $a < 2$, which range works?
+\begin{enumerate}[label=(\Alph*)]
+\item $-1 \le a \le 2$
+\item $-1 < a < 2$
+\item All real numbers
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A good tail says nothing about behaviour near the origin.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \int_0^{\infty}\frac{dx}{x^{1/2}+x^2}$ is improper at both ends.
+\item Near $0$ it behaves like $x^{-1/2}$, which is integrable there.
+\item Near $\infty$ it also behaves like $x^{-1/2}$, which diverges.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{2.7.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Classify $\displaystyle \int_0^{\infty} \frac{dx}{x(1+x)}$.
+\item \level{Standard} Classify $\displaystyle \int_0^1 \frac{dx}{\sqrt{x(1-x)}}$.
+\item \level{Challenge} Find $p$ for $\displaystyle \int_0^{\infty} \frac{dx}{x^p(1+x)^2}$.
+\end{enumerate}
+\subsection*{Connections}
+Unit 8 similarly tests two endpoints independently.
+
+\section*{Which method fits?}
+\markright{Which method fits?}
+\addcontentsline{toc}{section}{Which method fits?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{p{.42\textwidth}p{.4\textwidth}l}
+\toprule
+\textbf{Problem cue} & \textbf{First move} & \textbf{Topic} \\
+\midrule\endhead
+Infinite right end & Cut off the tail & \hyperref[sec:2.1]{2.1} \\
+Whole real line & Split first & \hyperref[sec:2.1]{2.1} \\
+Vertical asymptote & Approach from inside & \hyperref[sec:2.2]{2.2} \\
+Oscillation or cancellation & Inspect the running integral & \hyperref[sec:2.3]{2.3} \\
+At infinity & Use a power tail & \hyperref[sec:2.4]{2.4} \\
+Near zero & Reverse the inequality & \hyperref[sec:2.4]{2.4} \\
+Easy inequality & Direct comparison & \hyperref[sec:2.5]{2.5} \\
+Dominant powers & Limit comparison & \hyperref[sec:2.6]{2.6} \\
+Several bad ends & Intersect conditions & \hyperref[sec:2.7]{2.7} \\
+Logarithmic boundary & Substitute first & \hyperref[sec:2.4]{2.4} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Hints}
+\markright{Hints}
+\addcontentsline{toc}{section}{Hints}
+\subsection*{2.1\quad Infinite intervals}
+\begin{enumerate}[label=\textbf{2.1.\arabic*}, leftmargin=*]
+\item Cut at $R$.
+\item Move the lower limit left.
+\item Split at zero.
+\end{enumerate}
+\subsection*{2.2\quad Infinite discontinuities}
+\begin{enumerate}[label=\textbf{2.2.\arabic*}, leftmargin=*]
+\item Increase the exponent by one.
+\item Approach $2$ from below.
+\item Use parts, then $x = e^{-s}$.
+\end{enumerate}
+\subsection*{2.3\quad Convergence and divergence}
+\begin{enumerate}[label=\textbf{2.3.\arabic*}, leftmargin=*]
+\item Track the logarithm.
+\item Try even and odd multiples of $\pi$.
+\item Bound the absolute value.
+\end{enumerate}
+\subsection*{2.4\quad Power benchmarks}
+\begin{enumerate}[label=\textbf{2.4.\arabic*}, leftmargin=*]
+\item Check the lower endpoint.
+\item Track the growing term.
+\item Require exponent greater than $-1$.
+\end{enumerate}
+\subsection*{2.5\quad Direct comparison}
+\begin{enumerate}[label=\textbf{2.5.\arabic*}, leftmargin=*]
+\item Use $\frac{1}{x} \le 1$.
+\item Use $1 \le x$.
+\item Bound the oscillation.
+\end{enumerate}
+\subsection*{2.6\quad Limit comparison}
+\begin{enumerate}[label=\textbf{2.6.\arabic*}, leftmargin=*]
+\item Multiply by $x^2$.
+\item Compare to $x^{-1/2}$.
+\item Use $g = \frac{1}{x}$.
+\end{enumerate}
+\subsection*{2.7\quad Multiple improper endpoints}
+\begin{enumerate}[label=\textbf{2.7.\arabic*}, leftmargin=*]
+\item Check zero first.
+\item Split at $\frac{1}{2}$.
+\item Use separate powers.
+\end{enumerate}
+
+\section*{Solutions}
+\markright{Solutions}
+\addcontentsline{toc}{section}{Solutions}
+\subsection*{2.1\quad Infinite intervals}
+\begin{enumerate}[label=\textbf{2.1.\arabic*}, leftmargin=*]
+\item $[-e^{-x}]_0^R = 1-e^{-R} \to 1$.
+\item \[ \left[\frac{e^{2x}}{2}\right]_{-R}^0 = \frac{1-e^{-2R}}{2} \to \frac{1}{2}. \]
+\item Left gives $[e^x]_{-R}^0 \to 1$. Right gives $[-e^{-x}]_0^R \to 1$. Total $2$.
+\end{enumerate}
+\subsection*{2.2\quad Infinite discontinuities}
+\begin{enumerate}[label=\textbf{2.2.\arabic*}, leftmargin=*]
+\item \[ \frac{3}{2}[x^{2/3}]_{\epsilon}^1 = \frac{3}{2}(1-\epsilon^{2/3}) \to \frac{3}{2}. \]
+\item $[-\ln(2-x)]_0^{2-\epsilon} = \ln 2-\ln\epsilon \to \infty$. Diverges.
+\item $[x\ln x-x]_{\epsilon}^1 = -1-\epsilon\ln\epsilon+\epsilon$. Since $\epsilon\ln\epsilon = -\frac{s}{e^s} \to 0$ by L’Hôpital, the value is $-1$.
+\end{enumerate}
+\subsection*{2.3\quad Convergence and divergence}
+\begin{enumerate}[label=\textbf{2.3.\arabic*}, leftmargin=*]
+\item $[\ln x]_1^R = \ln R \to \infty$. Diverges.
+\item $1-\cos R$ alternates between $0$ and $2$ along these cutoffs. Diverges.
+\item $\frac{\lvert\cos x\rvert}{x^2} \le \frac{1}{x^2}$ and 
+\[ \int_1^R x^{-2}\,dx = 1-\frac{1}{R} \to 1. \]
+Absolute convergence follows.
+\end{enumerate}
+\subsection*{2.4\quad Power benchmarks}
+\begin{enumerate}[label=\textbf{2.4.\arabic*}, leftmargin=*]
+\item $[4x^{1/4}]_{\epsilon}^1 \to 4$.
+\item $2\sqrt{R}-4 \to \infty$. Diverges.
+\item $2q-3 > -1$ gives $2q > 2$, so $q > 1$. Equality gives a logarithm.
+\end{enumerate}
+\subsection*{2.5\quad Direct comparison}
+\begin{enumerate}[label=\textbf{2.5.\arabic*}, leftmargin=*]
+\item Bound by $e^{-x}$ whose tail integral is $e^{-1}$. Converges.
+\item $x+1 \le 2x$ gives a lower bound $\frac{1}{2x}$. Its logarithmic integral diverges.
+\item $0 \le f \le x^{-1/2}$. The upper area is $[2\sqrt{x}]_0^1 = 2$ by a limit, hence convergence.
+\end{enumerate}
+\subsection*{2.6\quad Limit comparison}
+\begin{enumerate}[label=\textbf{2.6.\arabic*}, leftmargin=*]
+\item $\frac{1}{2+1/x^2} \to \frac{1}{2}$. Converges on $[1,\infty)$.
+\item Ratio $1+x \to 1$. Since $\frac{1}{2} < 1$, converges.
+\item Ratio $\frac{1+1/x}{\sqrt{1+1/x^4}} \to 1$. The harmonic integral diverges.
+\end{enumerate}
+\subsection*{2.7\quad Multiple improper endpoints}
+\begin{enumerate}[label=\textbf{2.7.\arabic*}, leftmargin=*]
+\item Ratio to $\frac{1}{x}$ is $\frac{1}{1+x} \to 1$ at zero. Diverges already there.
+\item Ratios to $x^{-1/2}$ on the left and $(1-x)^{-1/2}$ on the right tend to $1$. Both converge.
+\item Near zero the power is $x^{-p}$, giving $p < 1$. At infinity it is $x^{-p-2}$, giving $p+2 > 1$. Both ratios tend to $1$. Thus $-1 < p < 1$.
+\end{enumerate}
+
+\section*{Answers to checks and slips}
+\markright{Answers to checks and slips}
+\addcontentsline{toc}{section}{Answers to checks and slips}
+\subsection*{Opening puzzle}
+The volume is $\pi$. The surface integrand is at least $\frac{2\pi}{x}$, whose integral diverges, so direct comparison gives infinite area.
+\subsection*{2.1\quad Infinite intervals}
+\textbf{Think first.} Yes, if its height shrinks fast enough. Under $\frac{1}{x^2}$ from $1$ onward the total is exactly $1$. Under $\frac{1}{x}$ it grows without limit.
+
+\textbf{Quick check.} (B). Split at a regular point. The left and right integrals must each converge before addition.
+
+\textbf{Spot the slip.} Line 3. The two ends must be tested separately. $\int_0^R\frac{x}{1+x^2}\,dx = \frac{1}{2}\ln(1+R^2)\to\infty$, so the integral diverges. Symmetric cutoffs only hid that.
+
+\subsection*{2.2\quad Infinite discontinuities}
+\textbf{Think first.} It is finite and equals $2$. The spike is infinitely tall but narrows quickly enough. Compare $\frac{1}{x}$, where it does not.
+
+\textbf{Quick check.} (A). The denominator vanishes at three. Approach that point separately from below and above.
+
+\textbf{Spot the slip.} Line 2. There is a pole at $0$ inside the interval, so the primitive cannot be used across it. The integrand is positive, so a negative area is an instant warning. Each side diverges.
+
+\subsection*{2.3\quad Convergence and divergence}
+\textbf{Think first.} No. $\int_0^R\cos x\,dx = \sin R$ stays bounded and never settles. Convergence means approaching one number, not merely staying in range.
+
+\textbf{Quick check.} (C). Along $R = 2k\pi$ the value is zero. Along $R = 2k\pi+\frac{\pi}{2}$ it is one.
+
+\textbf{Spot the slip.} Line 3. Bounded is not enough. The value returns to $0$ at $R = 2\pi n$ and to $2$ at $R = (2n+1)\pi$, so no limit exists.
+
+\subsection*{2.4\quad Power benchmarks}
+\textbf{Think first.} It diverges. A large exponent helps at infinity and hurts at zero. No single power $x^{-p}$ converges at both ends.
+
+\textbf{Quick check.} (B). $\frac{3}{4} < 1$ makes the spike integrable at zero. The same exponent gives too slow a decay at infinity.
+
+\textbf{Spot the slip.} Line 2. That rule is for infinity. Near zero the condition is $p < 1$, so this integral converges, with value $\frac{3}{2}$.
+
+\subsection*{2.5\quad Direct comparison}
+\textbf{Think first.} Nothing yet. Being smaller than infinity is no restriction. You need $f$ below something finite, or above something infinite.
+
+\textbf{Quick check.} (A). Both $\frac{1}{x^2}$ and $\frac{1}{x}$ satisfy the bound. The first gives a finite integral and the second diverges.
+
+\textbf{Spot the slip.} Line 3. A divergent upper bound proves nothing. Use $\frac{1}{x^2+x}\le\frac{1}{x^2}$ instead. The integral converges.
+
+\subsection*{2.6\quad Limit comparison}
+\textbf{Think first.} It looks like $\frac{5}{x^2}$. Constants never change convergence, so compare with $\frac{1}{x^2}$.
+
+\textbf{Quick check.} (C). Eventually $\frac{f}{g} > \frac{7}{2}$. A positive multiple of the divergent lower benchmark forces divergence.
+
+\textbf{Spot the slip.} Line 3. The ratio is right, but $\int_1^{\infty}\frac{dx}{x}$ diverges. The integral of $f$ therefore diverges too.
+
+\subsection*{2.7\quad Multiple improper endpoints}
+\textbf{Think first.} Never. Every improper end must converge by itself. One failure settles the question.
+
+\textbf{Quick check.} (B). Both conditions must hold at once. Their intersection excludes both endpoints.
+
+\textbf{Spot the slip.} Line 3. At infinity $x^2$ dominates, so it behaves like $x^{-2}$ and converges. The dominant term changes with the endpoint.
+

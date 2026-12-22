@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAT187 · Calculus II</title><style>STYLEHERE</style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAT187 · Calculus II</title><style id="katexcss">KATEXCSS</style><style>STYLEHERE</style>
 <div id="guide"><aside id="side">
 <div class="mast"><button class="brand" data-go="index"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#b94d2a"/><g stroke="#fff5e8" stroke-width="1.5" fill="none"><path d="M7 33Q21 35 22 22T37 10M7 29Q20 32 22 22T37 14M7 25Q22 31 22 22T37 18M7 21Q22 33 22 22T37 22M7 17Q22 33 22 22T37 26M7 13Q22 32 22 22T37 30"/></g></svg><span>Calculus II<small>MAT187</small></span></button><button id="shut" aria-label="Close menu" data-icon="x"></button></div>
 <div class="selectunit"><label for="units" id="unitlabel">Current unit</label><select id="units" aria-label="Choose a unit or resource"></select><i data-icon="chevrons-up-down"></i></div>
@@ -9,4 +9,4 @@
 <article></article><div class="note">Independent study guide · Check the outline against your official MAT187 syllabus. <a href="https://engineering.calendar.utoronto.ca/course/mat187h1" target="_blank" rel="noopener">Course calendar ↗</a></div></main><div id="rail"></div></div></div></div>
 <div id="preview" hidden><button id="back">← Return to guide</button><iframe title="Original eight lesson preview" data-src="OLDHERE"></iframe></div>
 <dialog id="panel" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle"></h2><button data-icon="x" id="close" aria-label="Close"></button></div><div id="body"></div></dialog>
-<script>JSHERE</script></html>
+<script>KATEXHERE</script><script>JSHERE</script></html>

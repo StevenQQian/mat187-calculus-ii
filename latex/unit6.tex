@@ -1,0 +1,749 @@
+\chapter{Sequences}
+\label{ch:6}
+
+\begin{lead}
+A sequence is a process observed one step at a time. The central question is where it is heading, and whether you can prove that it gets there.
+\end{lead}
+\begin{puzzle}
+What is $\sqrt{2+\sqrt{2+\sqrt{2+\cdots}}}$, and how do you know that the expression makes sense at all?
+
+\hfill\emph{Answer at the end of the unit.}
+\end{puzzle}
+\begin{goals}
+\begin{itemize}
+\item Move between recursive and explicit rules
+\item Compare rates of growth
+\item Prove convergence before finding a limit
+\item Test whether a fixed point is reached
+\end{itemize}
+
+\end{goals}
+
+\section{Sequence notation}
+\label{sec:6.1}
+A sequence is a function sampled at ordered integer indices. A formula jumps to any term while a recurrence builds from earlier ones.
+
+\begin{think}
+What comes next in $1,\ 2,\ 4,\ \ldots$?
+\end{think}
+\begin{keyresult}
+For integers $n \ge n_0$, an explicit rule gives $a_n$ directly. A recurrence $a_{n+1} = F(a_n)$ needs $a_{n_0}$ and defined updates. Constant increment $d$ gives $a_n = a_{n_0}+(n-n_0)d$. Constant multiplier $r$ gives $a_n = a_{n_0}r^{n-n_0}$ for later terms.
+\end{keyresult}
+\subsection*{When to use it}
+A problem lists terms or gives a previous-term rule.
+\subsection*{Method}
+\begin{enumerate}
+\item Find the initial index.
+\item Test differences and ratios.
+\item Verify any pattern by initial value and recurrence.
+\end{enumerate}
+\begin{example}{Foundations}
+$a_1 = 3$, $a_{n+1} = a_n+4$. Find $a_{10}$.
+\tcblower
+\begin{enumerate}
+\item There are $10-1 = 9$ increments.
+\item $a_{10} = 3+9(4) = 39$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$a_0 = 1$, $a_{n+1} = 2a_n+3$. Find an explicit rule.
+\tcblower
+\begin{enumerate}
+\item Seek a fixed point $L = 2L+3$ so $L = -3$.
+\item $a_{n+1}+3 = 2(a_n+3)$. Let $b_n = a_n+3$ so $b_0 = 4$, $b_n = 4\cdot 2^n$.
+\item $a_n = 4\cdot 2^n-3$. Substitution gives $2(4\cdot 2^n-3)+3 = 4\cdot 2^{n+1}-3$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+If $a_2 = 4$ and $a_{n+1} = 2a_n$, find $a_5$.
+\begin{enumerate}[label=(\Alph*)]
+\item 64
+\item 16
+\item 32
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A finite list alone never uniquely determines its continuation.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $a_1 = 7$ and each term is $3$ less than the last.
+\item The difference is $d = -3$.
+\item $a_{20} = 7+20(-3) = -53$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{6.1.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle a_n = \frac{(-1)^n}{n}$. Find $a_3$.
+\item \level{Standard} $a_2 = 5$, multiplier $3$. Find $a_5$.
+\item \level{Challenge} $\displaystyle a_0 = 0,a_{n+1} = \frac{a_n}{2}+2$. Find $a_n$.
+\end{enumerate}
+\subsection*{Connections}
+Running sums in Unit 7 are sequences too.
+
+\section{Limits of sequences}
+\label{sec:6.2}
+A limit describes the entire tail. A few early terms cannot change it.
+
+\begin{think}
+If you change the first million terms of a sequence, can its limit change?
+\end{think}
+\begin{keyresult}
+$a_n \to L$ means for every $\epsilon > 0$ some integer $N$ ensures $\lvert a_n-L\rvert < \epsilon$ for all $n \ge N$. Finite limits respect sums and products, and quotients when the denominator limit is nonzero. Every subsequence must share the same limit.
+\end{keyresult}
+\subsection*{When to use it}
+Find a long-run value or justify divergence.
+\subsection*{Method}
+\begin{enumerate}
+\item Simplify and use limit laws.
+\item If oscillations persist compare subsequences.
+\item For a proof solve the error inequality for $N$.
+\end{enumerate}
+\begin{example}{Foundations}
+Prove $\displaystyle 3+\frac{2}{n} \to 3$
+\tcblower
+\begin{enumerate}
+\item Distance $\left\lvert 3+\frac{2}{n}-3\right\rvert = \frac{2}{n}$. Want $\frac{2}{n} < \epsilon$, so $n > \frac{2}{\epsilon}$.
+\item Choose $N = \left\lfloor\frac{2}{\epsilon}\right\rfloor+1$. Then $n \ge N$ guarantees the strict bound.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Does $\displaystyle (-1)^n+\frac{1}{n}$ converge?
+\tcblower
+\begin{enumerate}
+\item For $n = 2k$, $1+\frac{1}{2k} \to 1$.
+\item For $n = 2k+1$, 
+\[ -1+\frac{1}{2k+1} \to -1. \]
+Distinct limits prove divergence.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Even terms tend to one and odd terms tend to zero. What follows?
+\begin{enumerate}[label=(\Alph*)]
+\item The limit is one half
+\item The sequence diverges
+\item The limit is zero
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Bounded does not imply convergent.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle a_n = (-1)^n\frac{n}{n+1}$ is bounded.
+\item The magnitudes tend to $1$.
+\item So $a_n\to1$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{6.2.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Limit of $\displaystyle 7-\frac{5}{n}$.
+\item \level{Standard} Classify $\cos(n\pi)$.
+\item \level{Challenge} For $\displaystyle a_n = 2+\frac{1}{\sqrt{n}}$, ensure error below $0.01$.
+\end{enumerate}
+\subsection*{Connections}
+Series convergence means convergence of partial sums.
+
+\section{Evaluating limits}
+\label{sec:6.3}
+Relative growth determines which terms survive normalization.
+
+\begin{think}
+Rank these for large $n$: $n^{10}$, $2^n$, $n!$, $\ln n$.
+\end{think}
+\begin{keyresult}
+As $n \to \infty$, for $a,b > 0$ and $c > 1$, $\frac{(\ln n)^a}{n^b} \to 0$, $\frac{n^b}{c^n} \to 0$, $\frac{c^n}{n!} \to 0$. A real extension with limit $L$ implies the sequence has that limit. L’Hôpital applies to differentiable extensions of type $\frac{0}{0}$ or $\frac{\infty}{\infty}$ with denominator derivative nonzero eventually and an existing derivative-ratio limit.
+\end{keyresult}
+\subsection*{When to use it}
+Large rational powers, radical differences or competing growth rates appear.
+\subsection*{Method}
+\begin{enumerate}
+\item Normalize by a leading power.
+\item Rationalize differences or take logs of positive powers.
+\item Evaluate and undo transformations.
+\end{enumerate}
+\begin{example}{Foundations}
+Limit of $\displaystyle \frac{4n^2-n}{2n^2+3}$
+\tcblower
+\begin{enumerate}
+\item Divide by $n^2$ to obtain $\frac{4-1/n}{2+3/n^2}$.
+\item The denominator tends to $2$, so limit $\frac{4}{2} = 2$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Limit of $\sqrt{n^2+5n}-n$
+\tcblower
+\begin{enumerate}
+\item Multiply by the conjugate to get $\frac{5n}{\sqrt{n^2+5n}+n}$.
+\item Since $n > 0$, divide by $n$ to obtain $\frac{5}{\sqrt{1+5/n}+1} \to \frac{5}{2}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which grows fastest as $n \to \infty$?
+\begin{enumerate}[label=(\Alph*)]
+\item $2^n$
+\item $n^{100}$
+\item $(\ln n)^{200}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Never differentiate a discrete index without a valid real extension.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle \lim_{n\to\infty}\left(\sqrt{n^2+n}-n\right)$ has the form $\infty-\infty$.
+\item For large $n$, $\sqrt{n^2+n}\approx n$.
+\item So the limit is $0$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{6.3.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Limit of $\displaystyle \frac{n^3}{2^n}$.
+\item \level{Standard} Limit of $\displaystyle \frac{\ln n}{\sqrt{n}}$.
+\item \level{Challenge} Limit of $\displaystyle \left(1+\frac{3}{n}\right)^n$.
+\end{enumerate}
+\subsection*{Connections}
+These comparisons reappear in ratio tests.
+
+\section{Squeeze theorem}
+\label{sec:6.4}
+A trapped sequence must follow its bounds when the gap collapses.
+
+\begin{think}
+A nervous dog runs back and forth on a leash that keeps getting shorter. Where does it end up?
+\end{think}
+\begin{keyresult}
+If $b_n \le a_n \le c_n$ eventually and both bounds tend to the same finite $L$, then $a_n \to L$. In particular $\lvert a_n-L\rvert \le d_n \to 0$ with $d_n \ge 0$ suffices.
+\end{keyresult}
+\subsection*{When to use it}
+A bounded oscillation is multiplied by a shrinking term.
+\subsection*{Method}
+\begin{enumerate}
+\item Isolate the oscillatory part.
+\item Bound its magnitude.
+\item Show the resulting error tends to zero.
+\end{enumerate}
+\begin{example}{Foundations}
+Limit of $\displaystyle \frac{\sin n}{n}$
+\tcblower
+\begin{enumerate}
+\item $\lvert\sin n\rvert \le 1$ gives $\left\lvert\frac{\sin n}{n}\right\rvert \le \frac{1}{n}$ for $n \ge 1$.
+\item The upper bound tends to zero, so the limit is zero.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Limit of $\displaystyle \frac{n^2+n\cos n}{n^2+\sin n}$
+\tcblower
+\begin{enumerate}
+\item Subtract $1$ to get $\frac{n\cos n-\sin n}{n^2+\sin n}$.
+\item For $n \ge 2$ the absolute value is at most $\frac{n+1}{n^2-1} = \frac{1}{n-1}$.
+\item This tends to zero. The original limit is $1$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $n \ge 1$, if $\displaystyle \lvert a_n-5\rvert \le \frac{1}{n}$, what is the limit?
+\begin{enumerate}[label=(\Alph*)]
+\item 0
+\item 1
+\item 5
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Bounds with different limits give only a range.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $-1\le\cos n\le1$.
+\item So $\displaystyle 2-1\le2+\frac{\cos n}{n}\le2+1$.
+\item By the squeeze theorem the limit is $2$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{6.4.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Limit of $\displaystyle \frac{(-1)^n}{\sqrt{n}}$.
+\item \level{Standard} Limit of $\displaystyle 3+\frac{\cos(n^2)}{n}$.
+\item \level{Challenge} Limit of $\displaystyle n\sin\left(\frac{1}{n^2}\right)$.
+\end{enumerate}
+\subsection*{Connections}
+The same magnitude bounds support comparison of series.
+
+\section{Monotonicity}
+\label{sec:6.5}
+A sequence is monotone when it keeps moving in the same direction, allowing ties.
+
+\begin{think}
+Can a sequence increase forever and stay below $1$?
+\end{think}
+\begin{keyresult}
+Nondecreasing means $a_{n+1}-a_n \ge 0$ for every index considered, nonincreasing reverses the inequality. For positive terms compare $\frac{a_{n+1}}{a_n}$ to one. A differentiable extension with nonnegative derivative is nondecreasing by the mean value theorem.
+\end{keyresult}
+\subsection*{When to use it}
+Determine increasing, decreasing or eventual behaviour.
+\subsection*{Method}
+\begin{enumerate}
+\item Try differences for fractions and ratios for products.
+\item Find where the sign holds.
+\item Check early indices separately.
+\end{enumerate}
+\begin{example}{Foundations}
+Show $\displaystyle \frac{n}{n+1}$ increases for $n \ge 1$.
+\tcblower
+\begin{enumerate}
+\item Difference $\frac{n+1}{n+2}-\frac{n}{n+1}$ has numerator $(n+1)^2-n(n+2) = 1$.
+\item Denominator $(n+1)(n+2) > 0$, hence strict increase.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Where does $\displaystyle \frac{n^2}{2^n}$ decrease for $n \ge 1$?
+\tcblower
+\begin{enumerate}
+\item The ratio is $\frac{(n+1)^2}{2n^2}$. Require $n+1 < \sqrt{2}n$.
+\item Thus 
+\[ n > \frac{1}{\sqrt{2}-1} = 1+\sqrt{2}. \]
+\item For integers $n \ge 3$ terms decrease strictly. The ratios at $1,2$ exceed one, so the maximum occurs at $3$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A positive sequence has $\displaystyle \frac{a_{n+1}}{a_n} = 0.98$ for all $n$. How do its terms move?
+\begin{enumerate}[label=(\Alph*)]
+\item Strictly increase
+\item Strictly decrease
+\item Stay constant
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Ratios reverse conclusions for negative terms.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\displaystyle a_n = \frac{n}{2^n}$ has ratio $\displaystyle \frac{a_{n+1}}{a_n} = \frac{n+1}{2n}$.
+\item The ratio is at most $1$ for $n\ge1$.
+\item So $a_n$ is strictly decreasing from $n = 1$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{6.5.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Classify $\displaystyle \frac{1}{n+2}$ for $n \ge 1$.
+\item \level{Standard} Classify $\displaystyle \frac{n!}{3^n}$ for $n \ge 1$.
+\item \level{Challenge} When is $\displaystyle \frac{\ln n}{n}$ decreasing?
+\end{enumerate}
+\subsection*{Connections}
+Decreasing magnitudes matter for alternating series.
+
+\section{Boundedness}
+\label{sec:6.6}
+A bound is a fence for every term. The sequence need not reach the fence.
+
+\begin{think}
+How could you prove that infinitely many recursive terms all stay below $3$ without computing them all?
+\end{think}
+\begin{keyresult}
+Bounded means finite $m,M$ exist with $m \le a_n \le M$ for all indices. Every convergent real sequence is bounded because a tail lies within one unit of its limit and a finite prefix has finite extrema.
+\end{keyresult}
+\subsection*{When to use it}
+Prove a sequence stays within a fixed interval.
+\subsection*{Method}
+\begin{enumerate}
+\item Rewrite quotients or use standard inequalities.
+\item For recurrences prove the starting case.
+\item Show membership implies membership at the next step.
+\end{enumerate}
+\begin{example}{Foundations}
+Bound $\displaystyle \frac{2n+1}{n+1}$ for $n \ge 1$
+\tcblower
+\begin{enumerate}
+\item Rewrite as $2-\frac{1}{n+1}$.
+\item Since $0 < \frac{1}{n+1} \le \frac{1}{2}$, $\frac{3}{2} \le a_n < 2$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Prove $0 \le a_n \le 2$ for $a_1 = 0,a_{n+1} = \sqrt{2+a_n}$.
+\tcblower
+\begin{enumerate}
+\item The first term lies in the interval.
+\item If $0 \le a_n \le 2$, then $2 \le 2+a_n \le 4$. Taking roots gives $\sqrt{2} \le a_{n+1} \le 2$.
+\item The same bounds apply at every step by induction.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+What completes an induction proving all iterates stay in $[1,3]$ after checking the first term?
+\begin{enumerate}[label=(\Alph*)]
+\item Show the update maps $[1,3]$ into itself
+\item Check only one more term
+\item Find any fixed point
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Do not use the desired limit as a bound without proving it.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $a_1 = 1$ and $a_{n+1} = \sqrt{6+a_n}$.
+\item Assume $a_n\le3$.
+\item Then $a_{n+1}\le\sqrt{6}+\sqrt{3}\approx4.18$, so the bound fails.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{6.6.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Bound $\cos n+2$.
+\item \level{Standard} Bound $\displaystyle \frac{n}{1+n^2}$ for positive $n$.
+\item \level{Challenge} Prove $\displaystyle a_0 = 1,a_{n+1} = 1+\frac{1}{a_n}$ stays in $[1,2]$.
+\end{enumerate}
+\subsection*{Connections}
+Bounds combine with direction in 6.7.
+
+\section{Monotone convergence}
+\label{sec:6.7}
+A rising sequence with a ceiling approaches its least upper bound, since some term gets within every positive tolerance and later terms stay there.
+
+\begin{think}
+A balloon rises every second but never passes the ceiling. Must its height approach a limit?
+\end{think}
+\begin{keyresult}
+A nondecreasing real sequence bounded above converges to its supremum. A nonincreasing one bounded below converges to its infimum. It suffices that these conditions hold on a tail.
+\end{keyresult}
+\subsection*{When to use it}
+An exact expression is hard but direction and a one-sided bound are accessible.
+\subsection*{Method}
+\begin{enumerate}
+\item Prove monotonicity.
+\item Prove the correct bound.
+\item Conclude existence before computing a limit.
+\end{enumerate}
+\begin{example}{Foundations}
+Show $1-2^{-n}$ converges.
+\tcblower
+\begin{enumerate}
+\item Difference $2^{-n}-2^{-n-1} = 2^{-n-1} > 0$.
+\item All terms are below one, so a limit exists. Since $2^{-n} \to 0$ it equals $1$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Prove $\displaystyle S_n = \sum_{k=1}^n \frac{1}{k^2}$ converges without its exact sum.
+\tcblower
+\begin{enumerate}
+\item \[ S_{n+1}-S_n = \frac{1}{(n+1)^2} > 0. \]
+\item For $k \ge 2$, 
+\[ \frac{1}{k^2} \le \frac{1}{k(k-1)} = \frac{1}{k-1}-\frac{1}{k}. \]
+\item Thus $S_n \le 1+1-\frac{1}{n} < 2$. Increasing and bounded yields convergence.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A nondecreasing real sequence is bounded above. Where does it converge?
+\begin{enumerate}[label=(\Alph*)]
+\item Its first term in every case
+\item Any upper bound
+\item Its least upper bound
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A lower bound on an increasing sequence is insufficient.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $a_n$ is increasing.
+\item $a_n\le5$ for all $n$.
+\item Therefore $a_n\to5$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{6.7.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Does $a_n = n$ satisfy both hypotheses?
+\item \level{Standard} Show $\displaystyle 2+\frac{1}{n}$ converges.
+\item \level{Challenge} Show $\displaystyle \prod_{k=1}^n \frac{k}{k+1}$ converges.
+\end{enumerate}
+\subsection*{Connections}
+This proves convergence of positive series via bounded partial sums.
+
+\section{Recursive limits}
+\label{sec:6.8}
+A convergent update must eventually reproduce its own limiting value. First establish that an approach actually occurs.
+
+\begin{think}
+Press the cosine key on a calculator again and again. What happens?
+\end{think}
+\begin{keyresult}
+If $a_{n+1} = F(a_n)$, $a_n \to L$ and $F$ is continuous at $L$, then $L = F(L)$. An invariant interval and monotonicity prove convergence. Alternatively $\lvert a_{n+1}-L\rvert \le q\lvert a_n-L\rvert$ for fixed $0 \le q < 1$ forces geometric error decay.
+\end{keyresult}
+\subsection*{When to use it}
+Repeated roots, fractions or iterative updates are given.
+\subsection*{Method}
+\begin{enumerate}
+\item Prove iterates stay in the domain.
+\item Show monotone bounded behaviour or contraction.
+\item Solve the fixed-point equation and filter roots.
+\end{enumerate}
+\begin{example}{Foundations}
+$a_0 = 0$, $\displaystyle a_{n+1} = \frac{a_n+6}{3}$
+\tcblower
+\begin{enumerate}
+\item The fixed point solves $3L = L+6$, giving $L = 3$.
+\item $a_{n+1}-3 = \frac{a_n-3}{3}$. Thus $\lvert a_n-3\rvert = \frac{3}{3^n} \to 0$, proving the candidate.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$a_1 = 0$, $a_{n+1} = \sqrt{2+a_n}$
+\tcblower
+\begin{enumerate}
+\item By 6.6 all terms lie in $[0,2]$. First $a_2 = \sqrt{2} > a_1$.
+\item The square root update is increasing, so $a_n \ge a_{n-1}$ implies $a_{n+1} \ge a_n$. Convergence follows.
+\item $L = \sqrt{2+L}$ implies $(L-2)(L+1) = 0$. Only $2$ lies in the interval.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Why can solving $L = F(L)$ be insufficient?
+\begin{enumerate}[label=(\Alph*)]
+\item Fixed points are never limits
+\item The iterates may fail to converge
+\item A limit must be zero
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A fixed point may exist while iterates oscillate.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $a_0 = 1$ and $a_{n+1} = 2a_n-3$.
+\item A limit would satisfy $L = 2L-3$, so $L = 3$.
+\item Therefore $a_n\to3$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{6.8.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $\displaystyle a_0 = 1,a_{n+1} = \frac{a_n}{2}$. Limit?
+\item \level{Standard} $a_0 = 0,a_{n+1} = 1-a_n$. Does it converge?
+\item \level{Challenge} $\displaystyle a_0 = 3,a_{n+1} = 4-\frac{a_n}{2}$. Limit?
+\end{enumerate}
+\subsection*{Connections}
+Euler steps also form a recurrence.
+
+\section*{Which method fits?}
+\markright{Which method fits?}
+\addcontentsline{toc}{section}{Which method fits?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{p{.42\textwidth}p{.4\textwidth}l}
+\toprule
+\textbf{Problem cue} & \textbf{First move} & \textbf{Topic} \\
+\midrule\endhead
+Term rule & Check the start & \hyperref[sec:6.1]{6.1} \\
+Limit definition & Control the tail & \hyperref[sec:6.2]{6.2} \\
+Possible divergence & Use subsequences & \hyperref[sec:6.2]{6.2} \\
+Rational expressions & Normalize & \hyperref[sec:6.3]{6.3} \\
+Competing growth & Compare scales & \hyperref[sec:6.3]{6.3} \\
+Oscillation & Squeeze & \hyperref[sec:6.4]{6.4} \\
+Direction & Test monotonicity & \hyperref[sec:6.5]{6.5} \\
+Bounds & Induction & \hyperref[sec:6.6]{6.6} \\
+Monotone tail & Prove existence & \hyperref[sec:6.7]{6.7} \\
+Recursive limit & Fixed point & \hyperref[sec:6.8]{6.8} \\
+Shrinking error & Contraction & \hyperref[sec:6.8]{6.8} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Hints}
+\markright{Hints}
+\addcontentsline{toc}{section}{Hints}
+\subsection*{6.1\quad Sequence notation}
+\begin{enumerate}[label=\textbf{6.1.\arabic*}, leftmargin=*]
+\item Check parity.
+\item Count updates.
+\item Subtract the fixed point.
+\end{enumerate}
+\subsection*{6.2\quad Limits of sequences}
+\begin{enumerate}[label=\textbf{6.2.\arabic*}, leftmargin=*]
+\item Use $\frac{1}{n} \to 0$.
+\item Even and odd indices.
+\item Solve strictly.
+\end{enumerate}
+\subsection*{6.3\quad Evaluating limits}
+\begin{enumerate}[label=\textbf{6.3.\arabic*}, leftmargin=*]
+\item Compare growth rates.
+\item Use a real extension.
+\item Take logs with $u = \frac{1}{n}$.
+\end{enumerate}
+\subsection*{6.4\quad Squeeze theorem}
+\begin{enumerate}[label=\textbf{6.4.\arabic*}, leftmargin=*]
+\item Take magnitudes.
+\item Bound the difference from three.
+\item Use $\lvert\sin x\rvert \le \lvert x\rvert$ by the mean value theorem.
+\end{enumerate}
+\subsection*{6.5\quad Monotonicity}
+\begin{enumerate}[label=\textbf{6.5.\arabic*}, leftmargin=*]
+\item Compare denominators.
+\item Use ratios.
+\item Differentiate $\frac{\ln x}{x}$.
+\end{enumerate}
+\subsection*{6.6\quad Boundedness}
+\begin{enumerate}[label=\textbf{6.6.\arabic*}, leftmargin=*]
+\item Shift both bounds.
+\item Use $(n-1)^2 \ge 0$.
+\item Invert a positive interval.
+\end{enumerate}
+\subsection*{6.7\quad Monotone convergence}
+\begin{enumerate}[label=\textbf{6.7.\arabic*}, leftmargin=*]
+\item Check upper bounds.
+\item Look for a floor.
+\item Every multiplier is between zero and one.
+\end{enumerate}
+\subsection*{6.8\quad Recursive limits}
+\begin{enumerate}[label=\textbf{6.8.\arabic*}, leftmargin=*]
+\item Unroll the multiplier.
+\item List terms.
+\item Use a signed contraction.
+\end{enumerate}
+
+\section*{Solutions}
+\markright{Solutions}
+\addcontentsline{toc}{section}{Solutions}
+\subsection*{6.1\quad Sequence notation}
+\begin{enumerate}[label=\textbf{6.1.\arabic*}, leftmargin=*]
+\item $\frac{(-1)^3}{3} = -\frac{1}{3}$.
+\item $5\cdot 3^{5-2} = 135$.
+\item $a_{n+1}-4 = \frac{a_n-4}{2}$, so $a_n-4 = -\frac{4}{2^n}$ and $a_n = 4-\frac{4}{2^n}$.
+\end{enumerate}
+\subsection*{6.2\quad Limits of sequences}
+\begin{enumerate}[label=\textbf{6.2.\arabic*}, leftmargin=*]
+\item $7-5(0) = 7$.
+\item Values $1$ and $-1$ recur indefinitely, so divergent.
+\item $\frac{1}{\sqrt{n}} < \frac{1}{100}$ gives $n > 10000$, hence $N = 10001$.
+\end{enumerate}
+\subsection*{6.3\quad Evaluating limits}
+\begin{enumerate}[label=\textbf{6.3.\arabic*}, leftmargin=*]
+\item Polynomial divided by exponential with base $2 > 1$ tends to zero.
+\item L’Hôpital gives 
+\[ \frac{1/x}{1/(2\sqrt{x})} = \frac{2}{\sqrt{x}} \to 0. \]
+\item Logarithm $\frac{\ln(1+3u)}{u} \to 3$ by differentiating numerator and denominator at the limit. Exponentiate to get $e^3$.
+\end{enumerate}
+\subsection*{6.4\quad Squeeze theorem}
+\begin{enumerate}[label=\textbf{6.4.\arabic*}, leftmargin=*]
+\item Magnitude $\frac{1}{\sqrt{n}} \to 0$, hence zero.
+\item $\lvert a_n-3\rvert \le \frac{1}{n} \to 0$, hence $3$.
+\item Magnitude at most $\frac{n}{n^2} = \frac{1}{n} \to 0$ gives zero.
+\end{enumerate}
+\subsection*{6.5\quad Monotonicity}
+\begin{enumerate}[label=\textbf{6.5.\arabic*}, leftmargin=*]
+\item $n+3 > n+2 > 0$, so the reciprocals decrease.
+\item $\frac{n+1}{3}$ is below one at $1$, equal at $2$ and above thereafter. Eventually increasing.
+\item $\frac{1-\ln x}{x^2} < 0$ for $x > e$. Thus decreasing from $n = 3$, while $\frac{\ln 2}{2} < \frac{\ln 3}{3}$ since $8 < 9$.
+\end{enumerate}
+\subsection*{6.6\quad Boundedness}
+\begin{enumerate}[label=\textbf{6.6.\arabic*}, leftmargin=*]
+\item $-1 \le \cos n \le 1$ gives $1 \le a_n \le 3$.
+\item $1+n^2 \ge 2n$ gives $0 < a_n \le \frac{1}{2}$.
+\item Base $1$ works. If $1 \le a_n \le 2$, then $\frac{1}{2} \le \frac{1}{a_n} \le 1$, giving $\frac{3}{2} \le a_{n+1} \le 2$.
+\end{enumerate}
+\subsection*{6.7\quad Monotone convergence}
+\begin{enumerate}[label=\textbf{6.7.\arabic*}, leftmargin=*]
+\item It increases but exceeds any finite $M$ once $n > M$. No finite limit.
+\item It decreases and stays above $2$. Since $\frac{1}{n} \to 0$, limit $2$.
+\item Positive decreasing products have a limit. Cancellation leaves $\frac{1}{n+1} \to 0$.
+\end{enumerate}
+\subsection*{6.8\quad Recursive limits}
+\begin{enumerate}[label=\textbf{6.8.\arabic*}, leftmargin=*]
+\item $a_n = 2^{-n} \to 0$.
+\item $0,1,0,1,\ldots$ gives distinct subsequential limits despite fixed point $\frac{1}{2}$.
+\item $L = 4-\frac{L}{2}$ gives $L = \frac{8}{3}$. Error multiplies by $-\frac{1}{2}$, so magnitude $\left(\frac{1}{3}\right)2^{-n} \to 0$.
+\end{enumerate}
+
+\section*{Answers to checks and slips}
+\markright{Answers to checks and slips}
+\addcontentsline{toc}{section}{Answers to checks and slips}
+\subsection*{Opening puzzle}
+Define $a_1 = \sqrt{2}$ and $a_{n+1} = \sqrt{2+a_n}$. The sequence increases and stays below $2$, so it converges. The limit satisfies $L = \sqrt{2+L}$, so $L = 2$.
+\subsection*{6.1\quad Sequence notation}
+\textbf{Think first.} You cannot be sure. Counting from $n = 0$, $2^n$ gives $8$ but $\frac{n^2+n+2}{2}$ gives $7$. A sequence needs a rule, not just a few terms.
+
+\textbf{Quick check.} (C). There are $5-2 = 3$ doublings. Use $4\cdot 2^3 = 32$.
+
+\textbf{Spot the slip.} Line 3. From term $1$ to term $20$ there are $19$ steps. $a_{20} = 7-57 = -50$.
+
+\subsection*{6.2\quad Limits of sequences}
+\textbf{Think first.} No. A limit depends only on the tail.
+
+\textbf{Quick check.} (B). Every subsequence of a convergent sequence has the same limit. These two disagree.
+
+\textbf{Spot the slip.} Line 3. The odd terms tend to $-1$ and the even terms to $1$. Two different subsequence limits mean divergence.
+
+\subsection*{6.3\quad Evaluating limits}
+\textbf{Think first.} $\ln n\ll n^{10}\ll2^n\ll n!$. At $n = 10$ the ranking looks different. Growth comparisons are about the long run.
+
+\textbf{Quick check.} (A). Any fixed positive power of $n$ is eventually dominated by $2^n$, and powers of logarithms grow more slowly than positive polynomial powers.
+
+\textbf{Spot the slip.} Line 3. The approximation discards exactly what matters. Rationalize to get $\frac{n}{\sqrt{n^2+n}+n}\to\frac{1}{2}$.
+
+\subsection*{6.4\quad Squeeze theorem}
+\textbf{Think first.} Wherever the leash is tied. That is the squeeze theorem: shrinking bounds force the limit.
+
+\textbf{Quick check.} (C). The distance from five tends to zero because it is bounded by $\frac{1}{n}$.
+
+\textbf{Spot the slip.} Line 3. Those bounds stay at $1$ and $3$, so nothing is squeezed. Keep the $n$: $2-\frac{1}{n}\le a_n\le2+\frac{1}{n}$. Then the limit is $2$.
+
+\subsection*{6.5\quad Monotonicity}
+\textbf{Think first.} Yes, for example $\frac{n}{n+1}$. Increasing does not mean growing without bound.
+
+\textbf{Quick check.} (B). Multiplying a positive term by a factor between zero and one gives a smaller positive term.
+
+\textbf{Spot the slip.} Line 3. At $n = 1$ the ratio equals $1$: $a_1 = a_2 = \frac{1}{2}$. The strict decrease starts at $n = 2$.
+
+\subsection*{6.6\quad Boundedness}
+\textbf{Think first.} Induction. Show the first term is below $3$ and that a term below $3$ always produces another.
+
+\textbf{Quick check.} (A). Once every value in the interval produces another inside it, induction propagates the bound to all indices.
+
+\textbf{Spot the slip.} Line 3. Do not split the root. $\sqrt{6+a_n}\le\sqrt{6+3} = 3$, so the bound holds.
+
+\subsection*{6.7\quad Monotone convergence}
+\textbf{Think first.} Yes. It approaches the lowest height that it never passes, which might be below the ceiling itself.
+
+\textbf{Quick check.} (C). Terms get arbitrarily close to the supremum and monotonicity prevents them from dropping back down.
+
+\textbf{Spot the slip.} Line 3. The limit exists but could be smaller than $5$. For example $2-\frac{1}{n}$ also satisfies both lines. An upper bound need not be the least one.
+
+\subsection*{6.8\quad Recursive limits}
+\textbf{Think first.} In radians the display settles near $0.739$, the solution of $\cos L = L$. A convergent iteration must land on a fixed point.
+
+\textbf{Quick check.} (B). For $F(x) = 1-x$ starting at zero the sequence alternates between zero and one, although $\frac{1}{2}$ is fixed.
+
+\textbf{Spot the slip.} Line 3. The fixed point is only a candidate. Errors double: $a_{n+1}-3 = 2(a_n-3)$, so the sequence runs off to $-\infty$.
+

@@ -10,70 +10,74 @@
 const lessons=[
 ['Work & integrals','Why does a stiffer spring take more work?',
 'Pull a spring twice as far and you do four times the work. The force grows as you pull, so each extra centimetre costs more energy than the last.',
-'W = ∫₀ᵇ F(x) dx = ½kb²',
-'For an ideal spring, the applied force in a slow pull is F(x) = kx. Over a tiny stretch dx, work is approximately force times distance. Adding these pieces gives the area under the force curve. Here k = 100 N/m.',
-['Stretch',0,50,1,30,'cm','The shaded triangle has base b in metres and height 100b in newtons. Double the stretch from 20 to 40 cm and compare the areas.'],
-'Stretch the spring by 30 cm',
-['Convert first. The endpoint is b = 0.30 m, so the final force is 100(0.30) = 30 N.','Integrate the force. An antiderivative of 100x is 50x². Subtract the value at zero to get 50(0.30)² = 4.5 J.','Check with geometry. The average force is 15 N, half the final force. Multiplying by 0.30 m gives the same 4.5 J.'],
-[['How much work stretches this spring from rest to 20 cm?',['20 J','2 J','4 J'],1,'Convert centimetres to metres. Use the average force.','The force rises from 0 to 20 N. The area is ½(0.20)(20) = 2 J. Using the final force throughout would double the result.'],
-['How much additional work takes it from 20 cm to 40 cm?',['6 J','2 J','8 J'],0,'Subtract the two areas measured from rest.','W = 50(0.40² − 0.20²) = 8 − 2 = 6 J. The spring is already pulling back at 20 N.']]],
+'$W = \\int_0^b F(x)\\,dx = \\frac{1}{2}kb^2$',
+'For an ideal spring, the applied force in a slow pull is $F(x) = kx$. Over a tiny stretch $dx$, work is approximately force times distance. Adding these pieces gives the area under the force curve. Here $k = 100$ N/m.',
+['Stretch',0,50,1,30,'cm','The shaded triangle has base $b$ in metres and height $100b$ in newtons. Double the stretch from $20$ to $40$ cm and compare the areas.'],
+'Stretch the spring by $30$ cm',
+['Convert first. The endpoint is $b = 0.30$ m, so the final force is $100(0.30) = 30$ N.','Integrate the force. An antiderivative of $100x$ is $50x^2$. Subtract the value at zero to get $50(0.30)^2 = 4.5$ J.','Check with geometry. The average force is $15$ N, half the final force. Multiplying by $0.30$ m gives the same $4.5$ J.'],
+[['How much work stretches this spring from rest to $20$ cm?',['$20$ J','$2$ J','$4$ J'],1,'Convert centimetres to metres. Use the average force.','The force rises from $0$ to $20$ N. The area is $\\frac{1}{2}(0.20)(20) = 2$ J. Using the final force throughout would double the result.'],
+['How much additional work takes it from $20$ cm to $40$ cm?',['$6$ J','$2$ J','$8$ J'],0,'Subtract the two areas measured from rest.','$W = 50(0.40^2-0.20^2) = 8-2 = 6$ J. The spring is already pulling back at $20$ N.']]],
 ['Substitution','Spot the chain rule in reverse',
 'When a complicated expression and its derivative appear together, give the inner expression a short name. The integral often becomes a familiar power rule.',
-'∫ f(g(x)) g′(x) dx = ∫ f(u) du',
-'Set u = g(x), so du = g′(x) dx. For a definite integral, convert both endpoints to u as well. Below, 2x(1 + x²) turns into u because 2x dx becomes du.',
-['Upper limit b',0,2,.1,1,'','The shaded area from 0 to b equals the area under y = u from 1 to 1 + b². Watch how the new upper limit changes.'],
-'Evaluate ∫₀¹ 2x(1 + x²)³ dx',
-['Choose u = 1 + x². Its derivative is 2x, exactly the factor outside the cube.','At x = 0, u = 1. At x = 1, u = 2. The transformed integral is ∫₁² u³ du.','Raise the power and divide by four. The result is (2⁴ − 1⁴)/4 = 15/4.'],
-[['For ∫ x cos(x²) dx, what replaces x dx if u = x²?',['2 du','du','½ du'],2,'Differentiate u and isolate x dx.','du = 2x dx, so x dx = du/2. The integral becomes ½∫ cos(u) du = ½ sin(x²) + C.'],['Evaluate ∫₀² 2x/(1 + x²) dx.',['ln 5','ln 4','2 ln 5'],0,'The denominator has derivative 2x.','With u = 1 + x², the bounds become 1 and 5. Integrate 1/u to get ln 5 − ln 1 = ln 5.']]],
+'$\\int f(g(x))g\'(x)\\,dx = \\int f(u)\\,du$',
+'Set $u = g(x)$, so $du = g\'(x)\\,dx$. For a definite integral, convert both endpoints to $u$ as well. Below, $2x(1+x^2)$ turns into $u$ because $2x\\,dx$ becomes $du$.',
+['Upper limit $b$',0,2,.1,1,'','The shaded area from $0$ to $b$ equals the area under $y = u$ from $1$ to $1+b^2$. Watch how the new upper limit changes.'],
+'Evaluate $\\int_0^1 2x(1+x^2)^3\\,dx$',
+['Choose $u = 1+x^2$. Its derivative is $2x$, exactly the factor outside the cube.','At $x = 0$, $u = 1$. At $x = 1$, $u = 2$. The transformed integral is $\\int_1^2 u^3\\,du$.','Raise the power and divide by four. The result is $\\frac{2^4-1^4}{4} = \\frac{15}{4}$.'],
+[['For $\\int x\\cos(x^2)\\,dx$, what replaces $x\\,dx$ if $u = x^2$?',['$2\\,du$','$du$','$\\frac{1}{2}\\,du$'],2,'Differentiate $u$ and isolate $x\\,dx$.','$du = 2x\\,dx$, so $x\\,dx = \\frac{du}{2}$. The integral becomes $\\frac{1}{2}\\int\\cos u\\,du = \\frac{1}{2}\\sin(x^2)+C$.'],['Evaluate $\\int_0^2 \\frac{2x}{1+x^2}\\,dx$.',['$\\ln 5$','$\\ln 4$','$2\\ln 5$'],0,'The denominator has derivative $2x$.','With $u = 1+x^2$, the bounds become $1$ and $5$. Integrate $\\frac{1}{u}$ to get $\\ln 5-\\ln 1 = \\ln 5$.']]],
 ['Integration by parts','Move a derivative to simplify a product',
-'In x·eˣ, differentiating x makes it disappear and integrating eˣ leaves it unchanged. Integration by parts lets you take advantage of both facts.',
-'∫ u dv = uv − ∫ v du',
-'The product rule says d(uv) = u dv + v du. Integrate and rearrange. Pick u so its derivative is simpler, and choose dv so you can find v.',
-['Upper limit b',0,2,.1,1,'','The shaded area is ∫₀ᵇ x eˣ dx. Compare it with the boundary term b eᵇ. The amount you subtract is eᵇ − 1.'],
-'Find ∫ x eˣ dx',
-['Take u = x and dv = eˣ dx. Then du = dx and v = eˣ.','Substitute to get x eˣ − ∫ eˣ dx = (x − 1)eˣ + C.','Differentiate to check. The product rule gives eˣ + (x − 1)eˣ = x eˣ.'],
-[['For ∫ x sin x dx, take u = x. What is v?',['cos x','−cos x','−sin x'],1,'Which function has derivative sin x?','Integrate dv = sin x dx to get −cos x. The full answer is −x cos x + sin x + C.'],['Evaluate ∫₀¹ x eˣ dx.',['0','e − 1','1'],2,'Evaluate (x − 1)eˣ at both endpoints.','The upper value is 0 and the lower value is −1. Subtract to get 1.']]],
+'In $xe^x$, differentiating $x$ makes it disappear and integrating $e^x$ leaves it unchanged. Integration by parts lets you take advantage of both facts.',
+'$\\int u\\,dv = uv-\\int v\\,du$',
+'The product rule says $d(uv) = u\\,dv+v\\,du$. Integrate and rearrange. Pick $u$ so its derivative is simpler, and choose $dv$ so you can find $v$.',
+['Upper limit $b$',0,2,.1,1,'','The shaded area is $\\int_0^b xe^x\\,dx$. Compare it with the boundary term $be^b$. The amount you subtract is $e^b-1$.'],
+'Find $\\int xe^x\\,dx$',
+['Take $u = x$ and $dv = e^x\\,dx$. Then $du = dx$ and $v = e^x$.','Substitute to get $xe^x-\\int e^x\\,dx = (x-1)e^x+C$.','Differentiate to check. The product rule gives $e^x+(x-1)e^x = xe^x$.'],
+[['For $\\int x\\sin x\\,dx$, take $u = x$. What is $v$?',['$\\cos x$','$-\\cos x$','$-\\sin x$'],1,'Which function has derivative $\\sin x$?','Integrate $dv = \\sin x\\,dx$ to get $-\\cos x$. The full answer is $-x\\cos x+\\sin x+C$.'],['Evaluate $\\int_0^1 xe^x\\,dx$.',['$0$','$e-1$','$1$'],2,'Evaluate $(x-1)e^x$ at both endpoints.','The upper value is $0$ and the lower value is $-1$. Subtract to get $1$.']]],
 ['Differential equations','How fast will coffee cool?',
 'A hot drink cools quickly at first and slowly near room temperature. Model its rate of change as proportional to the gap between the drink and the room.',
-'dT/dt = −k(T − 20)',
-'Use 20°C for the room and k = 0.1 per minute. The minus sign makes the temperature fall whenever T exceeds 20. A solution is a whole function whose derivative obeys this rule.',
-['Elapsed time',0,40,1,10,'min','The dashed line is room temperature. After every 10 minutes, the remaining gap is multiplied by e⁻¹, about 0.368.'],
-'Start at 80°C and solve for T',
-['Let G = T − 20. Then G′ = −0.1G and G(0) = 60.','Separate variables. For this positive gap, dG/G = −0.1 dt gives ln G = −0.1t + C. Exponentiate to get G = A exp(−0.1t).','At t = 0, A = 60. Thus T = 20 + 60 exp(−0.1t). After 10 minutes it is about 42.1°C.'],
-[['At 50°C, what is the instantaneous rate of change?',['−3°C/min','−5°C/min','3°C/min'],0,'Use the temperature gap.','Substitute T = 50 into −0.1(T − 20). The 30°C gap gives −3°C/min.'],['When does the drink first reach 50°C?',['5 min','6.93 min','10 min'],1,'The original 60°C gap has halved.','30 = 60 exp(−0.1t). Take natural logs of ½ = exp(−0.1t) to get t = 10 ln 2 ≈ 6.93 minutes.']]],
+'$\\frac{dT}{dt} = -k(T-20)$',
+'Use $20\\,^\\circ\\mathrm{C}$ for the room and $k = 0.1$ per minute. The minus sign makes the temperature fall whenever $T$ exceeds $20$. A solution is a whole function whose derivative obeys this rule.',
+['Elapsed time',0,40,1,10,'min','The dashed line is room temperature. After every $10$ minutes, the remaining gap is multiplied by $e^{-1}$, about $0.368$.'],
+'Start at $80\\,^\\circ\\mathrm{C}$ and solve for $T$',
+['Let $G = T-20$. Then $G\' = -0.1G$ and $G(0) = 60$.','Separate variables. For this positive gap, $\\frac{dG}{G} = -0.1\\,dt$ gives $\\ln G = -0.1t+C$. Exponentiate to get $G = Ae^{-0.1t}$.','At $t = 0$, $A = 60$. Thus $T = 20+60e^{-0.1t}$. After $10$ minutes it is about $42.1\\,^\\circ\\mathrm{C}$.'],
+[['At $50\\,^\\circ\\mathrm{C}$, what is the instantaneous rate of change?',['$-3\\,^\\circ\\mathrm{C/min}$','$-5\\,^\\circ\\mathrm{C/min}$','$3\\,^\\circ\\mathrm{C/min}$'],0,'Use the temperature gap.','Substitute $T = 50$ into $-0.1(T-20)$. The $30\\,^\\circ\\mathrm{C}$ gap gives $-3\\,^\\circ\\mathrm{C/min}$.'],['When does the drink first reach $50\\,^\\circ\\mathrm{C}$?',['$5$ min','$6.93$ min','$10$ min'],1,'The original $60\\,^\\circ\\mathrm{C}$ gap has halved.','$30 = 60e^{-0.1t}$. Take natural logs of $\\frac{1}{2} = e^{-0.1t}$ to get $t = 10\\ln 2 \\approx 6.93$ minutes.']]],
 ['Sequences & series','Can infinitely many distances add up?',
 'Walk one metre, then half a metre, then a quarter. The distances form a sequence. Adding them gives a series. To understand an infinite sum, track the running totals, called partial sums.',
-'Sₙ = a(1 − rⁿ)/(1 − r)   for r ≠ 1',
-'In a geometric series, multiply each term by r to get the next. Multiply the sum by r and subtract it from itself. All middle terms cancel, leaving (1 − r)Sₙ = a − arⁿ. When |r| < 1, rⁿ tends to zero, so the total tends to a/(1 − r).',
-['Terms included',1,12,1,4,'','Each dot is a partial sum for a = 1 and r = ½. The terms approach zero, while the running totals approach the dashed line at 2.'],
+'$S_n = \\frac{a(1-r^n)}{1-r}\\quad\\text{for } r \\ne 1$',
+'In a geometric series, multiply each term by $r$ to get the next. Multiply the sum by $r$ and subtract it from itself. All middle terms cancel, leaving $(1-r)S_n = a-ar^n$. When $\\lvert r\\rvert < 1$, $r^n$ tends to zero, so the total tends to $\\frac{a}{1-r}$.',
+['Terms included',1,12,1,4,'','Each dot is a partial sum for $a = 1$ and $r = \\frac{1}{2}$. The terms approach zero, while the running totals approach the dashed line at $2$.'],
 'Find the distance left after four moves',
-['The first four moves add to 1 + ½ + ¼ + ⅛ = 1.875 m.','The infinite total is 1/(1 − ½) = 2 m. Subtract to get 0.125 m left.','A caution for other series: terms must tend to zero for a sum to converge, but that alone is insufficient. The harmonic series 1 + ½ + ⅓ + … diverges.'],
-[['What is 3 + 1 + ⅓ + … if the same ratio continues?',['4','6','4.5'],2,'Divide the second term by the first.','The ratio is ⅓, so the sum is 3/(1 − ⅓) = 9/2.'],['What happens to 1 − 1 + 1 − 1 + … in the usual partial-sum sense?',['It converges to 0','It diverges','It converges to ½'],1,'Write the first four running totals.','The totals alternate between 1 and 0. There is no single limit. Here r = −1 falls outside |r| < 1.']]],
+['The first four moves add to $1+\\frac{1}{2}+\\frac{1}{4}+\\frac{1}{8} = 1.875$ m.','The infinite total is $\\frac{1}{1-1/2} = 2$ m. Subtract to get $0.125$ m left.','A caution for other series: terms must tend to zero for a sum to converge, but that alone is insufficient. The harmonic series $1+\\frac{1}{2}+\\frac{1}{3}+\\cdots$ diverges.'],
+[['What is $3+1+\\frac{1}{3}+\\cdots$ if the same ratio continues?',['$4$','$6$','$4.5$'],2,'Divide the second term by the first.','The ratio is $\\frac{1}{3}$, so the sum is $\\frac{3}{1-1/3} = \\frac{9}{2}$.'],['What happens to $1-1+1-1+\\cdots$ in the usual partial-sum sense?',['It converges to $0$','It diverges','It converges to $\\frac{1}{2}$'],1,'Write the first four running totals.','The totals alternate between $1$ and $0$. There is no single limit. Here $r = -1$ falls outside $\\lvert r\\rvert < 1$.']]],
 ['Taylor series','Build a curve from its derivatives',
 'A tangent line matches a function’s value and slope at one point. A Taylor polynomial goes further by matching higher derivatives, capturing how the curve bends.',
-'P₂(x) = f(0) + f′(0)x + f″(0)x²/2',
-'For degree n at zero, add f⁽ⁿ⁾(0)xⁿ/n!. The factorial n! = 1 × 2 × … × n cancels the factor from differentiating xⁿ repeatedly. For eˣ, every derivative at zero is 1.',
-['Polynomial degree',0,8,1,2,'','The solid curve is eˣ and the dashed curve is its polynomial. They agree at zero. Raise the degree and watch the error at x = 1 shrink.'],
-'Approximate e⁰·² to degree two',
-['Use P₂(x) = 1 + x + x²/2. Substitute x = 0.2 to get 1 + 0.2 + 0.02 = 1.22.','The true value is about 1.221403, so the error is about 0.001403.','The cubic term adds 0.2³/6 ≈ 0.001333. This explains most of the gap. The exponential series converges for every real x.'],
-[['What is the coefficient of x⁴ in the expansion of eˣ about zero?',['1/24','1/4','1/16'],0,'Use the fourth derivative at zero and 4!.','The fourth derivative is eˣ, worth 1 at zero. Divide by 4 × 3 × 2 × 1 = 24.'],['For cos x, the first three values f(0), f′(0), f″(0) are 1, 0, −1. Find P₂.',['1 + x²/2','1 − x','1 − x²/2'],2,'Use the second derivative for the quadratic term.','The linear term vanishes. The quadratic coefficient is −1/2!, so P₂ = 1 − x²/2.']]],
+'$P_2(x) = f(0)+f\'(0)x+\\frac{f\'\'(0)x^2}{2}$',
+'For degree $n$ at zero, add $\\frac{f^{(n)}(0)x^n}{n!}$. The factorial $n! = 1\\times 2\\times\\cdots\\times n$ cancels the factor from differentiating $x^n$ repeatedly. For $e^x$, every derivative at zero is $1$.',
+['Polynomial degree',0,8,1,2,'','The solid curve is $e^x$ and the dashed curve is its polynomial. They agree at zero. Raise the degree and watch the error at $x = 1$ shrink.'],
+'Approximate $e^{0.2}$ to degree two',
+['Use $P_2(x) = 1+x+\\frac{x^2}{2}$. Substitute $x = 0.2$ to get $1+0.2+0.02 = 1.22$.','The true value is about $1.221403$, so the error is about $0.001403$.','The cubic term adds $\\frac{0.2^3}{6} \\approx 0.001333$. This explains most of the gap. The exponential series converges for every real $x$.'],
+[['What is the coefficient of $x^4$ in the expansion of $e^x$ about zero?',['$\\frac{1}{24}$','$\\frac{1}{4}$','$\\frac{1}{16}$'],0,'Use the fourth derivative at zero and $4!$.','The fourth derivative is $e^x$, worth $1$ at zero. Divide by $4\\times 3\\times 2\\times 1 = 24$.'],['For $\\cos x$, the first three values $f(0)$, $f\'(0)$, $f\'\'(0)$ are $1$, $0$, $-1$. Find $P_2$.',['$1+\\frac{x^2}{2}$','$1-x$','$1-\\frac{x^2}{2}$'],2,'Use the second derivative for the quadratic term.','The linear term vanishes. The quadratic coefficient is $-\\frac{1}{2!}$, so $P_2 = 1-\\frac{x^2}{2}$.']]],
 ['Parametric motion','Follow a moving point',
 'A moving object has two coordinates that change with time. The horizontal and vertical velocities tell you both its direction of travel and the slope of its path.',
-'dy/dx = (dy/dt)/(dx/dt)',
-'The chain rule gives dy/dt = (dy/dx)(dx/dt). Divide when dx/dt ≠ 0. For the path x = 2t, y = 4t − t², the horizontal speed stays constant while the vertical velocity changes sign.',
+'$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$',
+'The chain rule gives $\\frac{dy}{dt} = \\frac{dy}{dx}\\cdot\\frac{dx}{dt}$. Divide when $\\frac{dx}{dt} \\ne 0$. For the path $x = 2t$, $y = 4t-t^2$, the horizontal speed stays constant while the vertical velocity changes sign.',
 ['Time',0,4,.1,1,'s','The dashed tangent follows the direction of motion. Find the instant when it becomes horizontal. Both axes show metres.'],
 'Find the highest point',
-['Differentiate each coordinate. The velocities are x′ = 2 and y′ = 4 − 2t, so the slope is 2 − t.','Set the slope to zero. At t = 2 s, it changes from positive to negative.','Substitute into the position equations to get (4, 4) m. The object is still moving horizontally at 2 m/s.'],
-[['What is the slope at t = 3 s?',['−2','−1','1'],1,'Divide vertical velocity by horizontal velocity.','At 3 seconds, y′ = −2 and x′ = 2. The slope is −2/2 = −1.'],['What is the speed at t = 1 s? Use √(x′² + y′²).',['2√2 m/s','4 m/s','1 m/s'],0,'Find both velocity components first.','Both components are 2 m/s. The magnitude is √(4 + 4) = 2√2 m/s.']]],
+['Differentiate each coordinate. The velocities are $x\' = 2$ and $y\' = 4-2t$, so the slope is $2-t$.','Set the slope to zero. At $t = 2$ s, it changes from positive to negative.','Substitute into the position equations to get $(4,4)$ m. The object is still moving horizontally at $2$ m/s.'],
+[['What is the slope at $t = 3$ s?',['$-2$','$-1$','$1$'],1,'Divide vertical velocity by horizontal velocity.','At $3$ seconds, $y\' = -2$ and $x\' = 2$. The slope is $\\frac{-2}{2} = -1$.'],['What is the speed at $t = 1$ s? Use $\\sqrt{(x\')^2+(y\')^2}$.',['$2\\sqrt{2}$ m/s','$4$ m/s','$1$ m/s'],0,'Find both velocity components first.','Both components are $2$ m/s. The magnitude is $\\sqrt{4+4} = 2\\sqrt{2}$ m/s.']]],
 ['Polar curves','Measure area by sweeping an angle',
-'Polar coordinates locate a point by a radius r and an angle θ measured from the positive horizontal axis. Convert back with x = r cos θ and y = r sin θ.',
-'A = ½ ∫ r(θ)² dθ',
-'A thin wedge is approximately a circular sector. Its fraction of a full disk is dθ/(2π), so its area is ½r² dθ. Add wedges over an interval that traces the region once, using radians.',
-['Angle',0,360,5,120,'°','The radius is 2. The angle control uses degrees, converted to radians for the calculation. At 180° you have swept half a disk.'],
-'Find the area inside r = 2 cos θ',
-['Multiply by r. Since r² = x² + y² and r cos θ = x, the curve is (x − 1)² + y² = 1.','Trace the circle once from −π/2 to π/2. The area integrand is ½(2 cos θ)² = 1 + cos(2θ).','Evaluate θ + ½ sin(2θ) at the bounds. The sine terms vanish and the difference is π, matching a disk of radius 1.'],
-[['For r = 2 at θ = π/2, where is the point?',['(2, 0)','(0, −2)','(0, 2)'],2,'π/2 is a quarter turn counterclockwise.','Cosine is zero and sine is one. Multiply each by 2 to get (0, 2).'],['How much area does r = 3 sweep from 0 to π/3?',['π/2','3π/2','3π'],1,'Use the square of the radius.','½ × 3² × π/3 = 3π/2. This is one sixth of a disk of area 9π.']]]
+'Polar coordinates locate a point by a radius $r$ and an angle $\\theta$ measured from the positive horizontal axis. Convert back with $x = r\\cos\\theta$ and $y = r\\sin\\theta$.',
+'$A = \\frac{1}{2}\\int r(\\theta)^2\\,d\\theta$',
+'A thin wedge is approximately a circular sector. Its fraction of a full disk is $\\frac{d\\theta}{2\\pi}$, so its area is $\\frac{1}{2}r^2\\,d\\theta$. Add wedges over an interval that traces the region once, using radians.',
+['Angle',0,360,5,120,'degrees','The radius is $2$. The angle control uses degrees, converted to radians for the calculation. At $180^\\circ$ you have swept half a disk.'],
+'Find the area inside $r = 2\\cos\\theta$',
+['Multiply by $r$. Since $r^2 = x^2+y^2$ and $r\\cos\\theta = x$, the curve is $(x-1)^2+y^2 = 1$.','Trace the circle once from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$. The area integrand is $\\frac{1}{2}(2\\cos\\theta)^2 = 1+\\cos 2\\theta$.','Evaluate $\\theta+\\frac{1}{2}\\sin 2\\theta$ at the bounds. The sine terms vanish and the difference is $\\pi$, matching a disk of radius $1$.'],
+[['For $r = 2$ at $\\theta = \\frac{\\pi}{2}$, where is the point?',['$(2,0)$','$(0,-2)$','$(0,2)$'],2,'$\\frac{\\pi}{2}$ is a quarter turn counterclockwise.','Cosine is zero and sine is one. Multiply each by $2$ to get $(0,2)$.'],['How much area does $r = 3$ sweep from $0$ to $\\frac{\\pi}{3}$?',['$\\frac{\\pi}{2}$','$\\frac{3\\pi}{2}$','$3\\pi$'],1,'Use the square of the radius.','$\\frac{1}{2}\\cdot 3^2\\cdot\\frac{\\pi}{3} = \\frac{3\\pi}{2}$. This is one sixth of a disk of area $9\\pi$.']]]
 ];
+// Formulas are LaTeX between dollar signs, typeset with the copy of KaTeX that the main guide already loaded.
+const tex=()=>{const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),list=[];while(walk.nextNode())if(walk.currentNode.data.includes('$')&&!walk.currentNode.parentElement.closest('script,.katex'))list.push(walk.currentNode);
+ list.forEach(n=>{const span=document.createElement('span');n.data.split('$').forEach((v,j)=>{if(j%2){const m=document.createElement('span');parent.katex.render(v,m,{displayMode:!!n.parentElement.closest('.math'),throwOnError:false});span.append(m)}else span.append(v)});n.replaceWith(span)})};
+new MutationObserver(tex).observe(document.body,{childList:true,subtree:true});
 const $=s=>document.querySelector(s),main=$('main'),key='mat187-preview-v1';
 let done=[],i=0,q=-1,values=lessons.map(l=>l[5][4]);
 try{let s=JSON.parse(localStorage.getItem(key));if(s){done=s.done;i=s.i}}catch{}
@@ -131,10 +135,10 @@ function draw(){
  if(i<3){
  let u=i?t:t/100,f=[x=>100*x,x=>2*x*(1+x*x),x=>x*Math.exp(x)][i];
  g+=path([pt(0,0),...curve(f,0,u),pt(u,0)],'none','#f4dacc')+path(curve(f),ink)+path([pt(u,0),pt(u,f(u))],green,'none','4 3')+dot(u,f(u));
- v=['Work '+ +(50*u*u).toFixed(3)+' J','Area '+ +((1+u*u)**2/2-.5).toFixed(4)+' · u ≤ '+ +(1+u*u).toFixed(2),'Area '+((u-1)*Math.exp(u)+1).toFixed(3)][i]
+ v=['Work '+ +(50*u*u).toFixed(3)+' J','Area '+ +((1+u*u)**2/2-.5).toFixed(4)+' · $u \\le '+ +(1+u*u).toFixed(2)+'$','Area '+((u-1)*Math.exp(u)+1).toFixed(3)][i]
  }else if(i===3){
  let f=x=>20+60*Math.exp(-x/10);
- g+=path(curve(f),ink)+path([pt(0,20),pt(40,20)],green,'none','5 4')+dot(t,f(t));v=f(t).toFixed(1)+' °C'
+ g+=path(curve(f),ink)+path([pt(0,20),pt(40,20)],green,'none','5 4')+dot(t,f(t));v='$'+f(t).toFixed(1)+'\\,^\\circ\\mathrm{C}$'
  }else if(i===4){
  g+=path([pt(0,2),pt(12,2)],ink,'none','5 4');
  for(let n=1;n<=t;n++)g+=dot(n,2-2**(1-n));
@@ -149,9 +153,9 @@ function draw(){
  let r=t*Math.PI/180,arc=z=>Array.from({length:161},(_,j)=>pt(2*Math.cos(j*z/160),2*Math.sin(j*z/160)));
  g+=path([pt(0,0),...arc(r),pt(0,0)],green,'#cee5db')+path(arc(2*Math.PI),ink)+dot(2*Math.cos(r),2*Math.sin(r));v='Area '+(2*r).toFixed(3)
  }
- $('.value').textContent=v;
- let desc=['Force (N) vs stretch (m)','2x(1 + x²) vs x','x exp(x) vs x','Temperature (°C) vs time (min)','Partial sum vs term count','Exponential and Taylor polynomial vs x','Height vs horizontal position (m)','Radius 2 in the x-y plane'][i];
- $('#plot').innerHTML='<svg role="img" aria-label="'+desc+', '+v+'" viewBox="0 0 '+W+' '+H+'">'+g+'</svg><small>'+desc+'</small>'
+ $('.value').textContent=v;const plain=x=>x.replace(/[$\\{}]/g,'');
+ let desc=['Force (N) vs stretch (m)','$2x(1+x^2)$ vs $x$','$xe^x$ vs $x$','Temperature ($^\\circ\\mathrm{C}$) vs time (min)','Partial sum vs term count','Exponential and Taylor polynomial vs $x$','Height vs horizontal position (m)','Radius $2$ in the $x$-$y$ plane'][i];
+ $('#plot').innerHTML='<svg role="img" aria-label="'+plain(desc+', '+v)+'" viewBox="0 0 '+W+' '+H+'">'+g+'</svg><small>'+desc+'</small>'
 }
 window.onresize=()=>{if($('#plot'))draw()};go(i);
 </script></html>

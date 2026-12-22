@@ -48,6 +48,24 @@ function dashboard(){
  }
  if(temporary)root.prepend(node('p','warn','Storage is unavailable. This session’s changes may not persist.'))
 }
+// Set the math inside a plain answer label, such as "Mass M(t)" or "Interval of x".
+const labelMath=/\[[\d, π]+[\])]|a\(n\+1\) \/ a\(n\)|2 − a\(n\)|S − S₇|a\(n\+1\)|a\(n\)|M=1|\+ C\b|\b[A-Z]′|[−+]\d+|(?<![(°/])\b[b-zB-Z]\((?:\w)\)|(?<![(°/.])\b(?:[b-zB-HJ-Z]|A(?= for)|xi)\b(?!['’])|(?<=of )a$|^A$|ξ|y[₁₂]|\bpi\/3/g;
+function labelTex(label){
+ return toHTML(label.replace(labelMath,m=>'$'+m.replace('a(n+1) / a(n)','\\frac{a_{n+1}}{a_n}').replace('a(n+1)','a_{n+1}').replace('a(n)','a_n').replace('π','\\pi').replace('S₇','S_7').replace('y₁','y_1').replace('y₂','y_2').replace(/xi|ξ/,'\\xi').replace('′',"'").replace('−','-').replace('pi/3','\\frac{\\pi}{3}')+'$'))
+}
+function previewAnswer(input,key){
+ let box=input.parentElement.querySelector('.typed'),tex=answerTex(input.value,key);if(!box)return;
+ box.innerHTML=tex?'<span class="eq"></span>':'';if(tex){box.firstChild.textContent='\\displaystyle '+tex;typeset(box)}
+}
+// Count one checked answer. Shared by the exercises and the mock test.
+function recordAttempt(i,values,ok){
+ let r=records[i]??={answer:[],checks:0,missed:0,wrong:0,hints:0,help:0};
+ if(!r.checks)r.first=ok&&!r.help;
+ r.lastTried=JSON.stringify(values);r.answer=values;r.checks++;r.draft=false;r.time=Date.now();
+ if(ok){r.finished=true;r.secure=!r.hints&&!r.wrong&&!r.seen;done.add(i);update()}
+ else{r.missed++;r.wrong++;r.secure=false}
+ saveResults();return r
+}
 function renderExercise(box){
  let i=+box.dataset.exercise,{fields,hints,topic}=bank[i],section=box.parentElement;
  let r=records[i]??{answer:[],checks:0,missed:0,wrong:0,hints:0,help:0},solution=section.querySelector('.solution'),mix=i>=count;
@@ -58,7 +76,7 @@ function renderExercise(box){
  box.replaceChildren(form);
  let grid=form.querySelector('.answergrid'),message=form.querySelector('.response'),actions=form.querySelector('.actions'),hint=actions.lastChild,submit=actions.firstChild,history=form.lastChild,helpList=form.querySelector('.hintlist');
  const inputs=fields.map(([label,key],j)=>{
-  let el=node('div','afield','');let l=node('label','','');l.textContent=label;l.htmlFor='answer-'+i+'-'+j;el.append(l);
+  let el=node('div','afield','');let l=node('label','','');l.innerHTML=labelTex(label);l.htmlFor='answer-'+i+'-'+j;el.append(l);
   let input=document.createElement(key[0]==='!'?'select':'input');input.id=l.htmlFor;
   if(key[0]==='!'){
     input.add(new Option('Select an answer…',''));let opts=key.slice(1).split('/'),rotate=(17*i+7*j+1)%opts.length;
@@ -67,8 +85,8 @@ function renderExercise(box){
     input.type='text';input.maxLength=240;input.spellcheck=false;input.autocomplete='off';input.setAttribute('autocapitalize','off');
     input.placeholder=key[0]==='~'?'Interval, e.g. (0, 2]':i<30&&key.endsWith('+C')?'Expression + C':'Type an exact value or expression';
   }
-  input.value=r.answer[j]||'';el.append(input,node('small','explanation',''));grid.append(el);
-  input.oninput=()=>{r.answer[j]=input.value;r.draft=true;write();input.removeAttribute('aria-invalid');input.className='';input.nextElementSibling.textContent='';message.replaceChildren();message.className='response'};
+  input.value=r.answer[j]||'';el.append(input,node('small','explanation',''),node('div','typed',''));grid.append(el);previewAnswer(input,key);
+  input.oninput=()=>{previewAnswer(input,key);r.answer[j]=input.value;r.draft=true;write();input.removeAttribute('aria-invalid');input.className='';input.nextElementSibling.textContent='';message.replaceChildren();message.className='response'};
   return input
  });
  if(fields.length===1)grid.classList.add('single');
@@ -100,11 +118,7 @@ function renderExercise(box){
   scores.forEach(([pass,reason],j)=>{let q=inputs[j];q.className=pass?'valid':'invalid';q.setAttribute('aria-invalid',String(!pass));q.nextElementSibling.textContent=pass&&inputs.length>1?'Correct':reason});
   if(incomplete){feedback(false,'Check the input format','No attempt counted. Complete all fields using the input guide.');return}
   if(!replay)r.answer=values;if(!replay&&(!r.lastTried||JSON.stringify(values)!==r.lastTried)){
-    if(!r.checks)r.first=ok&&!r.help;
-    r.lastTried=JSON.stringify(values);r.checks++;r.draft=false;r.time=Date.now();
-    if(ok){r.finished=true;r.secure=!r.hints&&!r.wrong&&!r.seen;done.add(i);update()}
-    else {r.missed++;r.wrong++;r.secure=false}
-    write()
+    records[i]=r;recordAttempt(i,values,ok);if(ok)solvedToday(i)
   }
   if(ok)success();
   else feedback(false,fields.length>1?total+' of '+fields.length+' parts correct':'Not quite yet',r.hints===0?'Try the first hint for a starting point.':r.hints===1?'Open the second hint for the next step.':'Compare your setup with the worked solution, then try again.');
@@ -116,8 +130,9 @@ function renderExercise(box){
 function setupPractice(){
  if(current==='progress'){dashboard();return}
  if(!$('.solvebox'))return;
- let tips=node('details','formathelp','<summary>'+icon('circle-help')+' How to enter answers</summary><p>Use <code>2x</code>, <code>x^2</code>, <code>sqrt(3)</code>, <code>ln(abs(x))</code>, <code>exp(t)</code>, <code>sin(x)</code>, <code>atan(x)</code>, <code>pi</code> and parentheses. Write <code>1/(2x)</code> to divide by the entire product. Enter only the right-hand side in the stated units.</p><p>Use <code>[-1, 2)</code> for intervals and <code>inf</code> for infinity. For variables, match the case shown. For Unit 1 indefinite integrals include <code>+ C</code>. Use exact values or at least five significant digits.</p><p>Expressions are compared at sampled points. For proofs, models and series, the fields check specific results. Compare domain restrictions and written reasoning with the full solution. Hints and individual solution reveals add unfinished questions to your review queue.</p>');
- let row=node('div','practicebar','');let link=node('button','reviewjump',icon('chart-no-axes-combined')+' Practice insights');link.dataset.go='progress';row.append(link,tips);
+ let tips=node('details','formathelp','<summary>'+icon('circle-help')+' How to enter answers</summary><p>Use <code>2x</code>, <code>x^2</code>, <code>sqrt(3)</code>, <code>ln(abs(x))</code>, <code>exp(t)</code>, <code>sin(x)</code>, <code>atan(x)</code>, <code>pi</code> and parentheses. Write <code>1/(2x)</code> to divide by the entire product. Enter only the right-hand side in the stated units.</p><p>Use <code>[-1, 2)</code> for intervals and <code>inf</code> for infinity. For variables, match the case shown. For Unit 1 indefinite integrals include <code>+ C</code>. Use exact values or at least five significant digits. The typeset preview under the box shows how your entry was read.</p><p>Expressions are compared at sampled points. For proofs, models and series, the fields check specific results. Compare domain restrictions and written reasoning with the full solution. Hints and individual solution reveals add unfinished questions to your review queue.</p>');
+ const drill=drills.find(d=>d.topic===current.replace('.p',''));
+ let row=node('div','practicebar','');let link=node('button','reviewjump',icon('chart-no-axes-combined')+' Practice insights');link.dataset.go='progress';row.append(link);if(drill){let b=node('button','reviewjump',icon('wand-sparkles')+' Endless drill');b.dataset.studio='drill:'+drill.topic;row.append(b)}row.append(tips);
  $('article>p').after(row);
  all('.solvebox').forEach(renderExercise)
 }

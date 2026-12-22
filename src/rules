@@ -1,11 +1,11 @@
-Singularity or infinite bound|Split and take limits|For $\int_{-1}^1 dx/x$, split at zero. The right part is $\lim_{t\to0^+}(-\ln t)=+\infty$, so the ordinary integral diverges. See Unit 2 for improper cutoffs.|9
-Symmetric bounds|Check odd and even parts|On $[-1,1]$, $x e^{x^2}$ is odd and continuous. The left and right contributions cancel to give zero.|9
-Simple powers or sums|Use direct primitives|For $\int(x+1)dx$, integrate separately to get $x^2/2+x+C$.|0
-Inner derivative present|Substitute|In $\int x\cos(x^2)dx$, $u=x^2$ gives $du=2x\,dx$. The result is $\frac12\int\cos u\,du=\sin(x^2)/2+C$.|1
-Polynomial times exponential or trig|Use parts or a table|For $\int x^3 e^x dx$, differentiating $x^3$ gives $3x^2,6x,6,0$. The primitive is $e^x(x^3-3x^2+6x-6)+C$.|3
-Logarithm or inverse trig|Try parts|For $\int\arctan x\,dx$, take $u=\arctan x$, $v=x$. This gives $x\arctan x-\int x/(1+x^2)dx=x\arctan x-\frac12\ln(1+x^2)+C$.|2
-Sine and cosine powers|Inspect parity|For $\sin^2x\cos^3x$, save $\cos x\,dx$ and let $u=\sin x$. The remaining polynomial is $u^2(1-u^2)$.|4
-Secant, tangent or mixed angles|Reserve a derivative or split frequencies|For $\sec^4x$, save $\sec^2x\,dx$ and write the other pair as $1+\tan^2x$. With $u=\tan x$ this leaves $1+u^2$.|5
-Quadratic radical|Complete the square|$\sqrt{5-2x-x^2}=\sqrt{6-(x+1)^2}$. Use $x+1=\sqrt6\sin\theta$ with $\cos\theta\ge0$.|6
-Rational with linear factors|Divide, then decompose|For $1/[x(x-2)]$ use $A/x+B/(x-2)$. Clearing gives $1=A(x-2)+Bx$, so $A=-1/2$, $B=1/2$.|7
-Irreducible quadratic|Match its derivative|For $(x+3)/(x^2+4)$ the numerator is half the derivative plus $3$. Expect a logarithm and an inverse tangent.|8
+Singularity or infinite bound|Split and take limits|For $\int_{-1}^1 \frac{dx}{x}$, split at zero. The right part is $\lim_{t\to 0^+} (-\ln t) = +\infty$, so the ordinary integral diverges. See Unit 2 for improper cutoffs.|9
+Symmetric bounds|Check odd and even parts|On $[-1,1]$, $xe^{x^2}$ is odd and continuous. The left and right contributions cancel to give zero.|9
+Simple powers or sums|Use direct primitives|For $\int(x+1)\,dx$, integrate separately to get $\frac{x^2}{2}+x+C$.|0
+Inner derivative present|Substitute|In $\int x\cos(x^2)\,dx$, $u = x^2$ gives $du = 2x\,dx$. The result is $\frac{1}{2}\int\cos u\,du = \frac{\sin(x^2)}{2}+C$.|1
+Polynomial times exponential or trig|Use parts or a table|For $\int x^3e^x\,dx$, differentiating $x^3$ gives $3x^2,6x,6,0$. The primitive is $e^x(x^3-3x^2+6x-6)+C$.|3
+Logarithm or inverse trig|Try parts|For $\int\arctan x\,dx$, take $u = \arctan x$, $v = x$. This gives $x\arctan x-\int\frac{x}{1+x^2}\,dx = x\arctan x-\frac{1}{2}\ln(1+x^2)+C$.|2
+Sine and cosine powers|Inspect parity|For $\sin^2x\cos^3x$, save $\cos x\,dx$ and let $u = \sin x$. The remaining polynomial is $u^2(1-u^2)$.|4
+Secant, tangent or mixed angles|Reserve a derivative or split frequencies|For $\sec^4x$, save $\sec^2x\,dx$ and write the other pair as $1+\tan^2x$. With $u = \tan x$ this leaves $1+u^2$.|5
+Quadratic radical|Complete the square|$\sqrt{5-2x-x^2} = \sqrt{6-(x+1)^2}$. Use $x+1 = \sqrt{6}\sin\theta$ with $\cos\theta \ge 0$.|6
+Rational with linear factors|Divide, then decompose|For $\frac{1}{x(x-2)}$ use $\frac{A}{x}+\frac{B}{x-2}$. Clearing gives $1 = A(x-2)+Bx$, so $A = -\frac{1}{2}$, $B = \frac{1}{2}$.|7
+Irreducible quadratic|Match its derivative|For $\frac{x+3}{x^2+4}$ the numerator is half the derivative plus $3$. Expect a logarithm and an inverse tangent.|8

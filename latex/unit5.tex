@@ -1,0 +1,1221 @@
+\chapter{Parametric and polar curves}
+\label{ch:5}
+
+\begin{lead}
+A graph $y = f(x)$ cannot loop, cross itself or describe when a moving object arrives. Parameters and polar angles can. The calculus barely changes: every formula is the chain rule or Pythagoras again.
+\end{lead}
+\begin{puzzle}
+A wheel of radius $1$ rolls along a road. A pebble stuck in its tyre follows $x = t-\sin t$, $y = 1-\cos t$. How far does the pebble travel in one turn: more or less than the $2\pi$ that the wheel moves?
+
+\hfill\emph{Answer at the end of the unit.}
+\end{puzzle}
+\begin{goals}
+\begin{itemize}
+\item Trace a curve with its direction and repeats
+\item Find slopes, lengths and areas from a parameter
+\item Sketch polar curves from signs and zeros
+\item Avoid counting a region twice
+\end{itemize}
+
+\end{goals}
+
+\section{Parametric curves}
+\label{sec:5.1}
+A parameter acts like a clock. It records which point comes next, even on a curve that doubles back.
+
+\begin{think}
+Two ants follow the same circular track, one twice as fast. Do they trace the same curve?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,xlabel=$x$,ylabel=$y$,axis equal image,xmin=-3.6,xmax=3.6,ymin=-2.5,ymax=2.5,trig format plots=rad]
+\addplot[black!30,domain=0:2*pi] ({3*cos(x)},{2*sin(x)});
+\addplot[rust,domain=0:2.2,-stealth] ({3*cos(x)},{2*sin(x)});
+\end{axis}
+\end{tikzpicture}
+\figcaption{The path $(3\cos t,2\sin t)$ starts at $(3,0)$ and runs counterclockwise.}
+\end{center}
+\begin{keyresult}
+For $x = f(t),y = g(t)$ the image consists only of points reached by allowed $t$. Orientation follows increasing $t$. Elimination must preserve restrictions and multiplicity.
+\end{keyresult}
+\subsection*{When to use it}
+Two coordinates depend on one variable.
+\subsection*{Method}
+\begin{enumerate}
+\item Sample endpoints and intermediate points.
+\item Eliminate the parameter if possible.
+\item Restore range and direction.
+\end{enumerate}
+\begin{example}{Foundations}
+$x = 2t-1,y = t^2$, $0 \le t \le 2$
+\tcblower
+\begin{enumerate}
+\item $t = \frac{x+1}{2}$, so $y = \frac{(x+1)^2}{4}$.
+\item $x$ increases from $-1$ to $3$. Trace from $(-1,0)$ to $(3,4)$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$x = 3\cos t,y = 2\sin t$, $0 \le t \le 3\pi$
+\tcblower
+\begin{enumerate}
+\item Divide by the semiaxes. 
+\[ \frac{x^2}{9}+\frac{y^2}{4} = \cos^2t+\sin^2t = 1. \]
+\item At $0,\frac{\pi}{2},\pi$ visit $(3,0),(0,2),(-3,0)$, hence counterclockwise.
+\item The first $2\pi$ traces once. The remaining $\pi$ repeats the upper half.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+How does $(\cos t,-\sin t)$ move just after $t = 0$?
+\begin{enumerate}[label=(\Alph*)]
+\item Counterclockwise from $(1,0)$
+\item Clockwise from $(1,0)$
+\item Clockwise from $(0,1)$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+An implicit equation alone can hide retracing.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $x = \sin t$, $y = \sin^2t$ gives $y = x^2$.
+\item The parameter ranges over all real $t$.
+\item So the path is the entire parabola.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.1.\arabic*}, leftmargin=*]
+\item \level{Warm-up} $x = t,y = 3t+1$, $t \ge 0$.
+\item \level{Standard} $x = t^2,y = t$, $-1 \le t \le 1$.
+\item \level{Challenge} $x = \cos 2t,y = \sin 2t$, $0 \le t \le 2\pi$.
+\end{enumerate}
+\subsection*{Connections}
+Position functions connect directly to velocity.
+
+\section{Parametric tangents}
+\label{sec:5.2}
+Slope compares vertical and horizontal rates at the same time.
+
+\begin{think}
+A car moves $3$ m east and $2$ m north each second. What is the slope of its path?
+\end{think}
+\begin{keyresult}
+For continuously differentiable coordinates with $x' \ne 0$, $\frac{dy}{dx} = \frac{y'}{x'}$ by the chain rule. Horizontal if $y' = 0,x' \ne 0$, vertical if $x' = 0,y' \ne 0$.
+\end{keyresult}
+\subsection*{When to use it}
+Find tangent lines or special parameter values.
+\subsection*{Method}
+\begin{enumerate}
+\item Differentiate both coordinates.
+\item Check denominator and numerator separately.
+\item Evaluate the point and use point-slope form or $x = x_0$.
+\end{enumerate}
+\begin{example}{Foundations}
+$x = t^2,y = t^3$ at $t = 2$
+\tcblower
+\begin{enumerate}
+\item Point $(4,8)$, velocity $(2t,3t^2) = (4,12)$.
+\item Slope $\frac{12}{4} = 3$, so $y-8 = 3(x-4)$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Classify tangents of $x = t^3-3t,y = t^2$
+\tcblower
+\begin{enumerate}
+\item $x' = 3t^2-3$, $y' = 2t$. At $t = 0$, $y' = 0$ and $x' = -3$, giving $y = 0$.
+\item At $t = \pm 1$, $x' = 0$ and $y' = \pm 2$.
+\item The points $(-2,1),(2,1)$ give vertical lines $x = -2$ and $x = 2$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+At a regular point $x' = 0$ and $y' = 5$. What tangent occurs?
+\begin{enumerate}[label=(\Alph*)]
+\item Vertical
+\item Horizontal
+\item Slope 5
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+If both rates vanish inspect a limit or eliminate $t$.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $x = t^2$, $y = t^3-3t$.
+\item $x' = 2t$ and $y' = 3t^2-3$.
+\item Horizontal tangents occur where $x' = 0$, at $t = 0$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.2.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Slope of $(3t,t^2)$ at $t = 3$.
+\item \level{Standard} Tangent to $(\cos t,\sin t)$ at zero.
+\item \level{Challenge} Tangent of $(t^3,t^6)$ at zero.
+\end{enumerate}
+\subsection*{Connections}
+This is also the polar slope rule after conversion.
+
+\section{Parametric concavity}
+\label{sec:5.3}
+To measure how slope changes with horizontal position, convert the time derivative of slope into an $x$ derivative again.
+
+\begin{think}
+Is $\displaystyle \frac{d^2y}{dx^2}$ just $\displaystyle \frac{y''(t)}{x''(t)}$?
+\end{think}
+\begin{keyresult}
+For twice continuously differentiable coordinates with $x' \ne 0$, 
+\[ \frac{d^2y}{dx^2} = \frac{d(y'/x')/dt}{x'} = \frac{x'y''-y'x''}{(x')^3}. \]
+\end{keyresult}
+\subsection*{When to use it}
+Find concavity or inflection points.
+\subsection*{Method}
+\begin{enumerate}
+\item Compute slope.
+\item Differentiate slope in $t$ and divide by $x'$ again.
+\item Test the sign on adjacent regular intervals.
+\end{enumerate}
+\begin{example}{Foundations}
+$x = 2t$, $y = t^3$
+\tcblower
+\begin{enumerate}
+\item Slope $\frac{3t^2}{2}$ has derivative $3t$.
+\item Second derivative $\frac{3t}{2}$ changes from negative to positive at $0$. Inflection at $(0,0)$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+$x = t^2,y = t^3-t$ for $t \ne 0$
+\tcblower
+\begin{enumerate}
+\item Slope 
+\[ \frac{3t^2-1}{2t} = \frac{3t}{2}-\frac{1}{2t}. \]
+\item Differentiate to get $\frac{3}{2}+\frac{1}{2t^2}$. Divide by $2t$ to obtain $\frac{3t^2+1}{4t^3}$.
+\item Negative for $t < 0$, positive for $t > 0$. At zero $x' = 0$ so these are different graph branches.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+If $x' = 3$ and the slope is $2t$, what is $\displaystyle \frac{d^2y}{dx^2}$?
+\begin{enumerate}[label=(\Alph*)]
+\item $2$
+\item $6$
+\item $\displaystyle \frac{2}{3}$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Moving left reverses the sign of the time derivative of slope.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $x = t^2$, $y = t^3$ has slope $\displaystyle \frac{3t}{2}$ for $t\ne0$.
+\item Its $t$-derivative is $\displaystyle \frac{3}{2}$.
+\item So $\displaystyle \frac{d^2y}{dx^2} = \frac{3}{2}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.3.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Second derivative of $(t,t^2)$.
+\item \level{Standard} Second derivative of $(-t,t^2)$.
+\item \level{Challenge} Concavity of $(e^t,t)$?
+\end{enumerate}
+\subsection*{Connections}
+This distinguishes geometric bending from vertical acceleration.
+
+\section{Parametric area}
+\label{sec:5.4}
+Vertical slices have signed width $dx = x'(t)\,dt$. Orientation matters as much as height.
+
+\begin{think}
+You walk once around a field with a GPS. Can your track alone give the area?
+\end{think}
+\begin{keyresult}
+On a piecewise smooth monotone-$x$ arc 
+\[ \int y\,dx = \int y(t)x'(t)\,dt. \]
+For a simple closed piecewise smooth curve traced once counterclockwise, $A = -\oint y\,dx = \oint x\,dy$. Reverse signs clockwise.
+\end{keyresult}
+\subsection*{When to use it}
+Find area under a parametrized graph or inside a loop.
+\subsection*{Method}
+\begin{enumerate}
+\item Mark traversal and bounds.
+\item Use signed width or a closed-loop formula.
+\item Split where coverage changes and report positive geometric area.
+\end{enumerate}
+\begin{example}{Foundations}
+Under $x = t^2,y = t$, $0 \le t \le 2$
+\tcblower
+\begin{enumerate}
+\item $dx = 2t\,dt$ and $x$ increases.
+\item \[ A = \int_0^2 2t^2\,dt = 2\left(\frac{8}{3}\right) = \frac{16}{3}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Inside $(3\cos t,2\sin t)$ for one turn
+\tcblower
+\begin{enumerate}
+\item The ellipse is counterclockwise on $[0,2\pi]$. Use $dy = 2\cos t\,dt$.
+\item \[ A = \int_0^{2\pi} 6\cos^2t\,dt = 3\int_0^{2\pi} (1+\cos 2t)\,dt. \]
+\item \[ 3\left[t+\frac{\sin 2t}{2}\right]_0^{2\pi} = 6\pi. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For one counterclockwise traversal of a simple closed curve, which integral gives its positive area?
+\begin{enumerate}[label=(\Alph*)]
+\item $\oint y\,dx$
+\item $\oint x\,dy$
+\item $\oint dx$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Retracing counts repeatedly. One global absolute value may hide cancelling loops.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $x = 4-t$, $y = t$ on $[0,4]$ moves right to left.
+\item $\displaystyle \int y\,dx = \int_0^4t(-1)\,dt = -8$.
+\item The area under the segment is $-8$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.4.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Under $(2t,t)$ on $[0,1]$.
+\item \level{Standard} Geometric area under $(1-t,t^2)$ on $[0,1]$.
+\item \level{Challenge} Area enclosed by $(\cos t,-\sin t)$ over one turn.
+\end{enumerate}
+\subsection*{Connections}
+Substitution in 1.2 explains the signed differential.
+
+\section{Parametric arc length}
+\label{sec:5.5}
+A tiny displacement has two components. Pythagoras combines both before summing distances.
+
+\begin{think}
+A runner finishes a lap where they started. What does the integral of speed say?
+\end{think}
+\begin{keyresult}
+For a piecewise continuously differentiable path on $[a,b]$, 
+\[ L = \int_a^b \sqrt{x'^2+y'^2}\,dt. \]
+Repeated portions count each traversal.
+\end{keyresult}
+\subsection*{When to use it}
+Find total path length or perimeter.
+\subsection*{Method}
+\begin{enumerate}
+\item Check the traversal interval.
+\item Compute both derivatives and speed.
+\item Integrate, splitting absolute values at sign changes.
+\end{enumerate}
+\begin{example}{Foundations}
+Length of $(3t,4t)$ on $[0,2]$
+\tcblower
+\begin{enumerate}
+\item Speed $\sqrt{9+16} = 5$.
+\item $L = 5(2-0) = 10$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Length of $(t^2,t^3)$ on $[-1,1]$
+\tcblower
+\begin{enumerate}
+\item Speed $\sqrt{4t^2+9t^4} = \lvert t\rvert\sqrt{4+9t^2}$.
+\item By symmetry 
+\[ L = 2\int_0^1 t\sqrt{4+9t^2}\,dt. \]
+Set $u = 4+9t^2$, $du = 18t\,dt$.
+\item \[ L = \frac{1}{9}\int_4^{13} \sqrt{u}\,du = \frac{2}{27}(13^{3/2}-8). \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+A point completes a circle of radius 2 twice. What distance has it travelled?
+\begin{enumerate}[label=(\Alph*)]
+\item $8\pi$
+\item $4\pi$
+\item 0
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Net displacement can vanish for a long trip.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $x = t^2$, $y = t^2$ on $[-1,1]$.
+\item The speed is $\sqrt{4t^2+4t^2} = 2\sqrt{2}\,t$.
+\item The length is $\displaystyle \int_{-1}^{1}2\sqrt{2}\,t\,dt = 0$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.5.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Length of $(t,0)$ on $[-2,2]$.
+\item \level{Standard} Length of $(2\cos t,2\sin t)$ on $[0,\pi]$.
+\item \level{Challenge} Distance for $(t^2,0)$ on $[-2,2]$.
+\end{enumerate}
+\subsection*{Connections}
+Cartesian arc length is the case $x = t$.
+
+\section{Velocity and acceleration}
+\label{sec:5.6}
+Velocity includes direction. Acceleration can turn the velocity without changing its magnitude.
+
+\begin{think}
+A car rounds a bend at a steady $50$ km/h. Is it accelerating?
+\end{think}
+\begin{keyresult}
+For twice differentiable position $\mathbf{r} = (x,y)$, $\mathbf{v} = \mathbf{r}'$, $\mathbf{a} = \mathbf{r}''$, speed $s = \lvert\mathbf{v}\rvert$. For $s > 0$, $s' = \frac{\mathbf{v}\cdot\mathbf{a}}{s}$ by differentiating $s^2$.
+\end{keyresult}
+\subsection*{When to use it}
+The question distinguishes speeding up, direction, position or displacement.
+\subsection*{Method}
+\begin{enumerate}
+\item Differentiate componentwise.
+\item Use a norm for speed and a difference for displacement.
+\item Test the dot product for change of speed.
+\end{enumerate}
+\begin{example}{Foundations}
+$\mathbf{r} = (t^2,3t)$ at $t = 2$
+\tcblower
+\begin{enumerate}
+\item $\mathbf{v} = (2t,3) = (4,3)$, $\mathbf{a} = (2,0)$.
+\item Speed $\sqrt{16+9} = 5$ and $s' = \frac{8}{5}$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+When is $(t^2-4t,3t)$ slowest for $t \ge 0$?
+\tcblower
+\begin{enumerate}
+\item Speed squared is $(2t-4)^2+9$. The square is minimized at $t = 2$.
+\item Then $\mathbf{v} = (0,3)$ and minimum speed is $3$.
+\item $\mathbf{a} = (2,0)$ gives $\mathbf{v}\cdot\mathbf{a} = 4t-8$, negative before $2$ and positive after.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For nonzero velocity, what does $\mathbf{v}\cdot\mathbf{a} < 0$ mean?
+\begin{enumerate}[label=(\Alph*)]
+\item Position must be negative
+\item Speed is constant
+\item Speed is decreasing
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A stationary vertical coordinate does not imply zero velocity.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $\mathbf{v} = (3t,4)$.
+\item Speed is $\sqrt{9t^2+16}$.
+\item The rate of change of speed is $\lvert\mathbf{a}\rvert = \lvert(3,0)\rvert = 3$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.6.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Velocity of $(t^3,2t)$ at $1$.
+\item \level{Standard} Acceleration of $(\cos t,\sin t)$.
+\item \level{Challenge} At $\mathbf{v} = (3,-4),\mathbf{a} = (-2,1)$ find $s'$.
+\end{enumerate}
+\subsection*{Connections}
+Net force in 4.13 sets acceleration.
+
+\section{Polar coordinates}
+\label{sec:5.7}
+An angle picks a direction. A negative radius moves backward along that line.
+
+\begin{think}
+How many polar labels does a single point have?
+\end{think}
+\begin{keyresult}
+For real $r,\theta$, $x = r\cos\theta,y = r\sin\theta$, $r^2 = x^2+y^2$. For positive radius choose the correct quadrant via $\operatorname{atan2}(y,x)$. Adding $2\pi k$ or negating radius and adding $\pi$ gives equivalent points for integer $k$. At zero any angle works.
+\end{keyresult}
+\subsection*{When to use it}
+The geometry depends on distance and direction from the pole.
+\subsection*{Method}
+\begin{enumerate}
+\item Decide the radius sign.
+\item Use both coordinate signs for the angle.
+\item Verify with sine and cosine.
+\end{enumerate}
+\begin{example}{Foundations}
+Convert $\displaystyle (r,\theta) = \left(-2,\frac{\pi}{3}\right)$
+\tcblower
+\begin{enumerate}
+\item $x = -2\left(\frac{1}{2}\right) = -1$.
+\item $y = -\frac{2\sqrt{3}}{2} = -\sqrt{3}$. Positive-radius form is $\left(2,\frac{4\pi}{3}\right)$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Convert $(x,y) = (-\sqrt{3},1)$ in two ways
+\tcblower
+\begin{enumerate}
+\item $r = \sqrt{3+1} = 2$. Reference angle $\frac{\pi}{6}$ in quadrant II gives $\frac{5\pi}{6}$.
+\item For negative radius subtract $\pi$ from the angle. Thus $\left(2,\frac{5\pi}{6}\right)$ and $\left(-2,-\frac{\pi}{6}\right)$ agree.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Which positive-radius point is equivalent to $\displaystyle \left(-3,\frac{\pi}{4}\right)$?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \left(3,\frac{\pi}{4}\right)$
+\item $\displaystyle \left(3,\frac{5\pi}{4}\right)$
+\item $\displaystyle \left(3,\frac{3\pi}{4}\right)$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Tangent alone cannot identify the quadrant.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Convert $(-1,-1)$ to polar form with $r > 0$.
+\item $r = \sqrt{2}$.
+\item $\tan\theta = 1$, so $\displaystyle \theta = \frac{\pi}{4}$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.7.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Convert $(3,\pi)$ to Cartesian.
+\item \level{Standard} Convert $(0,-4)$ to positive polar radius.
+\item \level{Challenge} Convert $r = 4\cos\theta$ to Cartesian.
+\end{enumerate}
+\subsection*{Connections}
+These substitutions convert polar curves to parametric ones.
+
+\section{Graphing polar families}
+\label{sec:5.8}
+Trace how far the point travels along successive rays. A sign change flips it to the opposite side.
+
+\begin{think}
+How many petals would you expect from $r = \cos2\theta$?
+\end{think}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[book,axis equal image,xmin=-1.2,xmax=1.2,ymin=-1.1,ymax=1.1,xtick=\empty,ytick=\empty,trig format plots=rad,samples=240]
+\addplot[draw=none,fill=tea!20,domain=-pi/6:pi/6] ({cos(3*x)*cos(x)},{cos(3*x)*sin(x)});
+\addplot[rust,domain=0:pi] ({cos(3*x)*cos(x)},{cos(3*x)*sin(x)});
+\end{axis}
+\end{tikzpicture}
+\figcaption{The rose $r = \cos 3\theta$. The shaded petal lies between the zeros $\theta = \pm\frac{\pi}{6}$.}
+\end{center}
+\begin{keyresult}
+For $a,b > 0$, $r = 2a\cos\theta$ is a circle. In $r = a+b\cos\theta$ equality gives a cardioid, $a < b$ gives an inner-loop limaçon, $a > b$ no inner loop. For $r = a\cos(n\theta)$ or sine with positive integer $n$, odd $n$ gives $n$ petals and even $n$ gives $2n$. $r = a\theta$ grows by $2\pi a$ each turn.
+\end{keyresult}
+\subsection*{When to use it}
+A polar equation needs a sketch or one-loop bounds.
+\subsection*{Method}
+\begin{enumerate}
+\item Locate zeros and extreme radii.
+\item Sample signs between zeros.
+\item Follow actual Cartesian direction until the trace repeats.
+\end{enumerate}
+\begin{example}{Foundations}
+Sketch $r = 1+\cos\theta$
+\tcblower
+\begin{enumerate}
+\item At $0,\frac{\pi}{2},\pi,\frac{3\pi}{2}$ radii are $2,1,0,1$.
+\item The radius never goes negative. A single cusp at the pole and symmetry across the horizontal axis give a right-facing cardioid.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Trace $r = 2\cos 3\theta$
+\tcblower
+\begin{enumerate}
+\item Zeros satisfy $3\theta = \frac{\pi}{2}+k\pi$. Around zero use $\left[-\frac{\pi}{6},\frac{\pi}{6}\right]$ for one petal.
+\item At $\theta = 0$ radius is $2$. Adding $\frac{2\pi}{3}$ leaves the radius unchanged and rotates the petal.
+\item There are three petals. Since $r(\theta+\pi) = -r(\theta)$, the extra half turn repeats the same points.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+How many distinct petals does $r = 2\cos 5\theta$ have?
+\begin{enumerate}[label=(\Alph*)]
+\item 5
+\item 10
+\item 2
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+A formula’s period and a complete geometric tracing interval can differ.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $r = 1+2\cos\theta$ is a limaçon.
+\item $r = 0$ at $\displaystyle \theta = \frac{2\pi}{3}$ and $\displaystyle \frac{4\pi}{3}$.
+\item Between those angles $r < 0$, so nothing is drawn.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.8.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Identify $r = 6\cos\theta$.
+\item \level{Standard} How many petals for $r = \sin 4\theta$?
+\item \level{Challenge} Find inner loop bounds for $r = 1+2\cos\theta$.
+\end{enumerate}
+\subsection*{Connections}
+Tracing once is essential before computing area or length.
+
+\section{Polar symmetry and intersections}
+\label{sec:5.9}
+Two labels can describe the same point. Check the pole separately and account for opposite rays.
+
+\begin{think}
+Two curves cross at a point, yet setting $r_1(\theta) = r_2(\theta)$ misses it. How?
+\end{think}
+\begin{keyresult}
+For the full plotted set, reflection across the horizontal axis uses $(r,-\theta)$, vertical uses $(r,\pi-\theta)$, and central reflection uses $(r,\theta+\pi)$. Invariance is sufficient. For nonzero intersections compare same rays and opposite signed radii on rays differing by $\pi$ modulo $2\pi$.
+\end{keyresult}
+\subsection*{When to use it}
+Find all crossings or reduce a tracing interval.
+\subsection*{Method}
+\begin{enumerate}
+\item Test symmetries within the parameter domain.
+\item Solve matching-coordinate equations.
+\item Check pole membership independently and remove duplicates.
+\end{enumerate}
+\begin{example}{Foundations}
+Test symmetry of $r = 2+\cos\theta$
+\tcblower
+\begin{enumerate}
+\item $\cos(-\theta) = \cos\theta$ establishes horizontal reflection.
+\item At $0$ radius is $3$ but at $\pi$ it is $1$. Positive radii exclude a matching $(-3,0)$, so vertical symmetry fails.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Intersect $r = 2\cos\theta$ and $r = 2\sin\theta$
+\tcblower
+\begin{enumerate}
+\item Cartesian equations are $x^2+y^2 = 2x$ and $x^2+y^2 = 2y$. Thus $x = y$.
+\item $2x^2 = 2x$ gives $x = 0,1$. Points are $(0,0),(1,1)$.
+\item The first reaches the pole at $\frac{\pi}{2}$, the second at zero. Equal radii at one angle would miss it.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+Two polar curves both pass through $r = 0$ at different angles. What intersection is guaranteed?
+\begin{enumerate}[label=(\Alph*)]
+\item No common point
+\item An entire common ray
+\item The pole
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Two curves may reach the pole at different angles.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Intersect $r = \cos\theta$ and $r = \sin\theta$.
+\item Equal radii give $\tan\theta = 1$, so the point at $\displaystyle \theta = \frac{\pi}{4}$.
+\item That is the only intersection.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.9.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Symmetry of $r = 1+\sin\theta$?
+\item \level{Standard} Intersect $r = 1$ and $r = 2\cos\theta$.
+\item \level{Challenge} Do $r = 1$ and $r = -1$ intersect for unrestricted angles?
+\end{enumerate}
+\subsection*{Connections}
+Intersection angles split common-area integrals.
+
+\section{Polar derivatives}
+\label{sec:5.10}
+The direction changes even if the radius stays fixed. Differentiate both factors of each Cartesian coordinate.
+
+\begin{think}
+On a circle $r = 2$, $\displaystyle \frac{dr}{d\theta} = 0$ everywhere. Is the tangent always horizontal?
+\end{think}
+\begin{keyresult}
+For differentiable $r(\theta)$, $x' = r'\cos\theta-r\sin\theta$, $y' = r'\sin\theta+r\cos\theta$. Where $x' \ne 0$, slope is $\frac{y'}{x'}$. A vertical tangent has $x' = 0,y' \ne 0$ at a regular point.
+\end{keyresult}
+\subsection*{When to use it}
+Find a tangent to a polar graph.
+\subsection*{Method}
+\begin{enumerate}
+\item Compute radius and derivative.
+\item Evaluate both Cartesian rates.
+\item Check for zero velocity before dividing.
+\end{enumerate}
+\begin{example}{Foundations}
+Slope of $r = 2$ at $\displaystyle \frac{\pi}{4}$
+\tcblower
+\begin{enumerate}
+\item $r' = 0$. Thus $x' = -2\sin\left(\frac{\pi}{4}\right) = -\sqrt{2}$ and 
+\[ y' = 2\cos\left(\frac{\pi}{4}\right) = \sqrt{2}. \]
+\item Slope $=-1$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Horizontal tangents of $r = 1+\cos\theta$ at regular points
+\tcblower
+\begin{enumerate}
+\item $r' = -\sin\theta$. Thus 
+\[ \begin{aligned} y'  & = -\sin^2\theta+\cos\theta+\cos^2\theta \\[4pt]  & = (2\cos\theta-1)(\cos\theta+1). \end{aligned} \]
+\item $x' = -\sin\theta(1+2\cos\theta)$. At $\pi$ both vanish, so exclude this singular point.
+\item At $\theta = \pm\frac{\pi}{3}$, $x' \ne 0$. Since $r = \frac{3}{2}$, the lines are $y = \pm\frac{3\sqrt{3}}{4}$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+When differentiating $x = r\cos\theta$, which term comes from the moving radius?
+\begin{enumerate}[label=(\Alph*)]
+\item $-r\sin\theta$
+\item $r'\cos\theta$
+\item $r'\sin\theta$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The radial derivative alone is not the Cartesian slope.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $r = \theta$ at $\theta = \pi$.
+\item $r' = 1$.
+\item The slope of the tangent is $1$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.10.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Tangent of $r = 3$ at zero.
+\item \level{Standard} Slope of $r = \theta$ at $\displaystyle \frac{\pi}{2}$.
+\item \level{Challenge} Tangent at the pole of $r = 2\sin\theta$ at zero.
+\end{enumerate}
+\subsection*{Connections}
+This directly applies 5.2.
+
+\section{Polar area}
+\label{sec:5.11}
+A narrow wedge occupies the fraction $\frac{d\theta}{2\pi}$ of a disk. Summing these sectors gives area.
+
+\begin{think}
+A pizza slice of radius $r$ spans angle $\theta$. What fraction of the pizza is it?
+\end{think}
+\begin{keyresult}
+For a continuous radius sweeping a region once without overlapping interiors, $A = \frac{1}{2}\int_{\alpha}^{\beta} r^2\,d\theta$ with increasing angles in radians. Split at loops or sign changes to verify coverage.
+\end{keyresult}
+\subsection*{When to use it}
+Find a loop or a region bounded by rays.
+\subsection*{Method}
+\begin{enumerate}
+\item Identify one traversal.
+\item Square the radius and include the half.
+\item Reduce trig powers and evaluate.
+\end{enumerate}
+\begin{example}{Foundations}
+One petal of $r = 2\cos 3\theta$
+\tcblower
+\begin{enumerate}
+\item Use adjacent zeros $-\frac{\pi}{6},\frac{\pi}{6}$. Then 
+\[ A = 2\int_{-\pi/6}^{\pi/6} \cos^23\theta\,d\theta. \]
+\item Integrate $1+\cos 6\theta$ to get 
+\[ \left[\theta+\frac{\sin 6\theta}{6}\right]_{-\pi/6}^{\pi/6} = \frac{\pi}{3}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Area of $r = 2+2\sin\theta$
+\tcblower
+\begin{enumerate}
+\item One full trace takes $0$ to $2\pi$. Expand 
+\[ A = 2\int_0^{2\pi} (1+2\sin\theta+\sin^2\theta)\,d\theta. \]
+\item The sine integral vanishes. The squared sine integral is 
+\[ \left[\frac{\theta}{2}-\frac{\sin 2\theta}{4}\right]_0^{2\pi} = \pi. \]
+\item $A = 2(2\pi+0+\pi) = 6\pi$.
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For constant radius two, what area is swept through one radian?
+\begin{enumerate}[label=(\Alph*)]
+\item 2
+\item 4
+\item $2\pi$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Negative radii still give positive sector area and may duplicate a region.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item The circle $r = 2\sin\theta$ has area $\displaystyle \frac{1}{2}\int r^2\,d\theta$.
+\item Use $0\le\theta\le2\pi$ for a full turn.
+\item The area is $\displaystyle 2\int_0^{2\pi}\sin^2\theta\,d\theta = 2\pi$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.11.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Sector of radius 3 from $0$ to $\displaystyle \frac{\pi}{3}$.
+\item \level{Standard} Area swept by $r = \theta$ to $\pi$ from zero.
+\item \level{Challenge} Total area of $r = \sin 2\theta$.
+\end{enumerate}
+\subsection*{Connections}
+The half-angle identities in 1.5 simplify most setups.
+
+\section{Between polar curves}
+\label{sec:5.12}
+Along each ray identify the radial interval actually included. An overlap uses the smaller outer radius.
+
+\begin{think}
+To find the area between two polar curves, should you square the difference of the radii?
+\end{think}
+\begin{keyresult}
+For nonnegative continuous radial bounds $0 \le r_i \le r_o$ with single coverage, 
+\[ A = \frac{1}{2}\int(r_o^2-r_i^2)\,d\theta. \]
+For common interiors starting at zero take the minimum outer radius. Sum disjoint radial intervals separately.
+\end{keyresult}
+\subsection*{When to use it}
+Inside both curves or inside one and outside another.
+\subsection*{Method}
+\begin{enumerate}
+\item Convert to nonnegative radial descriptions.
+\item Find switch angles and check a sample ray.
+\item Integrate separately and use valid symmetry.
+\end{enumerate}
+\begin{example}{Foundations}
+Inside $r = 2$ and outside $r = 1$ in the first quadrant
+\tcblower
+\begin{enumerate}
+\item Radii are ordered on $\left[0,\frac{\pi}{2}\right]$.
+\item \[ A = \frac{\frac{1}{2}(4-1)\pi}{2} = \frac{3\pi}{4}. \]
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Common interior of $r = 2\cos\theta$ and $r = 2\sin\theta$
+\tcblower
+\begin{enumerate}
+\item Both disks overlap in quadrant I. Radii agree at $\frac{\pi}{4}$. The sine radius is smaller from $0$ to $\frac{\pi}{4}$.
+\item Reflection about $y = x$ doubles that piece. 
+\[ A = 2\cdot\frac{1}{2}\int_0^{\pi/4} 4\sin^2\theta\,d\theta. \]
+\item \[ A = 4\left[\frac{\theta}{2}-\frac{\sin 2\theta}{4}\right]_0^{\pi/4} = \frac{\pi}{2}-1. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+On a ray, two filled regions extend from the origin to radii 2 and 5. What is the outer radius of their overlap?
+\begin{enumerate}[label=(\Alph*)]
+\item 3
+\item 5
+\item 2
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+Subtracting radii before squaring gives the wrong sector.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item Find the area inside both $r = 1$ and $r = 2\sin\theta$.
+\item They meet at $\displaystyle \theta = \frac{\pi}{6}$ and $\displaystyle \frac{5\pi}{6}$.
+\item Between those angles use the larger radius $2\sin\theta$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.12.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Between radii 3 and 2 for a full turn.
+\item \level{Standard} Inside $r = 2\cos\theta$ outside $r = 1$.
+\item \level{Challenge} Inside both $r = 1$ and $r = 2\cos\theta$.
+\end{enumerate}
+\subsection*{Connections}
+Compare washer areas in 3.4.
+
+\section{Polar arc length}
+\label{sec:5.13}
+Radial motion and turning are perpendicular. Their squared contributions add.
+
+\begin{think}
+A spiral moves outward while it turns. Which motions add to its length?
+\end{think}
+\begin{keyresult}
+For a piecewise continuously differentiable radius on $[\alpha,\beta]$, 
+\[ L = \int_{\alpha}^{\beta} \sqrt{r^2+(r')^2}\,d\theta. \]
+Squaring the rates in 5.10 cancels cross terms. Count repeated traces only for distance travelled.
+\end{keyresult}
+\subsection*{When to use it}
+Find perimeter or spiral distance.
+\subsection*{Method}
+\begin{enumerate}
+\item Select a single trace if needed.
+\item Differentiate, square and add.
+\item Handle absolute values on the chosen interval.
+\end{enumerate}
+\begin{example}{Foundations}
+Length of $r = 2\cos\theta$ over $\displaystyle \left[-\frac{\pi}{2},\frac{\pi}{2}\right]$
+\tcblower
+\begin{enumerate}
+\item $r' = -2\sin\theta$ gives speed $\sqrt{4\cos^2\theta+4\sin^2\theta} = 2$.
+\item The interval has length $\pi$, so $L = 2\pi$.
+\end{enumerate}
+
+\end{example}
+\begin{example}{Exam level}
+Perimeter of $r = 1+\cos\theta$
+\tcblower
+\begin{enumerate}
+\item \[ \begin{aligned} r^2+(r')^2  & = 1+2\cos\theta+\cos^2\theta+\sin^2\theta \\[4pt]  & = 2+2\cos\theta \\[4pt]  & = 4\cos^2\left(\frac{\theta}{2}\right). \end{aligned} \]
+\item Choose $[-\pi,\pi]$ so $\cos\left(\frac{\theta}{2}\right) \ge 0$.
+\item \[ L = \int_{-\pi}^{\pi} 2\cos\left(\frac{\theta}{2}\right)\,d\theta = \left[4\sin\left(\frac{\theta}{2}\right)\right]_{-\pi}^{\pi} = 8. \]
+\end{enumerate}
+
+\end{example}
+\begin{quickcheck}
+For $r = \theta$, what is $\displaystyle \frac{ds}{d\theta}$?
+\begin{enumerate}[label=(\Alph*)]
+\item $\displaystyle \frac{\theta^2}{2}$
+\item $\sqrt{\theta^2+1}$
+\item $1$
+\end{enumerate}
+
+\end{quickcheck}
+\begin{trap}
+The area formula’s factor of one half does not appear.
+\end{trap}
+\begin{slip}
+One line of this solution is wrong. Which one?
+\begin{enumerate}
+\item $r = e^{\theta}$ on $[0,1]$.
+\item $r' = e^{\theta}$.
+\item $\displaystyle L = \int_0^1\sqrt{1+e^{2\theta}}\,d\theta$.
+\end{enumerate}
+
+\end{slip}
+\subsection*{Practice}
+\begin{enumerate}[label=\textbf{5.13.\arabic*}, leftmargin=*]
+\item \level{Warm-up} Quarter of $r = 4$.
+\item \level{Standard} $r = e^{\theta}$ from zero to $\ln 2$.
+\item \level{Challenge} $r = \theta$ from zero to one.
+\end{enumerate}
+\subsection*{Connections}
+This is 5.5 with angle as the parameter.
+
+\section*{Which method fits?}
+\markright{Which method fits?}
+\addcontentsline{toc}{section}{Which method fits?}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{p{.42\textwidth}p{.4\textwidth}l}
+\toprule
+\textbf{Problem cue} & \textbf{First move} & \textbf{Topic} \\
+\midrule\endhead
+Two coordinate functions & Trace the parameter & \hyperref[sec:5.1]{5.1} \\
+Regular tangent & Compare rates & \hyperref[sec:5.2]{5.2} \\
+Concavity & Differentiate twice & \hyperref[sec:5.3]{5.3} \\
+Signed area & Use signed width & \hyperref[sec:5.4]{5.4} \\
+Travelled distance & Integrate speed & \hyperref[sec:5.5]{5.5} \\
+Motion & Use vectors & \hyperref[sec:5.6]{5.6} \\
+Coordinate conversion & Check quadrant & \hyperref[sec:5.7]{5.7} \\
+Polar sketch & Zeros and extrema & \hyperref[sec:5.8]{5.8} \\
+Crossings & Check the pole & \hyperref[sec:5.9]{5.9} \\
+Polar tangent & Convert first & \hyperref[sec:5.10]{5.10} \\
+Polar wedge & Area & \hyperref[sec:5.11]{5.11} \\
+Shared area & Compare radii & \hyperref[sec:5.12]{5.12} \\
+Polar perimeter & Arc length & \hyperref[sec:5.13]{5.13} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Hints}
+\markright{Hints}
+\addcontentsline{toc}{section}{Hints}
+\subsection*{5.1\quad Parametric curves}
+\begin{enumerate}[label=\textbf{5.1.\arabic*}, leftmargin=*]
+\item Substitute $t = x$.
+\item Replace $t$ by $y$.
+\item Track the angle.
+\end{enumerate}
+\subsection*{5.2\quad Parametric tangents}
+\begin{enumerate}[label=\textbf{5.2.\arabic*}, leftmargin=*]
+\item Divide rates.
+\item Check both rates.
+\item Eliminate $t$.
+\end{enumerate}
+\subsection*{5.3\quad Parametric concavity}
+\begin{enumerate}[label=\textbf{5.3.\arabic*}, leftmargin=*]
+\item $x' = 1$.
+\item Divide by $-1$ twice.
+\item Use the exponential derivative.
+\end{enumerate}
+\subsection*{5.4\quad Parametric area}
+\begin{enumerate}[label=\textbf{5.4.\arabic*}, leftmargin=*]
+\item Use $dx = 2\,dt$.
+\item Traversal goes left.
+\item Clockwise orientation.
+\end{enumerate}
+\subsection*{5.5\quad Parametric arc length}
+\begin{enumerate}[label=\textbf{5.5.\arabic*}, leftmargin=*]
+\item Unit speed.
+\item Square the rates.
+\item Use absolute speed.
+\end{enumerate}
+\subsection*{5.6\quad Velocity and acceleration}
+\begin{enumerate}[label=\textbf{5.6.\arabic*}, leftmargin=*]
+\item Differentiate.
+\item Differentiate twice.
+\item Use the dot product.
+\end{enumerate}
+\subsection*{5.7\quad Polar coordinates}
+\begin{enumerate}[label=\textbf{5.7.\arabic*}, leftmargin=*]
+\item Use sine and cosine.
+\item Point down.
+\item Multiply by $r$.
+\end{enumerate}
+\subsection*{5.8\quad Graphing polar families}
+\begin{enumerate}[label=\textbf{5.8.\arabic*}, leftmargin=*]
+\item Multiply by radius.
+\item Check parity.
+\item Find where radius is negative.
+\end{enumerate}
+\subsection*{5.9\quad Polar symmetry and intersections}
+\begin{enumerate}[label=\textbf{5.9.\arabic*}, leftmargin=*]
+\item Reflect vertically.
+\item Use positive radius one.
+\item Shift the angle.
+\end{enumerate}
+\subsection*{5.10\quad Polar derivatives}
+\begin{enumerate}[label=\textbf{5.10.\arabic*}, leftmargin=*]
+\item Compute both rates.
+\item $r' = 1$.
+\item Keep $r'$ terms.
+\end{enumerate}
+\subsection*{5.11\quad Polar area}
+\begin{enumerate}[label=\textbf{5.11.\arabic*}, leftmargin=*]
+\item Constant radius.
+\item Integrate a square.
+\item Four equal petals.
+\end{enumerate}
+\subsection*{5.12\quad Between polar curves}
+\begin{enumerate}[label=\textbf{5.12.\arabic*}, leftmargin=*]
+\item Difference of squares.
+\item Use $\lvert\theta\rvert \le \frac{\pi}{3}$.
+\item Subtract the previous exterior area from the shifted disk.
+\end{enumerate}
+\subsection*{5.13\quad Polar arc length}
+\begin{enumerate}[label=\textbf{5.13.\arabic*}, leftmargin=*]
+\item Derivative zero.
+\item Derivative equals radius.
+\item Put $\theta = \tan u$.
+\end{enumerate}
+
+\section*{Solutions}
+\markright{Solutions}
+\addcontentsline{toc}{section}{Solutions}
+\subsection*{5.1\quad Parametric curves}
+\begin{enumerate}[label=\textbf{5.1.\arabic*}, leftmargin=*]
+\item $y = 3x+1$ with $x \ge 0$, moving right.
+\item $x = y^2$ from $(1,-1)$ via $(0,0)$ to $(1,1)$.
+\item $x^2+y^2 = 1$. Angle $0$ to $4\pi$ gives two counterclockwise circuits.
+\end{enumerate}
+\subsection*{5.2\quad Parametric tangents}
+\begin{enumerate}[label=\textbf{5.2.\arabic*}, leftmargin=*]
+\item $\frac{2t}{3} = \frac{6}{3} = 2$.
+\item Velocity $(0,1)$ at $(1,0)$ gives $x = 1$.
+\item $y = x^2$ so $\frac{dy}{dx} = 2x = 0$ there. The tangent is $y = 0$ despite zero velocity.
+\end{enumerate}
+\subsection*{5.3\quad Parametric concavity}
+\begin{enumerate}[label=\textbf{5.3.\arabic*}, leftmargin=*]
+\item Slope $2t$ gives $\frac{2}{1} = 2$.
+\item Slope $-2t$ gives $\frac{-2}{-1} = 2$.
+\item Slope $e^{-t}$ gives 
+\[ -\frac{e^{-t}}{e^t} = -e^{-2t} < 0. \]
+Concave down.
+\end{enumerate}
+\subsection*{5.4\quad Parametric area}
+\begin{enumerate}[label=\textbf{5.4.\arabic*}, leftmargin=*]
+\item $2\int_0^1 t\,dt = 1$.
+\item Signed integral $-\int_0^1 t^2\,dt = -\frac{1}{3}$, so area $\frac{1}{3}$.
+\item \[ \oint y\,dx = \int_0^{2\pi} \sin^2t\,dt = \left[\frac{t}{2}-\frac{\sin 2t}{4}\right]_0^{2\pi} = \pi. \]
+\end{enumerate}
+\subsection*{5.5\quad Parametric arc length}
+\begin{enumerate}[label=\textbf{5.5.\arabic*}, leftmargin=*]
+\item $1(2+2) = 4$.
+\item Speed $\sqrt{4(\sin^2t+\cos^2t)} = 2$ gives $2\pi$.
+\item \[ 2\int_0^2 2t\,dt = 2(4) = 8. \]
+\end{enumerate}
+\subsection*{5.6\quad Velocity and acceleration}
+\begin{enumerate}[label=\textbf{5.6.\arabic*}, leftmargin=*]
+\item $(3t^2,2)$ gives $(3,2)$.
+\item $(-\sin t,\cos t)' = (-\cos t,-\sin t)$.
+\item $\frac{-6-4}{\sqrt{9+16}} = -2$, so slowing down.
+\end{enumerate}
+\subsection*{5.7\quad Polar coordinates}
+\begin{enumerate}[label=\textbf{5.7.\arabic*}, leftmargin=*]
+\item $(3(-1),3(0)) = (-3,0)$.
+\item $r = \sqrt{16} = 4$, angle $\frac{3\pi}{2}$.
+\item $x^2+y^2 = 4x$ gives $(x-2)^2+y^2 = 4$. The origin is attained at $\theta = \frac{\pi}{2}$.
+\end{enumerate}
+\subsection*{5.8\quad Graphing polar families}
+\begin{enumerate}[label=\textbf{5.8.\arabic*}, leftmargin=*]
+\item $x^2+y^2 = 6x$ gives centre $(3,0)$ and radius $3$.
+\item $4$ is even, giving $2(4) = 8$. First petal lies between $0$ and $\frac{\pi}{4}$.
+\item $\cos\theta = -\frac{1}{2}$ at $\frac{2\pi}{3},\frac{4\pi}{3}$. The intervening radii are negative, tracing the inner loop.
+\end{enumerate}
+\subsection*{5.9\quad Polar symmetry and intersections}
+\begin{enumerate}[label=\textbf{5.9.\arabic*}, leftmargin=*]
+\item $\sin(\pi-\theta) = \sin\theta$ gives vertical symmetry.
+\item $\cos\theta = \frac{1}{2}$ gives $\theta = \pm\frac{\pi}{3}$ and points $\left(\frac{1}{2},\pm\frac{\sqrt{3}}{2}\right)$.
+\item $(-1,\theta+\pi) = (1,\theta)$ as points. Both trace the entire unit circle.
+\end{enumerate}
+\subsection*{5.10\quad Polar derivatives}
+\begin{enumerate}[label=\textbf{5.10.\arabic*}, leftmargin=*]
+\item $x' = 0,y' = 3$, so $x = 3$.
+\item $x' = -\frac{\pi}{2},y' = 1$ gives $-\frac{2}{\pi}$.
+\item $r = 0,r' = 2$, so $(x',y') = (2,0)$ and $y = 0$.
+\end{enumerate}
+\subsection*{5.11\quad Polar area}
+\begin{enumerate}[label=\textbf{5.11.\arabic*}, leftmargin=*]
+\item $\frac{9(\pi/3)}{2} = \frac{3\pi}{2}$.
+\item $\left[\frac{\theta^3}{6}\right]_0^{\pi} = \frac{\pi^3}{6}$.
+\item \[ 4\cdot\frac{1}{2}\int_0^{\pi/2} \sin^22\theta\,d\theta = 2\left[\frac{\theta}{2}-\frac{\sin 4\theta}{8}\right]_0^{\pi/2} = \frac{\pi}{2}. \]
+\end{enumerate}
+\subsection*{5.12\quad Between polar curves}
+\begin{enumerate}[label=\textbf{5.12.\arabic*}, leftmargin=*]
+\item $\frac{1}{2}(9-4)2\pi = 5\pi$.
+\item Evenness gives 
+\[ \begin{aligned} \int_0^{\pi/3} (4\cos^2\theta-1)\,d\theta  & = [\theta+\sin 2\theta]_0^{\pi/3} \\[4pt]  & = \frac{\pi}{3}+\frac{\sqrt{3}}{2}. \end{aligned} \]
+\item Disk radius one gives 
+\[ \pi-\left(\frac{\pi}{3}+\frac{\sqrt{3}}{2}\right) = \frac{2\pi}{3}-\frac{\sqrt{3}}{2}. \]
+\end{enumerate}
+\subsection*{5.13\quad Polar arc length}
+\begin{enumerate}[label=\textbf{5.13.\arabic*}, leftmargin=*]
+\item $4\left(\frac{\pi}{2}\right) = 2\pi$.
+\item \[ \sqrt{2}\int_0^{\ln 2} e^{\theta}\,d\theta = \sqrt{2}(2-1) = \sqrt{2}. \]
+\item \[ \int_0^1 \sqrt{1+\theta^2}\,d\theta = \int_0^{\pi/4} \sec^3u\,du. \]
+By 1.6 the value is $\frac{\sqrt{2}+\ln(1+\sqrt{2})}{2}$.
+\end{enumerate}
+
+\section*{Answers to checks and slips}
+\markright{Answers to checks and slips}
+\addcontentsline{toc}{section}{Answers to checks and slips}
+\subsection*{Opening puzzle}
+More. The speed is $\sqrt{2-2\cos t} = 2\sin\frac{t}{2}$ on $[0,2\pi]$, so the length is $\left[-4\cos\frac{t}{2}\right]_0^{2\pi} = 8$, exactly four diameters.
+\subsection*{5.1\quad Parametric curves}
+\textbf{Think first.} The same set of points, but different parametrizations. The parameter records timing and direction, which the picture alone cannot show.
+
+\textbf{Quick check.} (B). The initial point is $(1,0)$ and velocity is $(0,-1)$. Moving down from the rightmost point is clockwise.
+
+\textbf{Spot the slip.} Line 3. $\sin t$ stays in $[-1,1]$. The path is only the arc from $(-1,1)$ to $(1,1)$, retraced forever.
+
+\subsection*{5.2\quad Parametric tangents}
+\textbf{Think first.} $\frac{2}{3}$. The time cancels when you divide the two rates.
+
+\textbf{Quick check.} (A). Only the vertical coordinate changes to first order, giving a vertical tangent.
+
+\textbf{Spot the slip.} Line 3. Horizontal means $y' = 0$ with $x'\ne0$, so $t = \pm1$. At $t = 0$ the tangent is vertical.
+
+\subsection*{5.3\quad Parametric concavity}
+\textbf{Think first.} No. For $x = t^2$, $y = t^4$ we have $y = x^2$, so the answer is $2$. But $\frac{y''}{x''} = 6t^2$.
+
+\textbf{Quick check.} (C). Differentiate $2t$ with respect to $t$ to get two. Divide by $\frac{dx}{dt} = 3$.
+
+\textbf{Spot the slip.} Line 3. Divide by $x'$ once more: $\frac{3/2}{2t} = \frac{3}{4t}$. Concavity depends on the sign of $t$.
+
+\subsection*{5.4\quad Parametric area}
+\textbf{Think first.} Yes. $\frac{1}{2}\oint(x\,dy-y\,dx)$ turns a boundary walk into an area. Surveyors use this idea.
+
+\textbf{Quick check.} (B). Counterclockwise orientation gives $A = \oint x\,dy = -\oint y\,dx$. The net change in $x$ is zero.
+
+\textbf{Spot the slip.} Line 3. Geometric area is positive. The minus sign records only the leftward direction, so the area is $8$.
+
+\subsection*{5.5\quad Parametric arc length}
+\textbf{Think first.} The full length of the lap. Displacement is zero, but speed never goes negative.
+
+\textbf{Quick check.} (A). Each trip covers $2\pi(2) = 4\pi$. Double this even though the endpoint returns to the start.
+
+\textbf{Spot the slip.} Line 2. $\sqrt{t^2} = \lvert t\rvert$. The distance is 
+\[ 2\int_0^12\sqrt{2}\,t\,dt = 2\sqrt{2}. \]
+
+\subsection*{5.6\quad Velocity and acceleration}
+\textbf{Think first.} Yes. Its direction changes, so its velocity changes. The acceleration points sideways and leaves the speed alone.
+
+\textbf{Quick check.} (C). Divide by the positive speed to get $\frac{d\lvert\mathbf{v}\rvert}{dt} < 0$.
+
+\textbf{Spot the slip.} Line 3. $\lvert\mathbf{a}\rvert$ includes turning. Use $s' = \frac{\mathbf{v}\cdot\mathbf{a}}{s} = \frac{9t}{\sqrt{9t^2+16}}$, which stays below $3$.
+
+\subsection*{5.7\quad Polar coordinates}
+\textbf{Think first.} Infinitely many. You can add full turns or flip the sign of $r$ and turn by $\pi$. The pole accepts every angle.
+
+\textbf{Quick check.} (B). Reverse the sign of the radius by adding $\pi$ to the angle.
+
+\textbf{Spot the slip.} Line 3. The point is in quadrant III, so $\theta = \frac{5\pi}{4}$. Tangent alone cannot tell opposite quadrants apart.
+
+\subsection*{5.8\quad Graphing polar families}
+\textbf{Think first.} Four, not two. For even $n$ the negative radii draw new petals. For odd $n$ they retrace old ones.
+
+\textbf{Quick check.} (A). Five is odd. After a half turn the sign reverses and the later trace repeats existing petals.
+
+\textbf{Spot the slip.} Line 3. Negative radii are plotted on the opposite side. They trace the inner loop.
+
+\subsection*{5.9\quad Polar symmetry and intersections}
+\textbf{Think first.} They reach the point at different angles, or with opposite signs of $r$. The pole is the usual suspect.
+
+\textbf{Quick check.} (C). When $r = 0$, both Cartesian coordinates vanish regardless of the angle.
+
+\textbf{Spot the slip.} Line 3. Both circles also pass through the pole, at $\theta = \frac{\pi}{2}$ and $\theta = 0$. Check $r = 0$ separately.
+
+\subsection*{5.10\quad Polar derivatives}
+\textbf{Think first.} No. $\frac{dr}{d\theta}$ measures distance from the pole, not height. Convert to $x$ and $y$ before asking about slope.
+
+\textbf{Quick check.} (B). The product rule gives $r'\cos\theta-r\sin\theta$. Only the first term differentiates $r$.
+
+\textbf{Spot the slip.} Line 3. $x' = \cos\pi-\pi\sin\pi = -1$ and $y' = \sin\pi+\pi\cos\pi = -\pi$. The slope is $\pi$.
+
+\subsection*{5.11\quad Polar area}
+\textbf{Think first.} $\frac{\theta}{2\pi}$, so its area is $\frac{1}{2}r^2\theta$. Polar area adds thin slices like this one.
+
+\textbf{Quick check.} (A). A sector has area $\frac{r^2\Delta\theta}{2}$. Substitute $\frac{4(1)}{2} = 2$.
+
+\textbf{Spot the slip.} Line 2. The circle is complete after $\pi$. A full turn counts it twice. The area is $\pi$, as expected for radius $1$.
+
+\subsection*{5.12\quad Between polar curves}
+\textbf{Think first.} No. Each radius bounds a sector, and sectors subtract as squares: $\frac{1}{2}(R^2-r^2)$. It is the washer rule again.
+
+\textbf{Quick check.} (C). Common coverage stops at the smaller radius. Points farther out belong only to the larger region.
+
+\textbf{Spot the slip.} Line 3. Inside both means the smaller radius controls. Use $r = 1$ between the crossings and $r = 2\sin\theta$ outside them.
+
+\subsection*{5.13\quad Polar arc length}
+\textbf{Think first.} Both. Turning contributes $r\,d\theta$ and moving out contributes $dr$, at right angles. Pythagoras combines them.
+
+\textbf{Quick check.} (B). Combine radial and angular motion using $\sqrt{r^2+(r')^2}$ with $r' = 1$.
+
+\textbf{Spot the slip.} Line 3. That is the Cartesian formula. In polar form use $\sqrt{r^2+(r')^2} = \sqrt{2}\,e^{\theta}$, giving $L = \sqrt{2}(e-1)$.
+
