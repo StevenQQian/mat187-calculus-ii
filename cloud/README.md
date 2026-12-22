@@ -4,6 +4,8 @@ A small Cloudflare Worker lets readers sign in with Discord and stores their pro
 
 ## Set up once
 
+Steps 1 to 3 are done for this textbook: `wrangler.jsonc` holds its values, and the Worker and database are live. Follow them again only for a copy on another account.
+
 1. **Create a Discord application** at <https://discord.com/developers/applications>. On its OAuth2 page, turn on **Public Client** and copy the client ID. No client secret is needed.
 2. **Fill in `wrangler.jsonc`**: the Discord client ID, plus your D1 database's name and ID from the Cloudflare dashboard. None of these is secret. The new tables all start with `mat187_`, so an existing database is fine.
 3. **Deploy from this folder**, with Node 22 or later:

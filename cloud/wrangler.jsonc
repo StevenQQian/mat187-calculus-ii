@@ -5,13 +5,13 @@
   "observability": { "enabled": true },
   "vars": {
     "SITE": "https://stevenqqian.github.io/mat187-calculus-ii/",
-    "DISCORD_CLIENT_ID": "PASTE_DISCORD_CLIENT_ID"
+    "DISCORD_CLIENT_ID": "1584849765919756380"
   },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "PASTE_DATABASE_NAME",
-      "database_id": "PASTE_DATABASE_ID",
+      "database_name": "mat187-progress",
+      "database_id": "b1da575d-af08-43e0-bc66-733b12522678",
       // A separate history table, so an existing database keeps its own migrations.
       "migrations_table": "mat187_migrations"
     }
