@@ -114,7 +114,7 @@ try {
   const victim = await device(); await victim.page.goto(SITE + '#login=' + 'c'.repeat(64)); await victim.page.reload(); assert.equal(await victim.look('signedIn()'), false);
   // Sign out and clear.
   await a.page.reload(); await a.settled(); const token = await a.look('cloud.token');
-  await a.page.click('#account'); await a.page.getByRole('button', { name: /clear this device/ }).click(); await a.page.waitForFunction(() => !signedIn() && !done.size);
+  await a.page.click('#account'); await a.page.getByRole('button', { name: /clear this device/ }).click(); await a.page.waitForFunction(() => typeof signedIn === 'function' && !signedIn() && !done.size);
   for (let i = 0; i < 20 && await status('/progress', { headers: { Authorization: 'Bearer ' + token } }) !== 401; i++) await new Promise(r => setTimeout(r, 100));
   assert.equal(await status('/progress', { headers: { Authorization: 'Bearer ' + token } }), 401);
   // Limits and account deletion.

@@ -1354,7 +1354,7 @@ function mergeProgress(base,mine,theirs){
  }
 }
 if(typeof module!=='undefined')module.exports={mergeProgress,sameData};
-const cloudApi="";
+const cloudApi="https://mat187-login.qiansteven54.workers.dev";
 // Optional Discord sign-in. Progress always lives in this browser first and is copied to the account when signed in.
 const cloudKey='mat187-cloud-v1',cloudOn=!!cloudApi&&/^https?:$/.test(location.protocol);
 let cloud={},syncing=false,syncAgain=false,syncTimer=0,applying=false,mirroring=false,syncNote='',lastPull=0,awaitingChoice=false;
