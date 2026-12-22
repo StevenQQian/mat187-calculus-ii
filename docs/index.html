@@ -119,13 +119,16 @@ code{font-size:.91em;background:#fffefa;padding:2px 5px;border-radius:4px}
 }
 @media screen and (max-width:610px){.studiobody>section{padding:19px 16px}.studiotabs{display:grid;grid-template-columns:1fr 1fr}.topicgrid,.callouts{grid-template-columns:1fr}.mockbar{padding:10px 12px}.think h3,.slip h3,.puzzle h3{font-size:19px}}
 @media print{.think,.slip,.typed,#studio .studiotabs,.callouts{display:none!important}.figtex{font-family:Georgia}}
+@media screen{#bar #account{font:600 13px var(--sans);color:var(--tea)}#bar #account.in{width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;background:var(--tea);color:#fff}
+.account{display:grid;gap:10px;justify-items:start}.account p{font:450 15px/1.55 var(--sans);margin:4px 0}.account button{justify-content:center}.account .discord{background:#5865f2;color:#fff;border:0;padding:12px 18px;font-weight:600}.account .discord:hover{background:#4752c4}.account details{margin-top:8px}}
+@media screen and (max-width:610px){#bar #account:not(.in){font-size:12px;white-space:nowrap}}
 </style>
 <div id="guide"><aside id="side">
 <div class="mast"><button class="brand" data-go="index"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#b94d2a"/><g stroke="#fff5e8" stroke-width="1.5" fill="none"><path d="M7 33Q21 35 22 22T37 10M7 29Q20 32 22 22T37 14M7 25Q22 31 22 22T37 18M7 21Q22 33 22 22T37 22M7 17Q22 33 22 22T37 26M7 13Q22 32 22 22T37 30"/></g></svg><span>Calculus II<small>MAT187</small></span></button><button id="shut" aria-label="Close menu" data-icon="x"></button></div>
 <div class="selectunit"><label for="units" id="unitlabel">Current unit</label><select id="units" aria-label="Choose a unit or resource"></select><i data-icon="chevrons-up-down"></i></div>
 <details open id="menu"><summary>Contents</summary><nav></nav></details>
 <div class="foot"><button class="insight" data-go="progress" data-icon="chart-no-axes-combined">Practice insights</button><div id="score"></div><progress max="341" value="0" aria-label="Course progress"></progress></div></aside>
-<div id="veil"></div><div id="page"><header id="bar"><button id="toggle" title="Toggle contents" aria-label="Toggle contents" data-icon="panel-left"></button><div id="crumb"></div><button class="find" title="Search (⌘ K)" aria-label="Search" data-icon="search"><span>Search</span><kbd>⌘ K</kbd></button><button id="flag" title="Bookmark this page" aria-label="Bookmark this page" data-icon="bookmark"></button><button id="journal" title="Notebook" aria-label="Notebook" data-icon="notebook-pen"></button><button id="reader" title="Reading preferences" aria-label="Reading preferences">Aa</button><div id="line"></div></header>
+<div id="veil"></div><div id="page"><header id="bar"><button id="toggle" title="Toggle contents" aria-label="Toggle contents" data-icon="panel-left"></button><div id="crumb"></div><button class="find" title="Search (⌘ K)" aria-label="Search" data-icon="search"><span>Search</span><kbd>⌘ K</kbd></button><button id="flag" title="Bookmark this page" aria-label="Bookmark this page" data-icon="bookmark"></button><button id="journal" title="Notebook" aria-label="Notebook" data-icon="notebook-pen"></button><button id="account" hidden></button><button id="reader" title="Reading preferences" aria-label="Reading preferences">Aa</button><div id="line"></div></header>
 <div id="spread"><main><div id="lessonhead"><div id="kicker"></div><div id="tabs"><button id="learn" data-icon="book-open">Learn</button><button id="practice" data-icon="pencil-line">Practice</button></div></div>
 <article></article><div class="note">Independent study guide · Check the outline against your official MAT187 syllabus. <a href="https://engineering.calendar.utoronto.ca/course/mat187h1" target="_blank" rel="noopener">Course calendar ↗</a></div></main><div id="rail"></div></div></div></div>
 <div id="preview" hidden><button id="back">← Return to guide</button><iframe title="Original eight lesson preview" data-src="&lt;!doctype html>
@@ -675,14 +678,14 @@ function enhance(s,t,m,u){
 let saved=new Set(),notes={},fontSize=18,legacy=false;
 const noteKey='mat187-notebook';
 try{const x=JSON.parse(localStorage.getItem(noteKey));if(x){saved=new Set(x.saved);notes=x.notes; fontSize=x.fontSize;reduce=x.reduce||reduce}}catch{}
-function keep(){try{localStorage.setItem(noteKey,JSON.stringify({saved:[...saved],notes,fontSize,reduce}));return true}catch{return false}}
+function keep(){try{localStorage.setItem(noteKey,JSON.stringify({saved:[...saved],notes,fontSize,reduce}));syncSoon();return true}catch{return false}}
 function prefs(){document.documentElement.style.setProperty('--font',fontSize+'px');document.body.classList.toggle('quiet',reduce)}
 function pageName(id){let [s,t,m]=id.split('.');return !+s?general[id]:(t==='start'?'Unit '+s+' · Overview':t==='sheet'?'Unit '+s+' · Formula sheet':t==='guide'?'Unit '+s+' · Method guide':s+'.'+t+'　'+toc[s-1].items[t-1]+(m?' · Practice':''))}
 const directory=Object.keys(content).filter(k=>!k.endsWith('.p')).map(id=>[id,pageName(id)]);
 let lookup={};
 function openPanel(view){
  const dialog=$('#panel'),box=$('#body');box.replaceChildren();
- $('#modalTitle').textContent={find:'Search the course',journal:'My notebook',reader:'Reading preferences'}[view];
+ $('#modalTitle').textContent={find:'Search the course',journal:'My notebook',reader:'Reading preferences',account:'Your account'}[view];
  function links(items,container){
   container.replaceChildren();items.forEach(([d,title])=>{let a=node('button','linkresult','');a.dataset.go=d;a.textContent=title;a.insertAdjacentHTML('beforeend',icon('arrow-up-right'));container.append(a)})
  }
@@ -700,6 +703,8 @@ function openPanel(view){
   box.firstChild.textContent=pageName(current);let field=$('textarea');field.value=notes[current]||'';
   const refresh=()=>{let ids=[...new Set([...saved,...Object.keys(notes)])].filter(id=>Object.hasOwn(content,id));links(ids.map(id=>[id,(saved.has(id)?'★  ':'')+pageName(id)]),$('#matches'));if(!ids.length)$('#matches').textContent='Bookmark a page or write a note to keep it here.'};
   refresh();field.oninput=()=>{if(field.value.trim())notes[current]=field.value;else delete notes[current];$('.status').textContent=keep()?'Saved locally':'Storage unavailable. Keep a copy of your notes.';refresh();$('#journal').classList.toggle('hasnotes',!!notes[current])}
+ }else if(view==='account'){
+  box.innerHTML='<div class="account"></div>';accountPanel(box.firstChild)
  }else{
   box.innerHTML='<div class="row"><span>Lesson text size</span><div class="sizes"></div></div><label class="mark"><input type="checkbox"> Reduce motion</label><button data-print>'+icon('printer')+' Print current page</button>';
   [16,18,20,22].forEach(n=>{let b=node('button','',n+'');b.setAttribute('aria-pressed',n===fontSize);b.onclick=()=>{fontSize=n;prefs();keep();all('.sizes button').forEach(c=>c.setAttribute('aria-pressed',c===b))};$('.sizes').append(b)});
@@ -887,7 +892,7 @@ const recordKey='mat187-practice-v1';
 let records={},temporary=false;
 try{records=JSON.parse(localStorage.getItem(recordKey))||{}}catch{temporary=true}
 function saveResults(){
- try{localStorage.setItem(recordKey,JSON.stringify(records))}catch{temporary=true}
+ try{localStorage.setItem(recordKey,JSON.stringify(records));syncSoon()}catch{temporary=true}
  if(temporary&&$('.insight'))$('.insight').title='Storage unavailable. Results are temporary.'
 }
 function needsReview(r){return !!(r&&(r.missed||r.help)&&!r.secure)}
@@ -906,7 +911,7 @@ function dashboard(){
  let root=$('#insights'),allRows=bank.map((x,i)=>({...x,i,r:records[i]}));
  const tried=allRows.filter(a=>a.r?.checks),reviewRows=allRows.filter(a=>needsReview(a.r)).sort((a,b)=>b.r.missed-a.r.missed||b.r.help-a.r.help||b.r.time-a.r.time);
  const first=tried.filter(a=>a.r.first).length;
- root.innerHTML='<div class="lead">See where you needed help, then retry those questions without hints.</div><div class="statlines"><div><b>'+tried.length+' / 341</b>Attempted</div><div><b>'+accuracy(first,tried.length)+'</b>First try, unaided</div><div><b>'+reviewRows.length+'</b>To revisit</div></div><div id="priorities"></div><h2>Across all units</h2><p class="subtext">Open a unit for topic scores. Each mixed question counts toward one main topic. Bars show first-try solves in green, other attempts in orange and untried problems in grey.</p><div id="unitbreak"></div><details class="explain"><summary>How the tracker works</summary><p>First-try accuracy counts distinct attempted problems answered correctly on the first valid check without help. Invalid formatting does not count. An incorrect submission, hint or opened solution puts an item in review. A fresh retry answered correctly without help clears it. Historical accuracy stays unchanged. Previously self-marked work counts toward course completion only.</p><p>Answers and analytics stay in this browser on this device. A local file and the live site use separate storage. Clearing site data clears this history.</p></details>';
+ root.innerHTML='<div class="lead">See where you needed help, then retry those questions without hints.</div><div class="statlines"><div><b>'+tried.length+' / 341</b>Attempted</div><div><b>'+accuracy(first,tried.length)+'</b>First try, unaided</div><div><b>'+reviewRows.length+'</b>To revisit</div></div><div id="priorities"></div><h2>Across all units</h2><p class="subtext">Open a unit for topic scores. Each mixed question counts toward one main topic. Bars show first-try solves in green, other attempts in orange and untried problems in grey.</p><div id="unitbreak"></div><details class="explain"><summary>How the tracker works</summary><p>First-try accuracy counts distinct attempted problems answered correctly on the first valid check without help. Invalid formatting does not count. An incorrect submission, hint or opened solution puts an item in review. A fresh retry answered correctly without help clears it. Historical accuracy stays unchanged. Previously self-marked work counts toward course completion only.</p><p>'+(cloudOn?'Your record is kept in this browser. If you sign in, a copy is stored with your account and follows you to other devices.':'Answers and analytics stay in this browser on this device. A local file and the live site use separate storage. Clearing site data clears this history.')+'</p></details>';
  let top=$('#priorities');
  if(!reviewRows.length)top.innerHTML='<section class="rule"><label>'+(tried.length?'No pending retries':'Start your learning record')+'</label><p>'+(tried.length?'You have no missed or assisted problems waiting for review.':'Complete a practice problem to start measuring accuracy. Unattempted topics stay ungraded.')+'</p><button class="primary" id="begin">Continue practice →</button></section>';
  else{
@@ -1116,7 +1121,7 @@ function unitProgress(){
 const studioKey='mat187-studio-v1',studioTabs={daily:'Daily five',drill:'Endless drills',sprint:'Method sprint',mock:'Mock test'};
 let studioTab='daily',studioArg='',studioData={};
 try{studioData=JSON.parse(localStorage.getItem(studioKey))||{}}catch{}
-function saveStudio(){try{localStorage.setItem(studioKey,JSON.stringify(studioData))}catch{}}
+function saveStudio(){try{localStorage.setItem(studioKey,JSON.stringify(studioData));syncSoon()}catch{}}
 function openStudio(tab='daily',arg=''){studioTab=tab;studioArg=arg||'';show('studio')}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=drillInt(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const dayOf=(shift=0)=>{let d=new Date();d.setDate(d.getDate()+shift);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
@@ -1310,6 +1315,189 @@ function mockResult(box,live){
  });
  const again=node('button','primary','New mock test');again.onclick=()=>{delete studioData.mock;saveStudio();studio();window.scrollTo(0,0)};box.append(again)
 }
+// Combine this device's progress with the account copy. `base` is the last copy both sides agreed on.
+const stable=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:1)):x);
+const sameData=(a,b)=>stable(a)===stable(b);
+function mergeMap(base={},mine={},theirs={},settle=a=>a,keep=false){
+ const out={};
+ for(const k of new Set([...Object.keys(mine),...Object.keys(theirs)])){
+  const b=base[k],m=mine[k],t=theirs[k];
+  let v=sameData(m,b)?t:sameData(t,b)?m:m===undefined?t:t===undefined?m:settle(m,t,b);
+  if(v===undefined&&keep)v=m??t;
+  if(v!==undefined)out[k]=v
+ }
+ return out
+}
+const mergeSet=(base=[],mine=[],theirs=[])=>{const map=a=>Object.fromEntries(a.map(x=>['k'+x,x]));return Object.values(mergeMap(map(base),map(mine),map(theirs)))};
+const laterRecord=(m,t)=>(t.time||0)>(m.time||0)||(t.time||0)===(m.time||0)&&(t.checks||0)>(m.checks||0)?t:m;
+const betterSprint=(m,t)=>t.right/t.of>m.right/m.of||t.right/t.of===m.right/m.of&&t.time<m.time?t:m;
+const dayValue=d=>{const [y,m,x]=String(d||'0-0-0').split('-').map(Number);return y*400+m*32+x};
+function mergeStudio(base={},mine={},theirs={}){
+ const out=mergeMap(base,mine,theirs);
+ out.sprint=mergeMap(base.sprint,mine.sprint,theirs.sprint,betterSprint,true);
+ const [a,b]=[mine.daily,theirs.daily];
+ if(a&&b)out.daily=a.day!==b.day?(dayValue(a.day)>dayValue(b.day)?a:b):sameData(a.list,b.list)?{...a,solved:[...new Set([...a.solved,...b.solved])]}:a.solved.length>=b.solved.length?a:b;
+ else if(a||b)out.daily=a||b;
+ const [x,y]=[dayValue(mine.lastFull),dayValue(theirs.lastFull)],top=x>y||x===y&&(mine.streak||0)>=(theirs.streak||0)?mine:theirs;
+ if(top.lastFull){out.lastFull=top.lastFull;out.streak=top.streak}
+ return out
+}
+function mergeProgress(base,mine,theirs){
+ return {
+  done:[...new Set([...(mine.done||[]),...(theirs.done||[])])].sort((a,b)=>a-b),
+  last:mergeMap(base.last,mine.last,theirs.last),
+  records:mergeMap(base.records,mine.records,theirs.records,laterRecord,true),
+  saved:mergeSet(base.saved,mine.saved,theirs.saved).sort(),
+  // Both devices changed the same note: keep both texts unless one contains the other.
+  notes:mergeMap(base.notes,mine.notes,theirs.notes,(m,t)=>m.includes(t)?m:t.includes(m)?t:m+'\n\n'+t),
+  studio:mergeStudio(base.studio,mine.studio,theirs.studio)
+ }
+}
+if(typeof module!=='undefined')module.exports={mergeProgress,sameData};
+const cloudApi="https://mat187-login.qiansteven54.workers.dev";
+// Optional Discord sign-in. Progress always lives in this browser first and is copied to the account when signed in.
+const cloudKey='mat187-cloud-v1',cloudOn=!!cloudApi&&/^https?:$/.test(location.protocol);
+let cloud={},syncing=false,syncAgain=false,syncTimer=0,applying=false,mirroring=false,syncNote='',lastPull=0,awaitingChoice=false;
+try{cloud=JSON.parse(localStorage.getItem(cloudKey))||{}}catch{}
+const signedIn=()=>cloudOn&&!!cloud.token;
+function saveCloud(){try{localStorage.setItem(cloudKey,JSON.stringify(cloud));return true}catch{return false}}
+const localProgress=()=>JSON.parse(JSON.stringify({done:[...done].sort((a,b)=>a-b),last,records,saved:[...saved].sort(),notes,studio:studioData}));
+const hasProgress=p=>!!(p.done.length||Object.keys(p.records).length||p.saved.length||Object.keys(p.notes).length);
+async function cloudCall(method,route,body){
+ const reply=await fetch(cloudApi+route,{method,headers:{...(cloud.token?{Authorization:'Bearer '+cloud.token}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+ const data=await reply.json().catch(()=>({}));
+ if(!reply.ok&&reply.status!==409)throw Object.assign(Error(data.error||'The server could not be reached.'),{status:reply.status});
+ return {status:reply.status,data}
+}
+function applyProgress(p){
+ const before=localProgress();if(sameData(before,p))return;
+ applying=true;
+ done=new Set(p.done);last=p.last;records=p.records;saved=new Set(p.saved);notes=p.notes;studioData=p.studio;
+ saveResults();saveStudio();keep();update();applying=false;
+ refreshPage()
+}
+// Redraw pages that show saved answers, but never while someone is typing.
+function refreshPage(){
+ const typing=document.activeElement?.closest?.('input,select,textarea'),live=current==='studio'&&studioTab!=='daily'&&studioTab!=='mock';
+ if(typing||live||$('#panel').open)return;
+ if($('.solvebox')||$('[data-topic]')||['progress','studio'].includes(current)){const y=scrollY;show(current);window.scrollTo(0,y)}
+}
+function syncSoon(){if(!signedIn()||applying||awaitingChoice)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),window.syncDelay??5000)}
+async function syncNow(pull=false){
+ if(!signedIn()||awaitingChoice)return false;
+ if(syncing){syncAgain=true;return false}
+ syncing=true;clearTimeout(syncTimer);let good=false;
+ try{
+  let remote=null;
+  if(pull||cloud.version===undefined){remote=(await cloudCall('GET','/progress')).data;lastPull=Date.now()}
+  for(let tries=0;tries<6;tries++){
+   if(remote){
+    if(remote.user)cloud.user=remote.user;
+    applyProgress(mergeProgress(cloud.base||{},localProgress(),remote.data));
+    cloud.version=remote.version;cloud.base=remote.data
+   }
+   const mine=localProgress();
+   if(sameData(mine,cloud.base||{})){good=true;break}
+   const {status,data}=await cloudCall('PUT','/progress',{version:cloud.version,data:mine});
+   if(status===409){remote=data;continue}
+   cloud.version=data.version;cloud.base=mine;good=true;break
+  }
+  syncNote=good?'Saved to your account at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'Not saved yet. It will retry.'
+ }catch(e){
+  if(e.status===401){delete cloud.token;syncNote='Your sign-in ended. Sign in again to keep saving to your account.'}
+  else syncNote=e.status?e.message:'You are offline. Progress is safe on this device and will sync later.'
+ }
+ saveCloud();syncing=false;showAccount();
+ if(syncAgain){syncAgain=false;syncSoon()}
+ return good
+}
+const randomHex=()=>[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function signIn(){
+ const verifier=randomHex(),hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
+ cloud.pending={verifier,until:Date.now()+6e5};
+ if(!saveCloud()){syncNote='This browser blocks storage, so signing in cannot work here.';showAccount();return}
+ location.href=cloudApi+'/login?challenge='+[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')
+}
+async function finishSignIn(){
+ const m=/^#login(-error)?=(\w+)$/.exec(location.hash);if(!m)return;
+ history.replaceState(null,'',location.pathname+location.search);
+ const pending=cloud.pending;delete cloud.pending;saveCloud();
+ if(m[1])syncNote=m[2]==='denied'?'Discord sign-in was cancelled.':'Discord sign-in did not finish. Please try again.';
+ else if(!pending||pending.until<Date.now())syncNote='This sign-in expired. Please try again.';
+ else try{
+  const {data}=await cloudCall('POST','/session',{ticket:m[2],verifier:pending.verifier}),other=cloud.owner&&cloud.owner.id!==data.user.id;
+  if(cloud.owner?.id!==data.user.id){delete cloud.base;delete cloud.version}
+  cloud.token=data.token;cloud.user=data.user;awaitingChoice=!!other&&hasProgress(localProgress());
+  if(!awaitingChoice){cloud.owner=data.user;saveCloud();await syncNow(true)}
+ }catch(e){syncNote=e.status?e.message:'The server could not be reached. Please try again.'}
+ openPanel('account')
+}
+function wipeDevice(){
+ for(const k of [key,'mat187-u1-v1',recordKey,noteKey,studioKey,cloudKey])try{localStorage.removeItem(k)}catch{}
+ location.reload()
+}
+async function signOut(clear){
+ clearTimeout(syncTimer);
+ if(!awaitingChoice){
+  const saved=await syncNow();
+  if(clear&&!saved){syncNote='Your latest work has not reached your account, so nothing was cleared. Check your connection and try again.';showAccount();return}
+ }
+ cloudCall('DELETE','/session').catch(()=>{});
+ if(clear){wipeDevice();return}
+ delete cloud.token;awaitingChoice=false;syncNote='You are signed out. Progress stays on this device.';saveCloud();showAccount()
+}
+async function deleteAccount(){
+ try{await cloudCall('DELETE','/account');cloud={};syncNote='Your account copy is deleted. Progress stays on this device.';saveCloud()}
+ catch(e){syncNote=e.status?e.message:'The server could not be reached. Nothing was deleted.'}
+ showAccount()
+}
+function showAccount(){
+ const button=$('#account');button.hidden=!cloudOn;if(!cloudOn)return;
+ const name=cloud.user?.name||'';
+ button.classList.toggle('in',signedIn());button.replaceChildren();
+ if(signedIn())button.append([...name][0]?.toUpperCase()||'?');else button.textContent='Sign in';
+ button.title=signedIn()?'Account: '+name:'Sign in with Discord';button.setAttribute('aria-label',button.title);
+ const box=$('#panel').open&&$('#body .account');if(box)accountPanel(box)
+}
+function accountPanel(box){
+ const add=(cl,text,fn)=>{const b=node('button',cl,'');b.textContent=text;b.onclick=async()=>{b.disabled=true;await fn();if(b.isConnected)b.disabled=false};box.append(b)},say=text=>{const p=node('p','','');p.textContent=text;box.append(p)};
+ box.replaceChildren();
+ if(!signedIn()){
+  say('Sign in to keep your progress, notes and bookmarks on every device. What you have done on this device is added to your account.');
+  add('discord','Sign in with Discord',signIn);
+  say('The textbook stores your Discord ID and display name with your progress. It cannot see your email, messages or servers.')
+ }else if(awaitingChoice){
+  say('This device has progress from '+cloud.owner.name+'’s account. You are signing in as '+cloud.user.name+'.');
+  const start=async mine=>{if(!mine)applyProgress({done:[],last:{},records:{},saved:[],notes:{},studio:{}});awaitingChoice=false;cloud.owner=cloud.user;await syncNow(true)};
+  add('primary','Use only my account’s progress',()=>start(false));
+  add('','Add this device’s progress to my account',()=>start(true));
+  add('','Cancel',()=>signOut(false))
+ }else{
+  say('Signed in as '+cloud.user.name+'.');
+  add('primary','Sync now',()=>syncNow(true));
+  add('','Sign out',()=>signOut(false));
+  add('','Sign out and clear this device',()=>signOut(true));
+  const more=node('details','','<summary>Delete my account data</summary><p>This removes your progress, notes and sign-in from the server. The copy on this device stays.</p>'),b=node('button','','Delete from server');
+  b.onclick=()=>{b.disabled=true;deleteAccount()};more.append(b);box.append(more)
+ }
+ const status=node('div','status','');status.setAttribute('aria-live','polite');status.textContent=syncNote;box.append(status)
+}
+// Another tab changed something: take its copy, and redraw without writing anything back.
+function readSaved(){
+ const get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}},c=get(key),n=get(noteKey);
+ applying=true;done=new Set(c.done||[]);last=c.last||{};records=get(recordKey);saved=new Set(n.saved||[]);notes=n.notes||{};studioData=get(studioKey);applying=false
+}
+function startSync(){
+ showAccount();if(!cloudOn)return;
+ $('#account').onclick=()=>openPanel('account');
+ addEventListener('storage',e=>{
+  if(e.key===cloudKey){try{cloud=JSON.parse(e.newValue)||{}}catch{cloud={}}showAccount()}
+  else if([key,recordKey,noteKey,studioKey].includes(e.key)){readSaved();mirroring=true;try{update();refreshPage()}finally{mirroring=false}}
+ });
+ addEventListener('online',()=>syncNow(true));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(syncTimer)syncNow()}else if(Date.now()-lastPull>6e4)syncNow(true)});
+ if(/^#login/.test(location.hash))finishSignIn();else syncNow(true)
+}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='mat187-course-v2';
 let current='1.1',done=new Set(),last={};
 try{
@@ -1323,7 +1511,7 @@ function update(){
  const n=Number(current.split('.')[0]),u=toc[n-1];let total=0;
  all('nav em').forEach((em,j)=>{let a=[0,1,2].filter(z=>done.has(u.offset+3*j+z)).length;total+=a;em.textContent=a===3?'✓':a?a+'/3':''});
  $('progress').value=done.size;$('#score').innerHTML='<span>Course progress</span><strong>'+done.size+' / '+(count+20)+'</strong>';
- try{localStorage.setItem(key,JSON.stringify({current,done:[...done],last}))}catch{$('#score').textContent+=' · session only'}
+ if(!mirroring)try{localStorage.setItem(key,JSON.stringify({current,done:[...done],last}));syncSoon()}catch{$('#score').textContent+=' · session only'}
 }
 function show(id){
  if(!Object.hasOwn(content,id))id='index';
@@ -1371,7 +1559,7 @@ $('#veil').onclick=$('#shut').onclick=()=>document.body.classList.remove('opened
 window.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('opened');if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPanel('find')}});
 function readLine(){let height=document.documentElement.scrollHeight-innerHeight;$('#line').style.width=(height>0?Math.min(100,100*window.scrollY/height):0)+'%'}
 window.addEventListener('scroll',readLine,{passive:true});
-prefs();show(current);
+prefs();show(current);startSync();
 </script></html>
 <!-- Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 

@@ -19,7 +19,7 @@ The **Practice studio** has four modes:
 
 The checker accepts arithmetic, common functions, intervals and structured responses. Use explicit parentheses for function arguments and denominators. Function answers are checked at sample points, so a match does not establish a symbolic identity or prove a domain claim. For proof problems, compare your reasoning to the provided solution. The answer keys are included in the page for offline study.
 
-All responses, notes and progress stay in the current browser on the current origin. They do not sync between devices or between the downloaded file and the published site.
+Responses, notes and progress are kept in the current browser. The published site can also offer Discord sign-in, which copies them to an account and merges them across devices. See [`cloud/README.md`](cloud/README.md) for setup. The downloaded file never syncs.
 
 ## Build
 

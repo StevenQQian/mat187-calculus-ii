@@ -23,3 +23,6 @@
 }
 @media screen and (max-width:610px){.studiobody>section{padding:19px 16px}.studiotabs{display:grid;grid-template-columns:1fr 1fr}.topicgrid,.callouts{grid-template-columns:1fr}.mockbar{padding:10px 12px}.think h3,.slip h3,.puzzle h3{font-size:19px}}
 @media print{.think,.slip,.typed,#studio .studiotabs,.callouts{display:none!important}.figtex{font-family:Georgia}}
+@media screen{#bar #account{font:600 13px var(--sans);color:var(--tea)}#bar #account.in{width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;background:var(--tea);color:#fff}
+.account{display:grid;gap:10px;justify-items:start}.account p{font:450 15px/1.55 var(--sans);margin:4px 0}.account button{justify-content:center}.account .discord{background:#5865f2;color:#fff;border:0;padding:12px 18px;font-weight:600}.account .discord:hover{background:#4752c4}.account details{margin-top:8px}}
+@media screen and (max-width:610px){#bar #account:not(.in){font-size:12px;white-space:nowrap}}

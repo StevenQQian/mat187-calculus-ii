@@ -1,0 +1,7 @@
+{
+  "name": "mat187-login",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "migrate": "wrangler d1 migrations apply DB --remote", "test": "node test.mjs" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
