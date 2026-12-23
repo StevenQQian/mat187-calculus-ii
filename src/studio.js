@@ -8,7 +8,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=drillInt(0,i);[a[
 const dayOf=(shift=0)=>{let d=new Date();d.setDate(d.getDate()+shift);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 const exerciseName=i=>i<count?bank[i].topic+' · '+['Warm-up','Standard','Challenge'][i%3]:'Mixed review '+(i-count+1);
 function studio(){
- const root=$('#studio');
+ const root=$('#studio');if(inkFull)inkFullscreen(null);
  root.innerHTML='<div class="studiotabs" role="tablist">'+Object.entries(studioTabs).map(([id,name])=>'<button role="tab" data-studio="'+id+'" aria-selected="'+(id===studioTab)+'">'+name+'</button>').join('')+'</div><div class="studiobody"></div>';
  ({daily:dailyFive,drill:drillRoom,sprint:sprint,mock:mockTest})[studioTab](root.lastChild)
 }
@@ -50,7 +50,7 @@ function dailyFive(box){
   box.lastChild.onclick=()=>{
    const list=dailyPick();
    for(const i of list)if(records[i])Object.assign(records[i],{answer:[],wrong:0,hints:0,seen:false,finished:false,lastTried:null,draft:false});
-   saveResults();studioData.daily={day:dayOf(),list,solved:[]};saveStudio();studio()
+   list.forEach(i=>freshInk('q'+i));saveResults();studioData.daily={day:dayOf(),list,solved:[]};saveStudio();studio()
   };return
  }
  box.innerHTML='<div class="dailyhead">'+dailyHead()+'</div>';
@@ -76,12 +76,13 @@ function drillRoom(box){
   const kind=last=drillPick(pool),x=kind.make();let counted=false;
   const settle=ok=>{if(counted)return;counted=true;tried++;if(ok){right++;run++}else run=0;score()};
   card.innerHTML='<label>'+kind.topic+' · '+kind.name+'</label><h3>'+toHTML(x.q)+'</h3><form class="tester"><div class="answergrid'+(x.fields.length===1?' single':'')+'">'+x.fields.map(([l,k],j)=>'<div class="afield"><label for="drill-'+j+'">'+labelTex(l)+'</label><input id="drill-'+j+'" type="text" maxlength="240" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(k[0]==='~'?'Interval, e.g. (0, 2]':x.anti?'Expression + C':'Exact value or expression')+'"><small class="explanation"></small><div class="typed"></div></div>').join('')+'</div><div class="actions"><button class="primary" type="submit">'+icon('check')+' Check</button><button type="button" class="dhint">'+icon('lightbulb')+'Hint</button><button type="button" class="dsol">Solution</button><button type="button" class="dnext">Next drill '+icon('arrow-right')+'</button></div><div class="response" aria-live="polite"></div><div class="hintlist"></div></form>';
+  mountInk(card.querySelector('form'),null);
   const inputs=[...card.querySelectorAll('input')],msg=card.querySelector('.response'),extra=card.querySelector('.hintlist');
   inputs.forEach((q,j)=>q.oninput=()=>{previewAnswer(q,x.fields[j][1]);q.className='';q.nextElementSibling.textContent=''});
   const show=(title,body)=>{extra.insertAdjacentHTML('beforeend','<div class="helpitem"><label>'+title+'</label>'+toHTML(body,{block:true})+'</div>')};
   card.querySelector('.dhint').onclick=e=>{e.currentTarget.disabled=true;settle(false);show('Hint',x.hint)};
   const solution=card.querySelector('.dsol');solution.onclick=()=>{solution.disabled=true;settle(false);show('Solution',x.sol)};
-  card.querySelector('.dnext').onclick=()=>{next();card.querySelector('input').focus({preventScroll:true})};
+  card.querySelector('.dnext').onclick=()=>{next();if(!touchFirst)card.querySelector('input').focus({preventScroll:true})};
   card.querySelector('form').onsubmit=e=>{
    e.preventDefault();if(inputs[0].disabled){card.querySelector('.dnext').click();return}
    const got=inputs.map((q,j)=>compareMath(x.fields[j][1],q.value.trim(),x.anti?'anti':1000));
@@ -135,7 +136,7 @@ const clock=s=>Math.floor(s/60)+':'+String(Math.max(0,s)%60).padStart(2,'0');
 function mockTest(box){
  const live=studioData.mock;
  if(!live){
-  box.innerHTML='<p>Standard and challenge problems with no hints and no solutions until you finish. Work on paper, then enter your answers. Every answered problem counts in Practice insights.</p><div class="studiopick"><label for="mockscope">Coverage</label><select id="mockscope">'+Object.entries(mockScopes).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+toc.map((u,i)=>'<option value="'+(i+1)+'-'+(i+1)+'">Unit '+(i+1)+' · '+u.title+'</option>').join('')+'</select><label for="mocksize">Length</label><select id="mocksize"><option value="4">4 problems · 30 min</option><option value="6" selected>6 problems · 45 min</option><option value="10">10 problems · 75 min</option></select></div><button class="primary">Start the clock</button>';
+  box.innerHTML='<p>Standard and challenge problems with no hints and no solutions until you finish. Work in the space under each question or on paper, then enter your answers. Every answered problem counts in Practice insights.</p><div class="studiopick"><label for="mockscope">Coverage</label><select id="mockscope">'+Object.entries(mockScopes).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+toc.map((u,i)=>'<option value="'+(i+1)+'-'+(i+1)+'">Unit '+(i+1)+' · '+u.title+'</option>').join('')+'</select><label for="mocksize">Length</label><select id="mocksize"><option value="4">4 problems · 30 min</option><option value="6" selected>6 problems · 45 min</option><option value="10">10 problems · 75 min</option></select></div><button class="primary">Start the clock</button>';
   const scope=box.querySelector('#mockscope'),size=box.querySelector('#mocksize');if(studioArg)scope.value=studioArg+'-'+studioArg;
   box.lastChild.onclick=()=>{
    const [lo,hi]=scope.value.split('-').map(Number),n=+size.value,inside=i=>{let u=+bank[i].topic.split('.')[0];return u>=lo&&u<=hi};
@@ -154,7 +155,7 @@ function mockTest(box){
    const key=fields[j][1],keep=live.answers[i]||[];q.value=keep[j]||'';previewAnswer(q,key);
    q.oninput=()=>{(live.answers[i]??=[])[j]=q.value;previewAnswer(q,key);q.className='';q.nextElementSibling.textContent='';saveStudio()}
   });
-  box.append(card)
+  box.append(card);mountInk(card.querySelector('.solvebox'),'mock-'+i)
  }
  const note=node('p','warn','');note.setAttribute('aria-live','polite');box.append(note,node('button','primary finish','Finish and grade'));
  const timer=box.querySelector('[role=timer]');let warned=false;
@@ -192,7 +193,7 @@ function mockResult(box,live){
   const out=card.querySelector('.solvebox');out.replaceChildren(...(r==='blank'?[]:bank[i].fields.map(([l,k],m)=>{
    const row=node('div','given',labelTex(l)+': '),tex=answerTex(given[m]||'',k),v=node('span',compareMath(k,given[m]||'',i)[0]?'yes':'no',tex?'<span class="eq"></span>':'');
    if(tex)v.firstChild.textContent=tex;else v.textContent=given[m]||'blank';row.append(v);return row})));
-  box.append(card)
+  box.append(card);mountInk(out,'mock-'+i,{quiet:true})
  });
- const again=node('button','primary','New mock test');again.onclick=()=>{delete studioData.mock;saveStudio();studio();window.scrollTo(0,0)};box.append(again)
+ const again=node('button','primary','New mock test');again.onclick=()=>{forgetInk(k=>k.startsWith('mock-'));delete studioData.mock;saveStudio();studio();window.scrollTo(0,0)};box.append(again)
 }

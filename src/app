@@ -15,7 +15,7 @@ function update(){
 }
 function show(id){
  if(!Object.hasOwn(content,id))id='index';
- cleanup.forEach(fn=>fn());cleanup=[];
+ cleanup.forEach(fn=>fn());cleanup=[];if(inkFull)inkFullscreen(null);
  document.body.classList.remove('opened');if($('#panel').open)$('#panel').close();
  current=id;
  let [s,t,m]=id.split('.'),u=toc[+s-1],base=s+'.'+t;

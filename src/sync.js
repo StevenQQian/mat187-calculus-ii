@@ -22,7 +22,7 @@ function applyProgress(p){
 // Redraw pages that show saved answers, but never while someone is typing.
 function refreshPage(){
  const typing=document.activeElement?.closest?.('input,select,textarea'),live=current==='studio'&&studioTab!=='daily'&&studioTab!=='mock';
- if(typing||live||$('#panel').open)return;
+ if(typing||live||inkBusy()||$('#panel').open)return;
  if($('.solvebox')||$('[data-topic]')||['progress','studio'].includes(current)){const y=scrollY;show(current);window.scrollTo(0,y)}
 }
 function syncSoon(){if(!signedIn()||applying||awaitingChoice)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),window.syncDelay??5000)}
@@ -75,8 +75,9 @@ async function finishSignIn(){
  }catch(e){syncNote=e.status?e.message:'The server could not be reached. Please try again.'}
  openPanel('account')
 }
-function wipeDevice(){
- for(const k of [key,'mat187-u1-v1',recordKey,noteKey,studioKey,cloudKey])try{localStorage.removeItem(k)}catch{}
+async function wipeDevice(){
+ await forgetInk(()=>true);
+ for(const k of [key,'mat187-u1-v1',recordKey,noteKey,studioKey,cloudKey,inkPrefKey])try{localStorage.removeItem(k)}catch{}
  location.reload()
 }
 async function signOut(clear){
@@ -106,12 +107,12 @@ function accountPanel(box){
  const add=(cl,text,fn)=>{const b=node('button',cl,'');b.textContent=text;b.onclick=async()=>{b.disabled=true;await fn();if(b.isConnected)b.disabled=false};box.append(b)},say=text=>{const p=node('p','','');p.textContent=text;box.append(p)};
  box.replaceChildren();
  if(!signedIn()){
-  say('Sign in to keep your progress, notes and bookmarks on every device. What you have done on this device is added to your account.');
+  say('Sign in to keep your progress, notes and bookmarks on every device. What you have done on this device is added to your account. Handwriting stays on this device.');
   add('discord','Sign in with Discord',signIn);
   say('The textbook stores your Discord ID and display name with your progress. It cannot see your email, messages or servers.')
  }else if(awaitingChoice){
   say('This device has progress from '+cloud.owner.name+'’s account. You are signing in as '+cloud.user.name+'.');
-  const start=async mine=>{if(!mine)applyProgress({done:[],last:{},records:{},saved:[],notes:{},studio:{}});awaitingChoice=false;cloud.owner=cloud.user;await syncNow(true)};
+  const start=async mine=>{if(!mine){applyProgress({done:[],last:{},records:{},saved:[],notes:{},studio:{}});await forgetInk(()=>true)}awaitingChoice=false;cloud.owner=cloud.user;await syncNow(true)};
   add('primary','Use only my account’s progress',()=>start(false));
   add('','Add this device’s progress to my account',()=>start(true));
   add('','Cancel',()=>signOut(false))
