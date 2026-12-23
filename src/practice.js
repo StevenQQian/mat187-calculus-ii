@@ -9,9 +9,9 @@ function needsReview(r){return !!(r&&(r.missed||r.help)&&!r.secure)}
 function accuracy(n,d){return d?Math.round(n*100/d)+'%':'—'}
 function gotoExercise(i,fresh=false){
  const item=bank[i];
- if(fresh&&records[i]){let r=records[i];r.answer=[];r.wrong=0;r.hints=0;r.seen=false;r.finished=false;r.lastTried=null;r.draft=false;saveResults()}
+ if(fresh&&records[i]){let r=records[i];r.answer=[];r.wrong=0;r.hints=0;r.seen=false;r.finished=false;r.lastTried=null;r.draft=false;saveResults();freshInk('q'+i)}
  show(i<count?item.topic+'.p':'review');
- let box=$('[data-exercise="'+i+'"]');box.parentElement.scrollIntoView({block:'start'});box.querySelector('input,select')?.focus({preventScroll:true})
+ let box=$('[data-exercise="'+i+'"]');box.parentElement.scrollIntoView({block:'start'});if(!touchFirst)box.querySelector('input,select')?.focus({preventScroll:true})
 }
 function trouble(i){
  let r=records[i]||{};
@@ -49,9 +49,11 @@ function dashboard(){
  if(temporary)root.prepend(node('p','warn','Storage is unavailable. This session’s changes may not persist.'))
 }
 // Set the math inside a plain answer label, such as "Mass M(t)" or "Interval of x".
-const labelMath=/\[[\d, π]+[\])]|a\(n\+1\) \/ a\(n\)|2 − a\(n\)|S − S₇|a\(n\+1\)|a\(n\)|M=1|\+ C\b|\b[A-Z]′|[−+]\d+|(?<![(°/])\b[b-zB-Z]\((?:\w)\)|(?<![(°/.])\b(?:[b-zB-HJ-Z]|A(?= for)|xi)\b(?!['’])|(?<=of )a$|^A$|ξ|y[₁₂]|\bpi\/3/g;
+const labelMath=/\[[\d, π]+[\])]|a\(n\+1\) \/ a\(n\)|2 − a\(n\)|S − S₇|a\(n\+1\)|a\(n\)|M=1|\+ C\b|\b[A-Z]′|[−+]\d+|\b[b-zB-Z]\((?:\w)\)|\b(?:[b-zB-HJ-Z]|A(?= for)|xi)\b(?!['’])|\ba$|^A$|ξ|y[₁₂]|\bpi\/3/g;
 function labelTex(label){
- return toHTML(label.replace(labelMath,m=>'$'+m.replace('a(n+1) / a(n)','\\frac{a_{n+1}}{a_n}').replace('a(n+1)','a_{n+1}').replace('a(n)','a_n').replace('π','\\pi').replace('S₇','S_7').replace('y₁','y_1').replace('y₂','y_2').replace(/xi|ξ/,'\\xi').replace('′',"'").replace('−','-').replace('pi/3','\\frac{\\pi}{3}')+'$'))
+ // These checks stand in for lookbehind, which Safari before 16.4 cannot parse.
+ const skip=(m,at)=>{const prev=label[at-1]||'';return /^[a-z]\(\w\)$/i.test(m)&&m!=='a(n)'?/[(°/]/.test(prev):/^(?:[b-zB-HJ-Z]|A|xi)$/.test(m)&&label!=='A'?/[(°/.]/.test(prev):m==='a'&&!label.slice(0,at).endsWith('of ')};
+ return toHTML(label.replace(labelMath,(m,at)=>skip(m,at)?m:'$'+m.replace('a(n+1) / a(n)','\\frac{a_{n+1}}{a_n}').replace('a(n+1)','a_{n+1}').replace('a(n)','a_n').replace('π','\\pi').replace('S₇','S_7').replace('y₁','y_1').replace('y₂','y_2').replace(/xi|ξ/,'\\xi').replace('′',"'").replace('−','-').replace('pi/3','\\frac{\\pi}{3}')+'$'))
 }
 function previewAnswer(input,key){
  let box=input.parentElement.querySelector('.typed'),tex=answerTex(input.value,key);if(!box)return;
@@ -73,7 +75,7 @@ function renderExercise(box){
  const help=()=>{if(!r.finished){r.help++;r.secure=false;r.time=Date.now()}write()};
  const old=done.has(i)&&!r.checks;
  let form=node('form','tester','<div class="answergrid"></div><div class="actions"><button class="primary check" type="submit">'+icon('check')+' Check answer</button><button class="hintbtn" type="button"></button></div><div class="response" aria-live="polite"></div><div class="hintlist"></div><div class="history"></div>');
- box.replaceChildren(form);
+ box.replaceChildren(form);mountInk(box,'q'+i);
  let grid=form.querySelector('.answergrid'),message=form.querySelector('.response'),actions=form.querySelector('.actions'),hint=actions.lastChild,submit=actions.firstChild,history=form.lastChild,helpList=form.querySelector('.hintlist');
  const inputs=fields.map(([label,key],j)=>{
   let el=node('div','afield','');let l=node('label','','');l.innerHTML=labelTex(label);l.htmlFor='answer-'+i+'-'+j;el.append(l);

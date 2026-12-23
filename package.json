@@ -11,6 +11,6 @@
   "scripts": {
     "build": "cd src && node full.cjs && node -e \"require('fs').copyFileSync('complete.html','../docs/index.html')\"",
     "book": "node src/latex.cjs && cd latex && latexmk -pdf -interaction=nonstopmode -halt-on-error mat187-calculus-ii.tex && cp mat187-calculus-ii.pdf ../docs/",
-    "test": "cd src && node linttest.cjs && node drilltest.cjs && node banktest.cjs && node testpractice.cjs && node testlearn.cjs"
+    "test": "cd src && node linttest.cjs && node drilltest.cjs && node banktest.cjs && node testpractice.cjs && node testlearn.cjs && node testink.cjs"
   }
 }

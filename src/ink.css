@@ -1,0 +1,26 @@
+@media screen{
+.ink{margin:16px 0 4px;border:1px solid var(--line);border-radius:12px;background:#fffefa;overflow:hidden;font:500 13px var(--sans);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.inkbar{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:4px 6px}.ink.open .inkbar{border-bottom:1px solid var(--line);background:#f8f6ef}
+.inkbar button,.inkmore{border:0;border-radius:8px;min-width:36px;min-height:36px;padding:6px 9px;color:#545a50}.inktoggle{font-weight:600}.inktoggle i{width:7px;height:7px;border-radius:50%;background:var(--tea)}
+.inktools{display:flex;align-items:center;flex-wrap:wrap}.inktools button[aria-pressed=true]{background:#dfece4;color:var(--tea)}.inkpen b{width:16px;height:16px;border-radius:50%;border:2px solid #fffefa;box-shadow:0 0 0 1px #c9c5b8}
+.inksheet{position:relative;background:#fffefa radial-gradient(#d5d2c6 1px,transparent 1.2px) 0 0/22px 22px}
+.inksheet canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-x pan-y pinch-zoom}.inksheet.finger canvas{touch-action:none}
+.inktip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;margin:0;color:#8a867a;pointer-events:none}
+.inkmore{width:100%;border-radius:0;border-top:1px solid var(--line)}.inkwarn{margin:0;padding:10px 14px;color:var(--rust)}
+.mathkeys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mathkeys button{min-width:44px;height:44px;padding:0 10px;background:#f5f3eb;font:500 15px var(--sans)}
+html,body{overscroll-behavior-x:none}
+body.inklock{overflow:hidden}article:has(.inkfull){animation:none}
+article .inkfull{position:fixed;inset:0;z-index:30;margin:0!important;border:0;border-radius:0;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:max(18px,env(safe-area-inset-top)) 22px 28px}
+.inkfull .ink{height:62vh;height:62dvh;display:flex;flex-direction:column}.inkfull .inkwrap{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+}
+@media screen and (min-width:900px) and (orientation:landscape){
+article .inkfull{padding-right:calc(64% + 22px)}.inkfull .ink{position:fixed;inset:0 0 0 auto;width:64%;height:auto;margin:0;border-width:0 0 0 1px;border-radius:0}
+}
+/* Touch screens: 44px targets, and 16px fields so Safari does not zoom in on focus. */
+@media screen and (any-pointer:coarse){
+button,select,summary{min-height:44px!important}#bar button,.inkbar button,.mast #shut{min-width:44px;min-height:44px}
+input:not([type=range]):not([type=checkbox]),select,textarea{font-size:16px!important}
+summary{padding-top:10px;padding-bottom:10px}input[type=range]{height:44px}input[type=checkbox]{width:22px;height:22px}
+#bar kbd{display:none}button,summary,select{touch-action:manipulation}
+}
+@media print{.ink{border:0}.ink:not(.has),.inkbar,.inkmore,.inkwarn,.inktip{display:none!important}.mathkeys{display:none}}
